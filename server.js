@@ -1390,7 +1390,20 @@ function startSelfPing() {
 // START
 // ============================
 mongoose.connection.once("open", async () => {
-  await seedCategories();
+  // Category seeding is a best-effort startup task. Atlas can block writes
+  // when a free cluster reaches its storage quota; that must not prevent the
+  // read-only parts of the website from starting.
+  try {
+    await seedCategories();
+  } catch (err) {
+    const message = err?.message || String(err);
+    if (/space quota|writes are blocked|over your space quota/i.test(message)) {
+      console.error("⚠️ MongoDB storage quota exceeded; skipping category seed. Website will start in limited mode:", message);
+    } else {
+      console.error("⚠️ Category seeding failed; website will start anyway:", message);
+    }
+  }
+
   app.listen(PORT, () => {
     console.log(`
 ╔══════════════════════════════════════╗
