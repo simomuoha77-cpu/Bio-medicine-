@@ -18,7 +18,7 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "master-biomeds",
+      "database_name": "medical",
       "database_id": "paste-database-id-here",
       "migrations_dir": "migrations"
     }

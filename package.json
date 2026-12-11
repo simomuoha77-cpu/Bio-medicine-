@@ -6,8 +6,8 @@
   "description": "MASTER BIOMEDS on Cloudflare: Workers + D1 + R2 + static assets",
   "scripts": {
     "dev": "wrangler dev",
-    "db:migrate:local": "wrangler d1 migrations apply master-biomeds --local",
-    "db:migrate:remote": "wrangler d1 migrations apply master-biomeds --remote",
+    "db:migrate:local": "wrangler d1 migrations apply medical --local",
+    "db:migrate:remote": "wrangler d1 migrations apply medical --remote",
     "deploy": "wrangler deploy",
     "test": "node --test test/*.test.js"
   },
