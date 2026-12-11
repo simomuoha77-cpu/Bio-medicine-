@@ -24,8 +24,9 @@
       "migrations_dir": "migrations"
     }
   ],
-  "r2_buckets": [
-    { "binding": "FILES", "bucket_name": "master-biomeds-files" }
+  // Free file storage (no card needed). Wrangler creates this namespace on first deploy.
+  "kv_namespaces": [
+    { "binding": "FILES_KV" }
   ],
 
   // Daily housekeeping (expired OTPs, stale rate-limit rows)

@@ -1,16 +1,15 @@
 import { Hono } from "hono";
 import { adminAuth, signJwt, hashPassword, verifyPassword, rateLimit, logActivity } from "../lib/auth.js";
 import { sendBroadcast, announcementMail } from "../lib/mail.js";
-import { putUpload, deleteKey } from "../lib/r2.js";
+import { putUpload, deleteKey, maxUploadBytes } from "../lib/r2.js";
 import { newId, nowIso, safeEqual, clientIp } from "../lib/util.js";
 import { readApkInfo } from "./library.js";
 
 const admin = new Hono();
 
 // ───────── Upload limits ─────────
-// Multipart bodies are buffered in Worker memory (128 MB), so keep headroom.
-// For bigger files, upload straight to R2 with `wrangler r2 object put`.
-const MAX_FILE = 60 * 1024 * 1024;
+// Free KV storage allows 24 MB per file; with an R2 bucket bound the limit is 60 MB
+// (multipart bodies are buffered in Worker memory, so keep headroom).
 const MAX_THUMB = 5 * 1024 * 1024;
 const FILE_TYPES = {
   "application/pdf": "pdf",
@@ -84,7 +83,7 @@ admin.post(`${A}/pdfs`, async (c) => {
     const file = form.get("pdf");
     const thumb = form.get("thumbnail");
     if (!(file instanceof File) || !file.size) return c.json({ success: false, message: "No file uploaded" });
-    if (file.size > MAX_FILE) return c.json({ success: false, message: `File too large (max ${MAX_FILE / 1048576} MB)` });
+    if (file.size > maxUploadBytes(c.env)) return c.json({ success: false, message: `File too large (max ${maxUploadBytes(c.env) / 1048576} MB)` });
     const title = String(form.get("title") || "").trim();
     const category = String(form.get("category") || "");
     if (!title || !category) return c.json({ success: false, message: "Title and category required" });
@@ -172,7 +171,7 @@ admin.post(`${A}/pdfs/bulk-item`, async (c) => {
     const form = await c.req.formData();
     const file = form.get("pdf");
     if (!(file instanceof File) || !file.size) return c.json({ success: false, message: "No file" });
-    if (file.size > MAX_FILE) return c.json({ success: false, message: `File too large (max ${MAX_FILE / 1048576} MB)` });
+    if (file.size > maxUploadBytes(c.env)) return c.json({ success: false, message: `File too large (max ${maxUploadBytes(c.env) / 1048576} MB)` });
     const now = nowIso();
     const title = file.name.replace(/\.[^/.]+$/, "").replace(/_/g, " ");
     const pdf = {
@@ -301,7 +300,7 @@ admin.post(`${A}/apk/upload`, async (c) => {
     const form = await c.req.formData();
     const file = form.get("apk");
     if (!(file instanceof File) || !file.size) return c.json({ success: false, message: "No APK file uploaded" });
-    if (file.size > MAX_FILE) return c.json({ success: false, message: `APK too large for browser upload (max ${MAX_FILE / 1048576} MB). See README for large files.` });
+    if (file.size > maxUploadBytes(c.env)) return c.json({ success: false, message: `APK too large for browser upload (max ${maxUploadBytes(c.env) / 1048576} MB).` });
     const version = String(form.get("version") || "").trim();
     if (!version) return c.json({ success: false, message: "Version required" });
 

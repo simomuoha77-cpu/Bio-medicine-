@@ -1,12 +1,12 @@
 # MASTER BIOMEDS — Cloudflare edition
 
-Frontend **and** backend run entirely on Cloudflare, as one Worker deployment:
+Frontend **and** backend run entirely on Cloudflare's free plan (no card needed), as one Worker deployment:
 
 | Was | Now |
 |---|---|
 | Express + Node on a server | **Cloudflare Worker** (Hono) — `src/` |
 | MongoDB Atlas | **D1** (SQLite) — `migrations/` |
-| GridFS (PDFs, thumbnails, APK) | **R2** bucket |
+| GridFS (PDFs, thumbnails, APK) | **Workers KV** (free, no card). R2 is optional: bind `FILES` and it is used automatically |
 | `public/` served by Express | **Workers Static Assets** (`public/`) |
 | `bcryptjs` + forgeable base64 tokens | PBKDF2 + **signed JWTs** (legacy bcrypt hashes still work and upgrade on login) |
 | self-ping to stay awake | not needed; a daily **Cron Trigger** cleans expired OTPs |
@@ -21,9 +21,9 @@ npm install
 npx wrangler login
 
 # 1. storage
-npx wrangler d1 create master-biomeds            # copy the database_id into wrangler.jsonc
-npx wrangler r2 bucket create master-biomeds-files
-npx wrangler d1 migrations apply master-biomeds --remote
+npx wrangler d1 create medical                   # copy the database_id into wrangler.jsonc
+npx wrangler d1 migrations apply medical --remote
+# file storage: the FILES_KV namespace is created automatically on first deploy
 
 # 2. secrets (never commit these)
 for s in JWT_SECRET ADMIN_EMAIL ADMIN_PASSWORD ADMIN_SECRET GEMINI_API_KEY \
@@ -91,5 +91,5 @@ Source: *Burnout among Emergency Medical Personnel at Kajiado County Hospital*. 
 - **Paid PDFs**: `/download` now requires a completed purchase. ⚠️ **Preview is still open to everyone** (as before) and returns the whole file — decide if previews of paid items should be limited.
 
 ## Limits to know
-- Uploads go through the Worker, which buffers multipart bodies: cap is **60 MB** per file (the old server allowed 100/200 MB). Larger APKs: `npx wrangler r2 object put master-biomeds-files/<key> --file app.apk --remote` and set `apk_file_id` in `settings`.
+- Files are stored in Workers KV: **max 24 MB per file** (the old server allowed 100/200 MB), whole-file streaming, and a new upload can take up to a minute to appear in other regions. For bigger files (APKs) create an R2 bucket, add it to `wrangler.jsonc` as binding `FILES`, and the limit becomes 60 MB with Range support.
 - Left out of `public/` on purpose (dead/duplicate in the old repo): `xadmin*.html`, `dashboard/`, `login/`, `register/`, `verify/`, `public/js`, `public/server.js`, root `medbot.html`/`inddx.html`. **Your old zip also contained a real `.env`** (database, Gemini and mail credentials) — rotate all of them.

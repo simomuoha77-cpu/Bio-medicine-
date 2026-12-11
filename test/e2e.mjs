@@ -27,7 +27,7 @@ assert.equal((await post("/login", { email, password: "secret1" })).body.needsVe
 await post("/api/verify-email", { email, otp: "000000" });
 // (no mail provider in test: mark verified directly through admin-visible DB path)
 const { execSync } = await import("node:child_process");
-execSync(`npx wrangler d1 execute master-biomeds --local --command "UPDATE users SET emailVerified=1 WHERE email='${email}'"`, { stdio: "ignore" });
+execSync(`npx wrangler d1 execute medical --local --command "UPDATE users SET emailVerified=1 WHERE email='${email}'"`, { stdio: "ignore" });
 const lg = await post("/login", { email, password: "secret1" }); assert.ok(lg.body.token); const U = { "x-user-token": lg.body.token }; ok("verified user logs in (JWT)");
 assert.equal((await j("/api/ai/points", { headers: { "x-user-token": Buffer.from("x:1").toString("base64") } })).status, 401); ok("forged user token rejected");
 assert.equal((await j("/api/ai/points", { headers: U })).body.points, 5); ok("AI points = 5");
@@ -40,14 +40,14 @@ assert.equal((await j(`/api/schedule/${sch.body.item._id}/toggle`, { method: "PU
 const cats = (await j("/api/categories")).body.categories;
 const mk = (price) => { const f = new FormData(); f.append("pdf", new File([new Uint8Array(2000).fill(37)], "notes.pdf", { type: "application/pdf" })); f.append("title", "Test Notes " + price); f.append("category", cats[0]._id); f.append("price", String(price)); return f; };
 const free = (await j("/api/mbx9k/pdfs", { method: "POST", headers: ah, body: mk(0) })).body.pdf;
-const paid = (await j("/api/mbx9k/pdfs", { method: "POST", headers: ah, body: mk(50) })).body.pdf; assert.ok(free._id && paid._id); ok("admin upload → R2 + D1");
+const paid = (await j("/api/mbx9k/pdfs", { method: "POST", headers: ah, body: mk(50) })).body.pdf; assert.ok(free._id && paid._id); ok("admin upload → KV + D1");
 const list = (await j("/api/pdfs?search=Test")).body; assert.equal(list.total, 2); ok("catalogue search");
-const dl = await fetch(`${BASE}/api/pdfs/${free._id}/download`); assert.equal(dl.status, 200); assert.equal((await dl.arrayBuffer()).byteLength, 2000); ok("free download streams from R2");
-const rng = await fetch(`${BASE}/api/pdfs/${free._id}/preview`, { headers: { Range: "bytes=0-9" } }); assert.equal(rng.status, 206); assert.equal((await rng.arrayBuffer()).byteLength, 10); ok("preview supports HTTP Range");
+const dl = await fetch(`${BASE}/api/pdfs/${free._id}/download`); assert.equal(dl.status, 200); assert.equal((await dl.arrayBuffer()).byteLength, 2000); ok("free download streams from KV");
+const prev = await fetch(`${BASE}/api/pdfs/${free._id}/preview`); assert.equal(prev.status, 200); assert.equal(prev.headers.get("content-type"), "application/pdf"); assert.equal((await prev.arrayBuffer()).byteLength, 2000); ok("preview streams inline from KV");
 assert.equal((await fetch(`${BASE}/api/pdfs/${paid._id}/download`)).status, 401);
 assert.equal((await fetch(`${BASE}/api/pdfs/${paid._id}/download?t=${lg.body.token}`)).status, 402); ok("paid file blocked: anonymous 401, unpaid 402");
 assert.equal((await post("/api/mpesa/callback/wrong", { Body: {} })).body.ResultCode, 0);
-execSync(`npx wrangler d1 execute master-biomeds --local --command "INSERT INTO payments (_id,userId,pdfId,amount,phone,checkoutRequestId,status,createdAt) VALUES ('p1','${lg.body.user.id}','${paid._id}',50,'254700000000','ws_CO_1','pending',datetime('now'))"`, { stdio: "ignore" });
+execSync(`npx wrangler d1 execute medical --local --command "INSERT INTO payments (_id,userId,pdfId,amount,phone,checkoutRequestId,status,createdAt) VALUES ('p1','${lg.body.user.id}','${paid._id}',50,'254700000000','ws_CO_1','pending',datetime('now'))"`, { stdio: "ignore" });
 await post("/api/mpesa/callback/cb-secret", { Body: { stkCallback: { CheckoutRequestID: "ws_CO_1", ResultCode: 0, CallbackMetadata: { Item: [{ Name: "Amount", Value: 50 }, { Name: "MpesaReceiptNumber", Value: "ABC123" }] } } } });
 assert.equal((await fetch(`${BASE}/api/pdfs/${paid._id}/download?t=${lg.body.token}`)).status, 200); ok("M-Pesa callback (secret URL) unlocks paid download");
 
@@ -60,7 +60,7 @@ assert.equal((await post("/api/burnout/self-check", { answers: { ex1: 1 } })).st
 
 const gen = (await post("/api/mbx9k/burnout/codes", { count: 12, pilot: false }, ah)).body; assert.equal(gen.codes.length, 12);
 const pil = (await post("/api/mbx9k/burnout/codes", { count: 6, pilot: true }, ah)).body; ok("12 live + 6 pilot codes generated");
-const dbCodes = execSync(`npx wrangler d1 execute master-biomeds --local --json --command "SELECT codeHash FROM survey_codes LIMIT 1"`).toString(); assert.ok(!dbCodes.includes(gen.codes[0].replace("-", "")) ); ok("codes stored hashed only");
+const dbCodes = execSync(`npx wrangler d1 execute medical --local --json --command "SELECT codeHash FROM survey_codes LIMIT 1"`).toString(); assert.ok(!dbCodes.includes(gen.codes[0].replace("-", "")) ); ok("codes stored hashed only");
 assert.equal((await post("/api/burnout/verify-code", { code: "AAAA-BBBB" })).body.success, false);
 assert.equal((await post("/api/burnout/verify-code", { code: gen.codes[0] })).body.success, true); ok("code verification");
 
@@ -75,7 +75,7 @@ const race = await Promise.all([sub(gen.codes[1], 1), sub(gen.codes[1], 1), sub(
 for (let i = 2; i < 12; i++) assert.equal((await sub(gen.codes[i], i)).body.saved, true);
 for (let i = 0; i < 6; i++) assert.equal((await sub(pil.codes[i], i)).body.saved, true); ok("12 live + 6 pilot responses submitted");
 
-const linkCols = execSync(`npx wrangler d1 execute master-biomeds --local --json --command "PRAGMA table_info(survey_responses)"`).toString(); assert.ok(!/code|userId|ip/i.test(linkCols.replace(/"name":\s*"(copingActive|copingAvoidant)"/g, ""))); ok("response table has no code/user/IP columns");
+const linkCols = execSync(`npx wrangler d1 execute medical --local --json --command "PRAGMA table_info(survey_responses)"`).toString(); assert.ok(!/code|userId|ip/i.test(linkCols.replace(/"name":\s*"(copingActive|copingAvoidant)"/g, ""))); ok("response table has no code/user/IP columns");
 
 const an = (await j("/api/mbx9k/burnout/analytics?dataset=live", { headers: ah })).body.analytics;
 assert.equal(an.n, 12); assert.equal(an.withheld, false); assert.ok(an.findings.length >= 8); assert.ok(an.reliability.every((r) => "alpha" in r)); ok(`analytics n=${an.n}: ${an.findings.length} findings, ${an.associations.length} associations`);
