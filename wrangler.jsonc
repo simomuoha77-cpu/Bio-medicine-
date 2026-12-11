@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "master-biomeds",
+  "name": "bio-medicine",
   "main": "src/index.js",
   "compatibility_date": "2025-09-01",
 
@@ -19,7 +19,7 @@
     {
       "binding": "DB",
       "database_name": "master-biomeds",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "database_id": "paste-database-id-here",
       "migrations_dir": "migrations"
     }
   ],
