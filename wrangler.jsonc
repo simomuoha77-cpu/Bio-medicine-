@@ -20,7 +20,7 @@
     {
       "binding": "DB",
       "database_name": "medical",
-      "database_id": "paste-database-id-here",
+      "database_id": "7ec1ae68-924f-485d-b323-c54e04299d56",
       "migrations_dir": "migrations"
     }
   ],
