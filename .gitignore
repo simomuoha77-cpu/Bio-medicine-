@@ -1,5 +1,6 @@
-.env
 node_modules
-uploads
-node_modules/
-uploads/
+.wrangler
+.dev.vars
+.env
+*.log
+migration-out/

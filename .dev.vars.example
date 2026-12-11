@@ -1,0 +1,14 @@
+# Copy to .dev.vars for local `wrangler dev`. NEVER commit .dev.vars.
+JWT_SECRET=change-me-to-a-long-random-string
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=change-me
+ADMIN_SECRET=change-me-too
+GEMINI_API_KEY=
+BREVO_API_KEY=
+BREVO_SENDER_EMAIL=
+SUPPORT_INBOX=
+MPESA_CONSUMER_KEY=
+MPESA_CONSUMER_SECRET=
+MPESA_SHORTCODE=
+MPESA_PASSKEY=
+MPESA_CALLBACK_SECRET=change-me-random

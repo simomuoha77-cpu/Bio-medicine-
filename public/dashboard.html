@@ -266,6 +266,7 @@ body{background:var(--bg);color:var(--text);font-family:'Sora',sans-serif;min-he
     <button class="nb" onclick="goTo('notifications',this)"><i class="fa-solid fa-bell"></i> Notifications</button>
     <button class="nb" onclick="goTo('apk',this)"><i class="fa-solid fa-mobile-screen-button"></i> Download App</button>
     <div class="nav-sec">AI Tools</div>
+    <a class="nb" href="/burnout.html"><i class="fa-solid fa-heart-pulse"></i> Burnout &amp; Wellbeing</a>
     <button class="nb" onclick="goTo('ai',this)" id="ai-nav-btn"><i class="fa-solid fa-robot"></i> MedBot AI<span class="ai-badge" id="ai-nav-pts">5 pts</span></button>
     <div class="nav-sec">Account</div>
     <button class="nb" onclick="goTo('profile',this)"><i class="fa-solid fa-user"></i> Profile</button>
@@ -685,7 +686,7 @@ function dlPdf(id,title){
     document.getElementById('h-dls').textContent=myDls.length;
     document.getElementById('prof-dls').textContent=myDls.length;
   }
-  window.open(`/api/pdfs/${id}/download`,'_blank');
+  window.open(`/api/pdfs/${id}/download?t=${encodeURIComponent(TOKEN)}`,'_blank');
 }
 
 function renderDownloads(){
@@ -886,26 +887,10 @@ function tickTimer(){if(!aiResetAt)return;const diff=aiResetAt-new Date();if(dif
 
 // ══ AI CHAT ══
 let aiLoading=false;
-let _gk='';
-async function GK(){
-  if(_gk) return _gk;
-  try{const r=await fetch('/api/ai/getkey',{headers:{'x-user-token':TOKEN}});const d=await r.json();if(d.success&&d.key){_gk=d.key;return d.key;}}catch(e){}
-  return '';
-}
-const MODELS=['gemini-2.0-flash','gemini-2.5-flash','gemini-2.0-flash-lite'];
-const AI_SYS=`You are MedBot, a helpful AI assistant for MASTER BIOMEDS. Answer ANY question on any topic. For medical questions use: 📌 Definition 🔬 Mechanism 🩺 Signs & Symptoms 💊 Treatment ⚠️ Complications 💡 Clinical Pearl.`;
-async function callGemini(q){
-  const key=await GK(); if(!key) return null;
-  for(const model of MODELS){
-    try{
-      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:AI_SYS}]},contents:[{role:'user',parts:[{text:q}]}],generationConfig:{temperature:0.7,maxOutputTokens:2000}})});
-      const d=await r.json();
-      if(d.error)continue;
-      const txt=d.candidates?.[0]?.content?.parts?.[0]?.text;
-      if(txt)return txt;
-    }catch(e){continue;}
-  }
-  return null;
+// Server-side proxy: the Worker holds the Gemini key, checks your daily points and calls the model.
+async function callAI(q){
+  const r=await fetch('/api/ai/ask',{method:'POST',headers:{'Content-Type':'application/json','x-user-token':TOKEN},body:JSON.stringify({message:q})});
+  return await r.json();
 }
 
 function askAiAbout(title,category){
@@ -926,11 +911,13 @@ async function askAI(){
   addMsg('user',q);inp.value='';inp.style.height='auto';
   const tid=addTyping();aiLoading=true;document.getElementById('ai-send').disabled=true;
   try{
-    const ans=await callGemini(q);removeEl(tid);
-    if(ans){
-      try{const r=await fetch('/api/ai/deduct',{method:'POST',headers:{'Content-Type':'application/json','x-user-token':TOKEN},body:JSON.stringify({question:q,answer:ans})});const d=await r.json();if(d.success){aiPts=d.pointsLeft;aiResetAt=new Date(d.resetAt);renderDots(aiPts);document.getElementById('ai-nav-pts').textContent=aiPts+' pts';document.getElementById('h-ai-pts').textContent=aiPts;}}catch(e){}
-      addBotMsg(ans,aiPts);
-    }else{addErr('AI failed to respond. Please check your internet and try again.');}
+    const d=await callAI(q);removeEl(tid);
+    if(d.success){
+      aiPts=d.pointsLeft;aiResetAt=new Date(d.resetAt);renderDots(aiPts);
+      document.getElementById('ai-nav-pts').textContent=aiPts+' pts';document.getElementById('h-ai-pts').textContent=aiPts;
+      addBotMsg(d.answer,aiPts);
+    }else if(d.noPoints){addNoPoints();
+    }else{addErr(d.message||'AI failed to respond. Please check your internet and try again.');}
   }catch(e){removeEl(tid);addErr('Error: '+e.message);}
   aiLoading=false;document.getElementById('ai-send').disabled=false;scrollChat();
 }

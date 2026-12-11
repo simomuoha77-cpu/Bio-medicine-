@@ -1,0 +1,41 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "master-biomeds",
+  "main": "src/index.js",
+  "compatibility_date": "2025-09-01",
+
+  // Frontend: everything in ./public is served from Cloudflare's edge.
+  // Only the paths below are sent to the Worker first; every other URL is a static file.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    "run_worker_first": ["/api/*", "/login", "/register", "/verify"]
+  },
+
+  // Backend storage
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "master-biomeds",
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    { "binding": "FILES", "bucket_name": "master-biomeds-files" }
+  ],
+
+  // Daily housekeeping (expired OTPs, stale rate-limit rows)
+  "triggers": { "crons": ["0 3 * * *"] },
+
+  "observability": { "enabled": true },
+
+  // Non-secret settings. Secrets are set with `wrangler secret put` (see README).
+  "vars": {
+    "MAIL_SENDER_NAME": "MASTER BIOMEDS",
+    "MPESA_ENV": "sandbox",
+    "SURVEY_FACILITY": "Kajiado County Referral Hospital"
+  }
+}
