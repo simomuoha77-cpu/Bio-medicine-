@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "bio-medicine",
   "main": "src/index.js",
+  "keep_vars": true,
   "compatibility_date": "2025-09-01",
 
   // Frontend: everything in ./public is served from Cloudflare's edge.
