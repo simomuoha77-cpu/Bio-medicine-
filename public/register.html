@@ -74,11 +74,28 @@ body{
 .done p{color:#5f6d68;font-size:14px;margin-bottom:24px;}
 </style>
 <link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/auth.css">
 </head>
-<body>
+<body class="auth">
 <div class="bg"></div>
+<aside class="brand-panel">
+  <div class="bp-inner-wrap">
+    <div class="bp-logo"><i class="fa-solid fa-heart-pulse"></i><span>MASTER BIOMEDS</span></div>
+    <div class="bp-inner">
+      <h2>Medical learning, built for students who want to pass.</h2>
+      <p>Books, notes and past papers in one place, with an AI study assistant when you are stuck.</p>
+      <ul class="bp-points">
+        <li><i class="fa-solid fa-check"></i><span>A growing library of medical PDFs and past papers</span></li>
+        <li><i class="fa-solid fa-check"></i><span>MedBot, an AI assistant that explains hard topics</span></li>
+        <li><i class="fa-solid fa-check"></i><span>Private burnout and wellbeing check-ins for clinical staff</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="bp-foot">&copy; 2026 Master Biomeds</div>
+</aside>
+
 <div class="box">
-  <div class="logo">
+  <div class="logo" data-sub="It only takes a minute to get started.">
     <h1><i class="fa-solid fa-heart-pulse"></i> MASTER BIOMEDS</h1>
     <p>Create your account</p>
   </div>
@@ -111,7 +128,7 @@ body{
 
   <!-- VERIFY EMAIL -->
   <div id="form-verify" style="display:none;">
-    <p style="text-align:center;color:#9fb4c2;font-size:13px;margin-bottom:20px;">
+    <p style="text-align:center;color:#66756f;font-size:13px;margin-bottom:20px;">
       We sent a 6-digit code to <strong id="verify-email-shown" style="color:#1a6b5a;"></strong>. Enter it below to activate your account.
     </p>
     <div class="field">
@@ -264,5 +281,6 @@ function hideMsg(id) {
   document.getElementById(id).style.display = "none";
 }
 </script>
+<script src="/auth.js"></script>
 </body>
 </html>

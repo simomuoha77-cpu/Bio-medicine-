@@ -67,14 +67,31 @@ body{
 @keyframes spin{to{transform:rotate(360deg)}}
 </style>
 <link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/auth.css">
 </head>
-<body>
+<body class="auth">
 <div class="bg"></div>
+<aside class="brand-panel">
+  <div class="bp-inner-wrap">
+    <div class="bp-logo"><i class="fa-solid fa-heart-pulse"></i><span>MASTER BIOMEDS</span></div>
+    <div class="bp-inner">
+      <h2>Medical learning, built for students who want to pass.</h2>
+      <p>Books, notes and past papers in one place, with an AI study assistant when you are stuck.</p>
+      <ul class="bp-points">
+        <li><i class="fa-solid fa-check"></i><span>A growing library of medical PDFs and past papers</span></li>
+        <li><i class="fa-solid fa-check"></i><span>MedBot, an AI assistant that explains hard topics</span></li>
+        <li><i class="fa-solid fa-check"></i><span>Private burnout and wellbeing check-ins for clinical staff</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="bp-foot">&copy; 2026 Master Biomeds</div>
+</aside>
+
 
 <div class="box">
-  <div class="logo">
+  <div class="logo" data-sub="Sign in to continue to your library.">
     <h1><i class="fa-solid fa-heart-pulse"></i> MASTER BIOMEDS</h1>
-    <p>Sign in to your account</p>
+    <p>Welcome back</p>
   </div>
 
   <div class="field">
@@ -370,5 +387,6 @@ fetch("/api/ads-status").then(r=>r.json()).then(d=>{
   }
 }).catch(()=>{});
 </script>
+<script src="/auth.js"></script>
 </body>
 </html>

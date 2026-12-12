@@ -1,29 +1,106 @@
-/* MASTER BIOMEDS — shared theme (loaded after each page's own CSS) */
-:root { color-scheme: light; }
+/* ==========================================================================
+   MASTER BIOMEDS — design system (loaded after each page's own CSS)
+   Palette: deep clinical green + warm neutrals. Type: Source Serif 4 / Source Sans 3.
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  --brand-900: #0b3d33; --brand-800: #0f4d41; --brand-700: #14584b; --brand-600: #1a6b5a;
+  --brand-100: #d9ece5; --brand-50: #eef6f3;
+  --ink: #1b2623; --ink-2: #3f4d48; --muted: #66756f;
+  --line: #e1e8e4; --line-2: #cdd8d2; --canvas: #f3f6f4;
+  --sh-1: 0 1px 2px rgba(16,40,32,.06);
+  --sh-2: 0 1px 2px rgba(16,40,32,.05), 0 8px 22px -10px rgba(16,40,32,.16);
+  --ecg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='260' viewBox='0 0 420 260' fill='none' stroke='%23ffffff' stroke-opacity='.075' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 150h110l20-52 34 104 26-70 20 18h210'/%3E%3Cpath d='M52 44v26M39 57h26M350 206v26M337 219h26' stroke-width='3'/%3E%3C/svg%3E");
+}
 html { -webkit-text-size-adjust: 100%; }
 body {
-  font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  background-image: none;
-  color: #1d2926;
-  -webkit-font-smoothing: antialiased;
+  font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  background: var(--canvas); color: var(--ink); line-height: 1.5;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
-h1, h2, h3, h4 { font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-weight: 700; letter-spacing: 0; }
+h1, h2, h3, h4 { font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-weight: 600; letter-spacing: -.005em; color: var(--ink); }
 button, input, select, textarea { font-family: inherit; }
-
-/* quiet, readable form controls */
-input, select, textarea { background: #fff; color: #1d2926; border: 1px solid #cfd6d1; }
-input:focus, select:focus, textarea:focus { outline: 2px solid rgba(26,107,90,.35); outline-offset: 0; border-color: #1a6b5a; }
-::placeholder { color: #8a9690; opacity: 1; }
-
-/* flat panels instead of glowing cards */
-.card, .panel, .box, [class*="-card"] { box-shadow: 0 1px 2px rgba(20,30,27,.06); }
-table th { background: #f4f5f3; }
-
-/* scrollbars */
-* { scrollbar-width: thin; scrollbar-color: #c3ccc7 transparent; }
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-thumb { background: #c3ccc7; border-radius: 4px; }
-
 a { text-underline-offset: 2px; }
-:focus-visible { outline: 2px solid #1a6b5a; outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--brand-600); outline-offset: 2px; }
+::selection { background: var(--brand-100); }
+* { scrollbar-width: thin; scrollbar-color: #c3ccc7 transparent; }
+
+/* ---------- form controls ---------- */
+input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea {
+  background: #fff; color: var(--ink); border: 1px solid var(--line-2); border-radius: 8px;
+}
+input:not([type=checkbox]):not([type=radio]):focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--brand-600); box-shadow: 0 0 0 3px rgba(26,107,90,.16);
+}
+::placeholder { color: #8d9a94; opacity: 1; }
+
+/* ---------- buttons ---------- */
+.btn, .btn-primary, .btn-outline, .btn-submit, .pdf-dl-btn, .pdf-buy-btn, .mpay-btn, .apk-dl-btn, .btn-login {
+  border-radius: 8px; font-weight: 600; letter-spacing: 0;
+  transition: background-color .15s, box-shadow .15s, transform .05s, border-color .15s;
+}
+.btn-primary, .pdf-dl-btn, .apk-dl-btn, .btn-login { background: var(--brand-600); color: #fff; box-shadow: var(--sh-1); }
+.btn-primary:hover, .pdf-dl-btn:hover, .apk-dl-btn:hover, .btn-login:hover { background: var(--brand-700); opacity: 1; }
+.btn:active, .pdf-dl-btn:active { transform: translateY(1px); }
+.btn-outline { background: #fff; color: var(--brand-700); border: 1px solid var(--line-2); }
+.btn-outline:hover { background: var(--brand-50); border-color: var(--brand-600); }
+
+/* ---------- app shell (dashboard / admin) ---------- */
+.sidebar { background: #fff; border-right: 1px solid var(--line); }
+.sb-logo h2, .sidebar h2 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; }
+.nb, .nl { border-radius: 8px; font-weight: 500; transition: background-color .15s, color .15s; }
+.nb:hover, .nl:hover { background: var(--brand-50); color: var(--brand-800); }
+.nb.active, .nl.active { background: var(--brand-50); color: var(--brand-800); font-weight: 600; box-shadow: inset 3px 0 0 var(--brand-600); }
+.nav-sec, .nav-grp { letter-spacing: .08em; font-weight: 600; }
+.main > .topbar { background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 1px 3px rgba(16,40,32,.04); }
+.page-title { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 19px; }
+.search-box { background: var(--canvas); border: 1px solid var(--line); border-radius: 999px; }
+.search-box input:not([type=checkbox]):not([type=radio]):not([type=range]), .search-box input:not([type=checkbox]):not([type=radio]):not([type=range]):focus { border: none; background: transparent; box-shadow: none; border-radius: 0; outline: none; }
+.search-box:focus-within { background: #fff; border-color: var(--brand-600); box-shadow: 0 0 0 3px rgba(26,107,90,.14); }
+.user-card { background: var(--canvas); border-radius: 10px; }
+
+/* ---------- hero banner ---------- */
+.hero {
+  background: var(--brand-800) var(--ecg) right bottom / 420px 260px no-repeat;
+  border: none; border-radius: 14px; padding: 30px 30px; color: #fff;
+  box-shadow: 0 10px 24px -14px rgba(11,61,51,.6);
+}
+.hero h1, .hero h2 { color: #fff; font-weight: 600; font-size: 28px; letter-spacing: -.01em; line-height: 1.2; }
+.hero h1 span, .hero h2 span { color: #9be3c8; }
+.hero h1, .hero h2 { margin-bottom: 10px; }
+.hero p { color: rgba(255,255,255,.82); font-size: 15px; line-height: 1.6; max-width: 560px; }
+.hero .btn-primary { background: #fff; color: var(--brand-800); box-shadow: 0 1px 2px rgba(0,0,0,.18); }
+.hero .btn-primary:hover { background: var(--brand-50); }
+.hero .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.55); }
+.hero .btn-outline:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+
+/* ---------- cards ---------- */
+.scard, .card, .pdf-card, .box-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--sh-1);
+}
+.scard { padding: 18px 18px 16px; transition: box-shadow .15s, transform .15s; }
+.scard:hover, .pdf-card:hover { box-shadow: var(--sh-2); transform: translateY(-2px); }
+.scard-ic { border-radius: 10px; }
+.scard-val { font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; font-weight: 600; letter-spacing: -.01em; }
+.scard-lbl { letter-spacing: .06em; font-weight: 600; }
+.sec-hdr h2 { font-size: 19px; }
+.pdf-thumb { background: var(--brand-50) !important; }
+.pdf-thumb i { color: rgba(26,107,90,.28) !important; }
+.pdf-body h3 { font-family: 'Source Sans 3', sans-serif; font-weight: 600; font-size: 14.5px; color: var(--ink); }
+.cat-btn { border-radius: 999px; background: #fff; color: var(--ink-2); font-weight: 600; border: 1px solid var(--line-2); padding: 7px 15px; }
+.cat-btn:hover { background: var(--brand-50); border-color: var(--brand-600); color: var(--brand-800); }
+.cat-btn.active { background: var(--brand-600); border-color: var(--brand-600); color: #fff; }
+.empty, .empty-state { color: var(--muted); }
+.empty i, .empty-state i { margin-left: auto; margin-right: auto; }
+table th { background: var(--canvas); color: var(--ink-2); font-weight: 600; }
+table td, table th { border-color: var(--line); }
+
+/* ---------- mobile bottom bar & spacing ---------- */
+@media (max-width: 760px) {
+  .section { padding: 16px 14px 90px; }
+  .hero { padding: 24px 20px; background-size: 340px 210px; }
+  .hero h1, .hero h2 { font-size: 24px; }
+  .stat-grid { gap: 10px; }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+@media print { body { background: #fff; } .hero { background: #fff; color: #000; box-shadow: none; border: 1px solid #bbb; } .hero h1, .hero h2, .hero p { color: #000; } }
