@@ -801,7 +801,7 @@ function drawStudyChart(days){
     ctx.roundRect ? ctx.roundRect(x,y,w,barH,3) : ctx.rect(x,y,w,barH);
     ctx.fill();
     ctx.fillStyle='rgba(255,255,255,0.4)';
-    ctx.font='9px 'Source Sans 3',system-ui,sans-serif, sans-serif';
+    ctx.font="9px 'Source Sans 3', sans-serif";
     ctx.textAlign='center';
     ctx.fillText(d.label[0],x+w/2,cssHeight-6);
   });
