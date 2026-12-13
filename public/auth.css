@@ -1,7 +1,7 @@
 /* Sign-in / register / verify screens (index, login, register) */
 body.auth {
   display: grid; grid-template-columns: minmax(360px, 44%) 1fr; min-height: 100vh; padding: 0;
-  background: #fff; color: var(--ink, #1b2623); align-items: stretch; justify-content: stretch;
+  background: var(--surface); color: var(--ink, var(--ink)); align-items: stretch; justify-content: stretch;
 }
 body.auth .bg { display: none; }
 
@@ -27,33 +27,33 @@ body.auth .box {
 body.auth .logo { text-align: left; margin-bottom: 26px; }
 body.auth .logo h1 { display: none; }
 body.auth .logo p {
-  font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; font-weight: 600; color: var(--ink, #1b2623);
+  font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; font-weight: 600; color: var(--ink, var(--ink));
   letter-spacing: -.012em; line-height: 1.2;
 }
-body.auth .logo::after { content: attr(data-sub); display: block; margin-top: 8px; color: var(--muted, #66756f); font-size: 15px; }
+body.auth .logo::after { content: attr(data-sub); display: block; margin-top: 8px; color: var(--muted, var(--muted)); font-size: 15px; }
 body.auth .field { margin-bottom: 18px; }
-body.auth .field label { font-size: 14px; font-weight: 600; color: #2f3c37; letter-spacing: 0; text-transform: none; margin-bottom: 7px; }
+body.auth .field label { font-size: 14px; font-weight: 600; color: var(--ink-2); letter-spacing: 0; text-transform: none; margin-bottom: 7px; }
 body.auth .field input {
-  height: 48px; padding: 0 14px; font-size: 16px; color: #1b2623; background: #fff;
-  border: 1px solid #cdd8d2; border-radius: 8px; transition: border-color .15s, box-shadow .15s;
+  height: 48px; padding: 0 14px; font-size: 16px; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line-2); border-radius: 8px; transition: border-color .15s, box-shadow .15s;
 }
 body.auth .field input:hover { border-color: #aebcb5; }
-body.auth .field input:focus { border-color: #1a6b5a; box-shadow: 0 0 0 3px rgba(26,107,90,.16); }
-body.auth .field input::placeholder { color: #8d9a94; }
+body.auth .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(26,107,90,.16); }
+body.auth .field input::placeholder { color: var(--muted); }
 body.auth .pw-wrap { position: relative; }
 body.auth .pw-wrap input { padding-right: 46px; }
-body.auth .pw-eye { position: absolute; right: 4px; top: 4px; width: 40px; height: 40px; border: none; background: transparent; color: #66756f; border-radius: 6px; cursor: pointer; font-size: 15px; }
-body.auth .pw-eye:hover { color: #14584b; background: #eef6f3; }
+body.auth .pw-eye { position: absolute; right: 4px; top: 4px; width: 40px; height: 40px; border: none; background: transparent; color: var(--muted); border-radius: 6px; cursor: pointer; font-size: 15px; }
+body.auth .pw-eye:hover { color: var(--accent-strong); background: var(--tint); }
 body.auth .pwd-strength { height: 4px; border-radius: 3px; background: #e6ece9; margin-top: 8px; }
 body.auth .btn-submit {
-  height: 50px; padding: 0 18px; font-size: 16px; font-weight: 600; border-radius: 8px; background: #1a6b5a;
+  height: 50px; padding: 0 18px; font-size: 16px; font-weight: 600; border-radius: 8px; background: var(--btn);
   box-shadow: 0 1px 2px rgba(16,40,32,.2); margin-top: 10px; transition: background-color .15s, box-shadow .15s;
 }
-body.auth .btn-submit:hover { background: #14584b; opacity: 1; box-shadow: 0 4px 12px -4px rgba(20,88,75,.55); }
+body.auth .btn-submit:hover { background: var(--btn-hover); opacity: 1; box-shadow: 0 4px 12px -4px rgba(20,88,75,.55); }
 body.auth .btn-submit:active { transform: translateY(1px); }
 body.auth .msg { text-align: left; font-size: 14px; border-radius: 8px; padding: 11px 14px; }
-body.auth .bottom { text-align: center; margin-top: 22px; font-size: 15px; color: #66756f; }
-body.auth .bottom a, body.auth a { color: #14584b; font-weight: 600; }
+body.auth .bottom { text-align: center; margin-top: 22px; font-size: 15px; color: var(--muted); }
+body.auth .bottom a, body.auth a { color: var(--accent-strong); font-weight: 600; }
 body.auth .done h2 { font-size: 24px; }
 
 /* tablet / phone: brand panel becomes a compact banner */

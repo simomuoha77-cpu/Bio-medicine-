@@ -1,3 +1,4 @@
+<script>try{if(localStorage.getItem('bm_theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <!--
   ╔══════════════════════════════════════════════╗
   ║  JuanAi Widget — embed in ANY page           ║
@@ -59,7 +60,7 @@
   border-radius:5px;background:var(--j-err);color:#fff;
   font-size:10px;font-weight:700;display:none;
   align-items:center;justify-content:center;padding:0 4px;
-  border:2px solid #f4f5f3;
+  border:2px solid var(--canvas);
 }
 #juanai-badge.show{display:flex}
 
@@ -128,7 +129,7 @@
   background:var(--j-surface);border:1px solid var(--j-border);
   color:var(--j-sub);cursor:pointer;transition:var(--j-ease);
 }
-.j-chip:hover{background:var(--j-subtle);border-color:#dde2de;color:var(--j-accent)}
+.j-chip:hover{background:var(--j-subtle);border-color:var(--line);color:var(--j-accent)}
 
 /* Message bubbles */
 .j-msg{display:flex;gap:8px;margin-bottom:14px;animation:j-up .25s ease}
@@ -138,7 +139,7 @@
   display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;
 }
 .j-avatar.ai{background:linear-gradient(var(--j-accent),var(--j-accent));color:#fff}
-.j-avatar.user{background:rgba(26,107,90,.2);color:var(--j-accent);border:1px solid #dde2de}
+.j-avatar.user{background:rgba(26,107,90,.2);color:var(--j-accent);border:1px solid var(--line)}
 .j-bubble{
   max-width:82%;padding:10px 13px;border-radius:var(--j-r);
   font-size:13.5px;line-height:1.65;word-break:break-word;
@@ -540,3 +541,4 @@ if (document.readyState === 'loading') {
 })();
 </script>
 <!-- ═══════ EMBED END ═══════ -->
+<link rel="stylesheet" href="/theme.css">

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="/theme.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy & Terms — MASTER BIOMEDS</title>
@@ -8,23 +9,23 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Source Sans 3',sans-serif;background:#f4f5f3;color:#1d2926;min-height:100vh;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--canvas);color:var(--ink);min-height:100vh;}
 .bg{position:fixed;inset:0;z-index:0;background:linear-gradient(transparent,transparent),linear-gradient(transparent,transparent);}
-nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);border-bottom:1px solid #dde2de;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
-.nav-logo{font-size:16px;font-weight:700;color:#1a6b5a;}
-.nav-logo span{color:#1d2926;}
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.nav-logo{font-size:16px;font-weight:700;color:var(--accent);}
+.nav-logo span{color:var(--ink);}
 .nav-links{display:flex;gap:6px;flex-wrap:wrap;}
-.nav-link{padding:8px 14px;border-radius:5px;font-size:13px;font-weight:500;color:#5f6d68;text-decoration:none;transition:all .2s;}
-.nav-link:hover{color:#1d2926;background:rgba(29,41,38,0.05);}
-.btn-back{padding:9px 18px;border-radius:5px;background:rgba(26,107,90,0.08);border:1px solid #dde2de;color:#1a6b5a;font-size:13px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:7px;}
+.nav-link{padding:8px 14px;border-radius:5px;font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;transition:all .2s;}
+.nav-link:hover{color:var(--ink);background:rgba(29,41,38,0.05);}
+.btn-back{padding:9px 18px;border-radius:5px;background:rgba(26,107,90,0.08);border:1px solid var(--line);color:var(--accent);font-size:13px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:7px;}
 
 /* TABS */
-.tab-bar{position:sticky;top:57px;z-index:90;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-bottom:1px solid #dde2de;padding:0 24px;display:flex;gap:0;overflow-x:auto;}
+.tab-bar{position:sticky;top:57px;z-index:90;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:0 24px;display:flex;gap:0;overflow-x:auto;}
 .tab-bar::-webkit-scrollbar{height:3px;}
 .tab-bar::-webkit-scrollbar-thumb{background:rgba(26,107,90,0.2);}
-.tab{padding:14px 18px;font-size:13px;font-weight:500;color:#5f6d68;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;background:transparent;border-left:none;border-right:none;border-top:none;font-family:'Source Sans 3',sans-serif;}
-.tab:hover{color:#1d2926;}
-.tab.active{color:#1a6b5a;border-bottom-color:#1a6b5a;}
+.tab{padding:14px 18px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;background:transparent;border-left:none;border-right:none;border-top:none;font-family:'Source Sans 3',sans-serif;}
+.tab:hover{color:var(--ink);}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);}
 
 .container{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:40px 24px 80px;}
 
@@ -33,47 +34,47 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.92);backdrop
 .page.active{display:block;}
 
 .hero-sm{text-align:center;padding:40px 0 32px;}
-.hero-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(26,107,90,0.08);border:1px solid #dde2de;border-radius:10px;padding:6px 16px;font-size:12px;color:#1a6b5a;margin-bottom:16px;}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(26,107,90,0.08);border:1px solid var(--line);border-radius:10px;padding:6px 16px;font-size:12px;color:var(--accent);margin-bottom:16px;}
 .hero-sm h1{font-size:28px;font-weight:700;margin-bottom:10px;letter-spacing:-.5px;}
-.hero-sm p{font-size:14px;color:#5f6d68;line-height:1.7;max-width:540px;margin:0 auto;}
+.hero-sm p{font-size:14px;color:var(--muted);line-height:1.7;max-width:540px;margin:0 auto;}
 
-.card{background:#ffffff;border:1px solid #dde2de;border-radius:8px;padding:28px;margin-bottom:18px;}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:28px;margin-bottom:18px;}
 .card-title{font-size:16px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px;}
-.card-title i{color:#1a6b5a;}
+.card-title i{color:var(--accent);}
 
 .info-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
-.info-list li{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:#66746f;line-height:1.6;}
-.info-list li i{color:#1a6b5a;margin-top:2px;flex-shrink:0;width:14px;}
-.info-list li i.red{color:#b42318;}
-.info-list li i.green{color:#1b7f4b;}
-.info-list li i.orange{color:#b45309;}
-.info-list li i.purple{color:#7a5c99;}
+.info-list li{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--muted);line-height:1.6;}
+.info-list li i{color:var(--accent);margin-top:2px;flex-shrink:0;width:14px;}
+.info-list li i.red{color:var(--danger);}
+.info-list li i.green{color:var(--ok);}
+.info-list li i.orange{color:var(--warn);}
+.info-list li i.purple{color:var(--purple);}
 
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
 .badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
 .badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;font-size:11px;font-weight:600;}
-.badge-blue{background:rgba(26,107,90,0.08);border:1px solid #dde2de;color:#1a6b5a;}
-.badge-green{background:rgba(27,127,75,0.08);border:1px solid rgba(27,127,75,0.15);color:#1b7f4b;}
-.badge-orange{background:rgba(180,83,9,0.08);border:1px solid rgba(180,83,9,0.15);color:#b45309;}
-.badge-purple{background:rgba(122,92,153,0.08);border:1px solid rgba(122,92,153,0.15);color:#7a5c99;}
-.badge-red{background:rgba(180,35,24,0.08);border:1px solid rgba(180,35,24,0.15);color:#b42318;}
+.badge-blue{background:rgba(26,107,90,0.08);border:1px solid var(--line);color:var(--accent);}
+.badge-green{background:rgba(27,127,75,0.08);border:1px solid rgba(27,127,75,0.15);color:var(--ok);}
+.badge-orange{background:rgba(180,83,9,0.08);border:1px solid rgba(180,83,9,0.15);color:var(--warn);}
+.badge-purple{background:rgba(122,92,153,0.08);border:1px solid rgba(122,92,153,0.15);color:var(--purple);}
+.badge-red{background:rgba(180,35,24,0.08);border:1px solid rgba(180,35,24,0.15);color:var(--danger);}
 
 .divider{height:1px;background:rgba(26,107,90,0.07);margin:28px 0;}
 
 .highlight-box{border-radius:6px;padding:18px;margin-bottom:14px;}
-.hl-blue{background:rgba(26,107,90,0.04);border:1px solid #dde2de;}
+.hl-blue{background:rgba(26,107,90,0.04);border:1px solid var(--line);}
 .hl-green{background:rgba(27,127,75,0.04);border:1px solid rgba(27,127,75,0.1);}
 .hl-red{background:rgba(180,35,24,0.04);border:1px solid rgba(180,35,24,0.1);}
 .hl-orange{background:rgba(180,83,9,0.04);border:1px solid rgba(180,83,9,0.1);}
 .hl-purple{background:rgba(122,92,153,0.04);border:1px solid rgba(122,92,153,0.1);}
 .hl-title{font-size:13px;font-weight:700;margin-bottom:10px;}
-.hl-blue .hl-title{color:#1a6b5a;}
-.hl-green .hl-title{color:#1b7f4b;}
-.hl-red .hl-title{color:#b42318;}
-.hl-orange .hl-title{color:#b45309;}
-.hl-purple .hl-title{color:#7a5c99;}
+.hl-blue .hl-title{color:var(--accent);}
+.hl-green .hl-title{color:var(--ok);}
+.hl-red .hl-title{color:var(--danger);}
+.hl-orange .hl-title{color:var(--warn);}
+.hl-purple .hl-title{color:var(--purple);}
 
-.last-updated{text-align:center;font-size:12px;color:#5f6d68;margin-top:40px;padding-top:20px;border-top:1px solid #dde2de;}
+.last-updated{text-align:center;font-size:12px;color:var(--muted);margin-top:40px;padding-top:20px;border-top:1px solid var(--line);}
 
 @media(max-width:600px){
   .two-col{grid-template-columns:1fr;}
@@ -133,7 +134,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.92);backdrop
 
     <div class="card">
       <div class="card-title"><i class="fa-solid fa-bullseye"></i> Purpose of the AI Chatbot</div>
-      <p style="font-size:13px;color:#66746f;line-height:1.7;margin-bottom:16px;">The AI assistant is designed to help medical students learn faster, get answers to academic questions, and simplify access to medical knowledge.</p>
+      <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;">The AI assistant is designed to help medical students learn faster, get answers to academic questions, and simplify access to medical knowledge.</p>
       <ul class="info-list">
         <li><i class="fa-solid fa-check green"></i> Answer medical and academic questions instantly</li>
         <li><i class="fa-solid fa-check green"></i> Explain complex medical concepts simply</li>
@@ -147,7 +148,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.92);backdrop
       <div class="card-title"><i class="fa-solid fa-mobile-screen-button"></i> Where Can Students Access the AI?</div>
       <div class="two-col">
         <div>
-          <p style="font-size:12px;color:#5f6d68;margin-bottom:10px;">Available on these pages:</p>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Available on these pages:</p>
           <ul class="info-list">
             <li><i class="fa-solid fa-house"></i> Home / Dashboard</li>
             <li><i class="fa-solid fa-file-pdf"></i> PDF Reader section</li>
@@ -156,7 +157,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.92);backdrop
           </ul>
         </div>
         <div>
-          <p style="font-size:12px;color:#5f6d68;margin-bottom:10px;">Optimized for:</p>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Optimized for:</p>
           <ul class="info-list">
             <li><i class="fa-brands fa-android orange"></i> Android devices</li>
             <li><i class="fa-brands fa-apple"></i> iOS devices</li>
@@ -168,8 +169,8 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.92);backdrop
     </div>
 
     <div class="card">
-      <div class="card-title"><i class="fa-solid fa-rocket" style="color:#7a5c99;"></i> Future AI Features</div>
-      <p style="font-size:13px;color:#66746f;margin-bottom:16px;">Exciting AI features coming in future updates:</p>
+      <div class="card-title"><i class="fa-solid fa-rocket" style="color:var(--purple);"></i> Future AI Features</div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Exciting AI features coming in future updates:</p>
       <div class="badge-row">
         <span class="badge badge-purple"><i class="fa-solid fa-microphone"></i> Voice Assistant</span>
         <span class="badge badge-blue"><i class="fa-solid fa-language"></i> Multilingual Chatbot</span>
@@ -192,8 +193,8 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.92);backdrop
     </div>
 
     <div class="card">
-      <div class="card-title"><i class="fa-solid fa-check-circle" style="color:#1b7f4b;"></i> Allowed Usage</div>
-      <p style="font-size:13px;color:#66746f;margin-bottom:14px;">Users of MASTER BIOMEDS are permitted to:</p>
+      <div class="card-title"><i class="fa-solid fa-check-circle" style="color:var(--ok);"></i> Allowed Usage</div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Users of MASTER BIOMEDS are permitted to:</p>
       <ul class="info-list">
         <li><i class="fa-solid fa-check green"></i> Read PDFs and educational materials online</li>
         <li><i class="fa-solid fa-check green"></i> Download educational resources for personal study</li>
@@ -206,8 +207,8 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.92);backdrop
     </div>
 
     <div class="card">
-      <div class="card-title"><i class="fa-solid fa-ban" style="color:#b42318;"></i> Prohibited Activities</div>
-      <p style="font-size:13px;color:#66746f;margin-bottom:14px;">The following activities are strictly prohibited:</p>
+      <div class="card-title"><i class="fa-solid fa-ban" style="color:var(--danger);"></i> Prohibited Activities</div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">The following activities are strictly prohibited:</p>
       <ul class="info-list">
         <li><i class="fa-solid fa-xmark red"></i> Upload malicious, harmful, or inappropriate files</li>
         <li><i class="fa-solid fa-xmark red"></i> Distribute illegal, pirated, or copyright-infringing content</li>
@@ -244,7 +245,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.92);backdrop
 
     <div class="card">
       <div class="card-title"><i class="fa-solid fa-gavel"></i> Platform Rights</div>
-      <p style="font-size:13px;color:#66746f;margin-bottom:14px;">MASTER BIOMEDS reserves the right to:</p>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">MASTER BIOMEDS reserves the right to:</p>
       <ul class="info-list">
         <li><i class="fa-solid fa-circle orange"></i> Remove inappropriate or policy-violating content</li>
         <li><i class="fa-solid fa-circle orange"></i> Update terms and policies at any time</li>
@@ -267,7 +268,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.92);backdrop
 
     <div class="card">
       <div class="card-title"><i class="fa-solid fa-database"></i> What Data We Store</div>
-      <p style="font-size:13px;color:#66746f;margin-bottom:14px;">The platform may store limited data to improve your experience:</p>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">The platform may store limited data to improve your experience:</p>
       <div class="two-col">
         <div>
           <div class="highlight-box hl-blue">
@@ -295,8 +296,8 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.92);backdrop
     </div>
 
     <div class="card">
-      <div class="card-title"><i class="fa-solid fa-circle-check" style="color:#1b7f4b;"></i> How We Use Your Data</div>
-      <p style="font-size:13px;color:#66746f;margin-bottom:14px;">Data is used exclusively to improve your experience:</p>
+      <div class="card-title"><i class="fa-solid fa-circle-check" style="color:var(--ok);"></i> How We Use Your Data</div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Data is used exclusively to improve your experience:</p>
       <ul class="info-list">
         <li><i class="fa-solid fa-check green"></i> Improve user experience and interface</li>
         <li><i class="fa-solid fa-check green"></i> Provide better content recommendations</li>
@@ -307,7 +308,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.92);backdrop
     </div>
 
     <div class="card">
-      <div class="card-title"><i class="fa-solid fa-ban" style="color:#b42318;"></i> What We Do NOT Do</div>
+      <div class="card-title"><i class="fa-solid fa-ban" style="color:var(--danger);"></i> What We Do NOT Do</div>
       <div class="highlight-box hl-red">
         <ul class="info-list">
           <li><i class="fa-solid fa-xmark red"></i> We do NOT sell personal information to third parties</li>
@@ -321,7 +322,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.92);backdrop
 
     <div class="card">
       <div class="card-title"><i class="fa-solid fa-lock"></i> Security Measures</div>
-      <p style="font-size:13px;color:#66746f;margin-bottom:14px;">We implement multiple layers of security to protect your data:</p>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">We implement multiple layers of security to protect your data:</p>
       <div class="badge-row">
         <span class="badge badge-blue"><i class="fa-solid fa-lock"></i> Encrypted Passwords</span>
         <span class="badge badge-green"><i class="fa-solid fa-cloud"></i> Secure Cloud Storage</span>
@@ -334,12 +335,12 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.92);backdrop
 
     <div class="card">
       <div class="card-title"><i class="fa-solid fa-envelope"></i> Contact for Privacy Concerns</div>
-      <p style="font-size:13px;color:#66746f;margin-bottom:16px;">If you have any privacy concerns or wish to request data deletion, contact us:</p>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">If you have any privacy concerns or wish to request data deletion, contact us:</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        <a href="mailto:studentshelplibrary@gmail.com" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:5px;background:rgba(26,107,90,0.07);border:1px solid #dde2de;color:#1a6b5a;text-decoration:none;font-size:13px;font-weight:600;">
+        <a href="mailto:studentshelplibrary@gmail.com" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:5px;background:rgba(26,107,90,0.07);border:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:13px;font-weight:600;">
           <i class="fa-solid fa-envelope"></i> studentshelplibrary@gmail.com
         </a>
-        <a href="https://wa.link/xxz72n" target="_blank" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:5px;background:rgba(46,125,50,0.07);border:1px solid rgba(46,125,50,0.2);color:#2e7d32;text-decoration:none;font-size:13px;font-weight:600;">
+        <a href="https://wa.link/xxz72n" target="_blank" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:5px;background:rgba(46,125,50,0.07);border:1px solid rgba(46,125,50,0.2);color:var(--ok);text-decoration:none;font-size:13px;font-weight:600;">
           <i class="fa-brands fa-whatsapp"></i> WhatsApp Support
         </a>
       </div>

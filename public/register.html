@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="/theme.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Register — MASTER BIOMEDS</title>
@@ -10,7 +11,7 @@
 *{margin:0;padding:0;box-sizing:border-box;}
 body{
   font-family:'Source Sans 3',sans-serif;
-  background:#f4f5f3;color:white;
+  background:var(--canvas);color:white;
   min-height:100vh;display:flex;
   align-items:center;justify-content:center;padding:20px;
 }
@@ -23,32 +24,32 @@ body{
 .box{
   position:relative;z-index:1;
   width:440px;max-width:95vw;
-  background:#ffffff;
-  border:1px solid #dde2de;
+  background:var(--surface);
+  border:1px solid var(--line);
   border-radius:10px;padding:44px 38px;
 }
 .logo{text-align:center;margin-bottom:32px;}
-.logo h1{font-size:22px;font-weight:700;color:#1a6b5a;margin-bottom:6px;}
-.logo p{font-size:13px;color:#5f6d68;}
+.logo h1{font-size:22px;font-weight:700;color:var(--accent);margin-bottom:6px;}
+.logo p{font-size:13px;color:var(--muted);}
 
 .field{margin-bottom:16px;}
-.field label{display:block;font-size:11px;font-weight:600;color:#5f6d68;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px;}
+.field label{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:7px;}
 .field input{
-  width:100%;background:#eff1ee;border:1px solid #dde2de;
+  width:100%;background:var(--surface-2);border:1px solid var(--line);
   border-radius:6px;padding:13px 16px;color:white;
   font-family:'Source Sans 3',sans-serif;font-size:14px;outline:none;transition:border-color .2s;
 }
-.field input:focus{border-color:#dde2de;}
+.field input:focus{border-color:var(--line);}
 
 /* Password strength */
-.pwd-strength{height:3px;border-radius:2px;margin-top:6px;transition:all .3s;background:#eff1ee;}
-.pwd-strength.weak{background:#b42318;width:33%;}
-.pwd-strength.medium{background:#b45309;width:66%;}
-.pwd-strength.strong{background:#1b7f4b;width:100%;}
+.pwd-strength{height:3px;border-radius:2px;margin-top:6px;transition:all .3s;background:var(--surface-2);}
+.pwd-strength.weak{background:var(--danger);width:33%;}
+.pwd-strength.medium{background:var(--warn);width:66%;}
+.pwd-strength.strong{background:var(--ok);width:100%;}
 
 .btn-submit{
   width:100%;padding:14px;
-  background:linear-gradient(#1a6b5a,#1a6b5a);
+  background:linear-gradient(var(--accent),var(--accent));
   border:none;border-radius:6px;color:#fff;font-family:'Source Sans 3',sans-serif;
   font-size:14px;font-weight:700;cursor:pointer;transition:opacity .2s;margin-top:8px;
   display:flex;align-items:center;justify-content:center;gap:8px;
@@ -60,18 +61,18 @@ body{
 @keyframes sp{to{transform:rotate(360deg)}}
 
 .msg{text-align:center;font-size:13px;margin-top:12px;padding:10px;border-radius:5px;display:none;}
-.msg.error{background:rgba(180,35,24,0.1);border:1px solid rgba(180,35,24,0.2);color:#b42318;}
-.msg.success{background:rgba(27,127,75,0.1);border:1px solid rgba(27,127,75,0.2);color:#1b7f4b;}
+.msg.error{background:rgba(180,35,24,0.1);border:1px solid rgba(180,35,24,0.2);color:var(--danger);}
+.msg.success{background:rgba(27,127,75,0.1);border:1px solid rgba(27,127,75,0.2);color:var(--ok);}
 
-.bottom{text-align:center;margin-top:20px;font-size:13px;color:#5f6d68;}
-.bottom a{color:#1a6b5a;text-decoration:none;font-weight:600;}
+.bottom{text-align:center;margin-top:20px;font-size:13px;color:var(--muted);}
+.bottom a{color:var(--accent);text-decoration:none;font-weight:600;}
 .bottom a:hover{text-decoration:underline;}
 
 /* Success screen */
 .done{display:none;text-align:center;padding:20px 0;}
-.done i{font-size:56px;color:#1b7f4b;margin-bottom:16px;display:block;}
+.done i{font-size:56px;color:var(--ok);margin-bottom:16px;display:block;}
 .done h2{font-size:20px;font-weight:700;margin-bottom:8px;}
-.done p{color:#5f6d68;font-size:14px;margin-bottom:24px;}
+.done p{color:var(--muted);font-size:14px;margin-bottom:24px;}
 </style>
 <link rel="stylesheet" href="/theme.css">
 <link rel="stylesheet" href="/auth.css">
@@ -128,8 +129,8 @@ body{
 
   <!-- VERIFY EMAIL -->
   <div id="form-verify" style="display:none;">
-    <p style="text-align:center;color:#66756f;font-size:13px;margin-bottom:20px;">
-      We sent a 6-digit code to <strong id="verify-email-shown" style="color:#1a6b5a;"></strong>. Enter it below to activate your account.
+    <p style="text-align:center;color:var(--muted);font-size:13px;margin-bottom:20px;">
+      We sent a 6-digit code to <strong id="verify-email-shown" style="color:var(--accent);"></strong>. Enter it below to activate your account.
     </p>
     <div class="field">
       <label>Verification Code</label>

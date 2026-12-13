@@ -4,6 +4,7 @@ import { newId, nowIso, hmacHex, sha256Hex, clientIp, randomInt, weekStart, clam
 import { publicInstrument, INSTRUMENT_VERSION, ALL_ITEMS, SCALES, ELIGIBLE_CADRES } from "../burnout/instrument.js";
 import { validateSubmission, scoreAnswers, toRow } from "../burnout/scoring.js";
 import { buildAnalytics } from "../burnout/analytics.js";
+import { isCrisis, CRISIS_REPLY, coachReply, planReply, reportDraft, REPORT_SECTIONS } from "../burnout/ai.js";
 
 const bur = new Hono();
 
@@ -118,6 +119,46 @@ bur.post("/api/burnout/submit", async (c) => {
   return c.json({ success: true, saved: true, result: scored });
 });
 
+
+// ───────────── AI features (nothing is stored; only server-scored numbers reach the model) ─────────────
+const scoreIfValid = (answers) => {
+  if (!answers || typeof answers !== "object") return null;
+  const v = validateSubmission({ answers }, "selfcheck");
+  return v.ok ? scoreAnswers(v.answers) : null;
+};
+const aiFail = (c, e) => c.json({ success: false, message: e?.message === "AI is not configured" ? "The AI coach isn't switched on yet. Ask the administrator to add the AI key." : "The AI coach is busy right now. Please try again in a moment." }, 503);
+
+bur.post("/api/burnout/ai/coach", async (c) => {
+  if (tooBig(c)) return c.json({ success: false, message: "Request too large" }, 413);
+  const body = await c.req.json().catch(() => ({}));
+  const message = String(body.message || "").trim().slice(0, 1500);
+  if (!message) return c.json({ success: false, message: "Type a message first." }, 400);
+  const rl = await rateLimit(c, await ipKey(c, "coach"), 60, 3600);
+  if (rl.limited) return c.json({ success: false, message: "You're sending messages quickly. Please wait a few minutes." }, 429);
+  // Safety first: never route a crisis message through normal coaching.
+  if (isCrisis(message)) return c.json({ success: true, crisis: true, answer: CRISIS_REPLY });
+  try {
+    const answer = await coachReply(c.env, { message, history: Array.isArray(body.history) ? body.history : [], result: scoreIfValid(body.answers) });
+    return c.json({ success: true, answer });
+  } catch (e) {
+    return aiFail(c, e);
+  }
+});
+
+bur.post("/api/burnout/ai/plan", async (c) => {
+  if (tooBig(c)) return c.json({ success: false, message: "Request too large" }, 413);
+  const body = await c.req.json().catch(() => ({}));
+  const result = scoreIfValid(body.answers);
+  if (!result) return c.json({ success: false, message: "Complete the self-check first so the plan can match your results." }, 400);
+  const rl = await rateLimit(c, await ipKey(c, "plan"), 15, 3600);
+  if (rl.limited) return c.json({ success: false, message: "Too many plans requested. Try again later." }, 429);
+  try {
+    return c.json({ success: true, plan: await planReply(c.env, result) });
+  } catch (e) {
+    return aiFail(c, e);
+  }
+});
+
 // ═══════════════════════════ ADMIN (researcher) ═══════════════════════════
 const AB = "/api/mbx9k/burnout";
 bur.use(`${AB}/*`, adminAuth);
@@ -187,6 +228,25 @@ bur.get(`${AB}/analytics`, async (c) => {
   const flag = datasetFlag(c);
   const [rows, cfg] = await Promise.all([loadRows(c.env.DB, flag), studyConfig(c.env)]);
   return c.json({ success: true, dataset: flag ? "pilot" : "live", analytics: buildAnalytics(rows, { rosterSize: flag ? 0 : cfg.rosterSize }) });
+});
+
+
+// AI research assistant: drafts write-up sections from the AGGREGATED analytics only.
+bur.post(`${AB}/ai/report`, async (c) => {
+  const b = await c.req.json().catch(() => ({}));
+  const section = String(b.section || "");
+  if (!REPORT_SECTIONS[section]) return c.json({ success: false, message: "Unknown section", sections: Object.keys(REPORT_SECTIONS) }, 400);
+  const flag = b.dataset === "pilot" ? 1 : 0;
+  const [rows, cfg] = await Promise.all([loadRows(c.env.DB, flag), studyConfig(c.env)]);
+  const analytics = buildAnalytics(rows, { rosterSize: flag ? 0 : cfg.rosterSize });
+  if (analytics.withheld) return c.json({ success: false, message: analytics.message }, 400);
+  try {
+    const text = await reportDraft(c.env, analytics, section, cfg.facility);
+    await logActivity(c.env.DB, "survey_ai_report", `AI draft: ${section} (${flag ? "pilot" : "live"}, n=${analytics.n})`, "admin001");
+    return c.json({ success: true, section, n: analytics.n, text });
+  } catch (e) {
+    return aiFail(c, e);
+  }
 });
 
 // ── CSV export (for SPSS / R / Excel) ──

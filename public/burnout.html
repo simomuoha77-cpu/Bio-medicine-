@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="/theme.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Burnout &amp; Wellbeing — MASTER BIOMEDS</title>
@@ -17,17 +18,17 @@ a{color:var(--accent)}
 .wrap{max-width:860px;margin:0 auto;padding:22px 18px 80px}
 .tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
 .tab{background:var(--s1);border:1px solid var(--border);color:var(--muted);padding:9px 16px;border-radius:5px;font:600 13px 'Source Sans 3';cursor:pointer}
-.tab.on{color:var(--accent);background:rgba(26,107,90,.08);border-color:#dde2de}
+.tab.on{color:var(--accent);background:rgba(26,107,90,.08);border-color:var(--line)}
 .card{background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:22px;margin-bottom:16px}
-.hero{background:#fff;border:1px solid #dde2de;border-left:4px solid #1a6b5a;border-radius:6px;padding:28px;margin-bottom:18px}
+.hero{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:28px;margin-bottom:18px}
 .hero h2{font-size:24px;margin-bottom:8px}.hero h2 span{color:var(--accent)}.hero p{color:var(--muted);font-size:13.5px}
 h3{font-size:15px;margin-bottom:8px}p.m,li.m{color:var(--muted);font-size:13px}
-ul{padding-left:18px}li{margin-bottom:6px;font-size:13px;color:#3d4a45}
+ul{padding-left:18px}li{margin-bottom:6px;font-size:13px;color:var(--ink-2)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .mode{cursor:pointer;transition:.2s}.mode:hover{border-color:var(--accent);transform:translateY(-2px)}
 .mode i{font-size:22px;color:var(--accent);margin-bottom:10px;display:block}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:6px;border:none;font:600 13px 'Source Sans 3';cursor:pointer;background:linear-gradient(var(--accent),var(--accent));color:#ffffff}
-.btn.ghost{background:rgba(26,107,90,.07);border:1px solid #dde2de;color:var(--accent)}
+.btn.ghost{background:rgba(26,107,90,.07);border:1px solid var(--line);color:var(--accent)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 input[type=text]{width:100%;background:var(--s2);border:1px solid var(--border);border-radius:6px;padding:13px;color:var(--text);font:600 18px 'Source Sans 3';letter-spacing:4px;text-align:center;text-transform:uppercase}
 textarea{width:100%;background:var(--s2);border:1px solid var(--border);border-radius:6px;padding:12px;color:var(--text);font:13px 'Source Sans 3';min-height:90px;resize:vertical}
@@ -42,8 +43,8 @@ textarea{width:100%;background:var(--s2);border:1px solid var(--border);border-r
 .opt input:focus-visible+span{outline:2px solid var(--accent)}
 .sel{display:flex;flex-direction:column;gap:6px}.sel .opt span{text-align:left;padding:11px 14px;font-size:13px}
 .row{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
-.err{background:rgba(180,35,24,.08);border:1px solid rgba(180,35,24,.3);color:#b42318;padding:10px 14px;border-radius:6px;font-size:13px;margin:12px 0}
-.notice{background:rgba(26,107,90,.05);border:1px solid #dde2de;border-radius:6px;padding:14px;font-size:12.5px;color:#3f4d48}
+.err{background:rgba(180,35,24,.08);border:1px solid rgba(180,35,24,.3);color:var(--danger);padding:10px 14px;border-radius:6px;font-size:13px;margin:12px 0}
+.notice{background:rgba(26,107,90,.05);border:1px solid var(--line);border-radius:6px;padding:14px;font-size:12.5px;color:var(--ink-2)}
 .chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:13px;cursor:pointer}.chk input{margin-top:4px;accent-color:var(--accent);width:17px;height:17px}
 .meter{margin:12px 0}.meter .l{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
 .bar{height:12px;background:var(--s2);border-radius:5px;overflow:hidden;position:relative}.bar>i{display:block;height:100%;border-radius:5px}
@@ -52,12 +53,27 @@ textarea{width:100%;background:var(--s2);border:1px solid var(--border);border-r
 .tag.low{background:rgba(27,127,75,.12);color:var(--green)}.tag.moderate{background:rgba(180,83,9,.14);color:var(--orange)}.tag.high{background:rgba(180,35,24,.14);color:var(--red)}
 .fb{border-left:3px solid var(--accent);padding:10px 14px;margin:10px 0;background:var(--s2);border-radius:0 10px 10px 0}
 .fb.good{border-color:var(--green)}.fb.warn{border-color:var(--orange)}.fb.alert{border-color:var(--red)}
-.fb b{font-size:13px}.fb p{font-size:12.5px;color:#3d4a45}
+.fb b{font-size:13px}.fb p{font-size:12.5px;color:var(--ink-2)}
 .sc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:560px){.sc{grid-template-columns:1fr}.opt{flex:1 1 60px;min-width:60px}.opt span{font-size:10.5px;padding:8px 2px}}
 .res li{list-style:none}.res{padding:0}
+
+.chat{display:flex;flex-direction:column;gap:10px;max-height:52vh;min-height:180px;overflow-y:auto;padding:4px 2px 10px}
+.msg{max-width:88%;padding:10px 14px;border-radius:12px;font-size:14px;line-height:1.55}
+.msg.me{align-self:flex-end;background:var(--btn);color:#fff;border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:var(--s2);color:var(--text);border:1px solid var(--border);border-bottom-left-radius:4px}
+.msg.crisis{border-color:var(--danger);background:var(--s1);box-shadow:inset 4px 0 0 var(--danger)}
+.msg p{margin:0 0 8px}.msg p:last-child{margin:0}.msg ul{margin:4px 0 8px 18px;padding:0}.msg li{margin:0 0 4px;color:inherit}.msg h4{font-size:14px;margin:10px 0 4px;font-family:'Source Serif 4',Georgia,serif}
+.typing{color:var(--muted);font-size:13px;font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:1px solid var(--line-2);background:var(--s1);color:var(--accent-strong);border-radius:999px;padding:7px 13px;font:600 13px inherit;cursor:pointer}
+.chip:hover{background:var(--tint)}
+.chat-in{display:flex;gap:8px;align-items:flex-end;margin-top:6px}.chat-in textarea{min-height:44px;resize:none;font-size:15px;padding:11px 13px}.chat-in .btn{height:44px;padding:0 16px}
+.plan{margin-top:14px;border-left:4px solid var(--accent)}
+#coach-ctx{color:var(--muted);font-size:13px}
+.plan p{font-size:14px;color:var(--ink-2);margin:0 0 8px}.plan ul{margin:4px 0 8px 18px;padding:0}.plan li{font-size:14px;color:var(--ink-2);margin-bottom:4px}.plan h4{font-size:15px;margin:12px 0 4px}
 .hide{display:none!important}
-@media print{.top,.tabs,.row,.noprint{display:none!important}body{background:#fff;color:#000}.card,.hero{border:1px solid #bbb;background:#fff}.fb{background:#f4f4f4}}
+@media print{.top,.tabs,.row,.noprint{display:none!important}body{background:var(--surface);color:#000}.card,.hero{border:1px solid #bbb;background:var(--surface)}.fb{background:#f4f4f4}}
 </style>
 <link rel="stylesheet" href="/theme.css">
 </head>
@@ -71,6 +87,7 @@ textarea{width:100%;background:var(--s2);border:1px solid var(--border);border-r
     <button class="tab on" data-t="learn">Understand burnout</button>
     <button class="tab" data-t="take">Take the assessment</button>
     <button class="tab" data-t="help">Support &amp; strategies</button>
+    <button class="tab" data-t="coach"><i class="fa-solid fa-wand-magic-sparkles"></i> AI coach</button>
   </div>
 
   <!-- LEARN -->
@@ -108,6 +125,19 @@ textarea{width:100%;background:var(--s2);border:1px solid var(--border);border-r
     <div class="card"><h3><i class="fa-solid fa-phone" style="color:var(--green)"></i> If you need to talk to someone</h3><ul class="res" id="help-res"></ul>
       <p class="m" style="margin-top:8px">Numbers can change — please confirm them if a call doesn't connect. In an emergency call 999 or 112.</p></div>
   </section>
+
+  <!-- AI COACH -->
+  <section id="t-coach" class="hide">
+    <div class="card">
+      <h3><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--accent)"></i> Your wellbeing coach</h3>
+      <p class="m">Ask about stress, burnout, sleep, shifts, coping or what to request from your hospital. Answers follow the Job Demands-Resources approach used in the Kajiado study.</p>
+      <div class="notice" style="margin:12px 0"><b>Please note:</b> this is an AI coach, not a doctor or counsellor, and it cannot diagnose. Messages are not saved. If you take the self-check first, your scores (never your name) are shared with the coach so its advice fits you.</div>
+      <div id="coach-ctx" class="m" style="margin-bottom:8px"></div>
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <div class="chat-in"><textarea id="chat-text" rows="1" maxlength="1500" placeholder="Type your question..."></textarea><button class="btn" id="chat-send" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button></div>
+    </div>
+  </section>
 </div>
 
 <script>
@@ -118,8 +148,10 @@ const DRAFT='bw_draft_v1';
 // ── tabs ──
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
-  ['learn','take','help'].forEach(t=>$('#t-'+t).classList.toggle('hide',t!==b.dataset.t));
+  ['learn','take','help','coach'].forEach(t=>$('#t-'+t).classList.toggle('hide',t!==b.dataset.t));
+  if(b.dataset.t==='coach')initCoach();
 });
+function showTab(n){document.querySelector('.tab[data-t="'+n+'"]').click()}
 
 async function init(){
   try{
@@ -226,7 +258,7 @@ async function submit(){
   try{
     const r=await (await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})).json();
     if(!r.success){$('#werr').innerHTML=`<div class="err">${esc(r.message)}</div>`;btn.disabled=false;btn.innerHTML='Finish';return}
-    localStorage.removeItem(DRAFT); state.step='done'; results(r);
+    localStorage.removeItem(DRAFT); window.__answers=Object.assign({},state.answers); window.__result=r.result; state.step='done'; results(r);
   }catch{ $('#werr').innerHTML='<div class="err">Connection problem — your answers are still saved on this device. Please try again.</div>';btn.disabled=false;btn.innerHTML='Finish'}
 }
 
@@ -251,8 +283,55 @@ function results(r){
     <div><h3 style="font-size:13px">Drains vs refuels</h3><p class="m">Job demands <b>${J.demands.toFixed(1)}</b> · Job resources <b>${J.resources.toFixed(1)}</b> (out of 5)<br><b style="color:var(--text)">${jv}</b></p><p class="m" style="margin-top:6px">Coping — active ${C.active.toFixed(1)} · avoiding ${C.avoidant.toFixed(1)} (out of 4)</p></div></div></div>
   <div class="card"><h3>What this means for you</h3>${R.feedback.map(f=>`<div class="fb ${f.tone}"><b>${esc(f.title)}</b><p>${esc(f.text)}</p></div>`).join('')}</div>
   <div class="card"><h3><i class="fa-solid fa-phone" style="color:var(--green)"></i> Support</h3><ul class="res">${R.resources.map(x=>`<li class="m"><b style="color:var(--text)">${esc(x.name)}</b>${x.contact?` — ${esc(x.contact)}`:''}<br>${esc(x.note)}</li>`).join('')}</ul></div>
+  <div class="card noprint"><h3><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--accent)"></i> Go further with AI</h3><p class="m">Turn these results into a plan you can actually follow, or talk them through with the coach. Only your scores are used, never your name.</p>
+    <div class="row" style="margin-top:12px"><button class="btn" id="plan-btn" onclick="makePlan()">Make my 7-day plan</button><button class="btn ghost" onclick="showTab('coach')">Talk to the coach</button></div><div id="plan-out"></div></div>
   <div class="row noprint"><button class="btn ghost" onclick="window.print()"><i class="fa-solid fa-print"></i> Print / save PDF</button><button class="btn" onclick="renderMode()">Done</button></div>`;
   window.scrollTo({top:0,behavior:'smooth'});
+}
+// ── AI helpers ──
+function md(t){
+  var h=esc(t),out=[],inList=false;
+  h.split(/\n/).forEach(function(line){
+    var l=line.trim();
+    if(/^(-|\*)\s+/.test(l)){ if(!inList){out.push('<ul>');inList=true} out.push('<li>'+l.replace(/^(-|\*)\s+/,'')+'</li>'); return; }
+    if(inList){out.push('</ul>');inList=false}
+    if(/^#{1,4}\s+/.test(l)) out.push('<h4>'+l.replace(/^#{1,4}\s+/,'')+'</h4>');
+    else if(l) out.push('<p>'+l+'</p>');
+  });
+  if(inList) out.push('</ul>');
+  return out.join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+}
+var chatHist=[], coachReady=false, busy=false;
+function addMsg(role,html,cls){var d=document.createElement('div');d.className='msg '+role+(cls?' '+cls:'');d.innerHTML=html;var c=$('#chat');c.appendChild(d);c.scrollTop=c.scrollHeight;return d}
+function initCoach(){
+  $('#coach-ctx').innerHTML=window.__answers?'<i class="fa-solid fa-circle-check" style="color:var(--ok)"></i> The coach can see your latest self-check scores.':'Tip: take the self-check first and the coach will tailor its advice to your scores.';
+  if(coachReady) return; coachReady=true;
+  addMsg('bot',md('Hello - I\'m your wellbeing coach. What is weighing on you most at work right now?'));
+  var starters=['I feel exhausted after every shift','How do I cope after a patient dies?','How do I ask my supervisor for help?','What is the difference between stress and burnout?'];
+  $('#chips').innerHTML=starters.map(function(q){return '<button class="chip" type="button">'+esc(q)+'</button>'}).join('');
+  $('#chips').onclick=function(e){var b=e.target.closest('.chip');if(b){$('#chat-text').value=b.textContent;sendChat()}};
+  $('#chat-send').onclick=sendChat;
+  $('#chat-text').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});
+}
+async function sendChat(){
+  var ta=$('#chat-text'),msg=ta.value.trim(); if(!msg||busy) return;
+  busy=true; ta.value=''; $('#chips').innerHTML='';
+  addMsg('me',esc(msg)); var wait=addMsg('bot','<span class="typing">Thinking...</span>');
+  try{
+    var r=await (await fetch('/api/burnout/ai/coach',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg,history:chatHist,answers:window.__answers||null})})).json();
+    wait.remove();
+    if(r.success){ addMsg('bot',md(r.answer),r.crisis?'crisis':''); chatHist.push({role:'user',text:msg},{role:'model',text:r.answer}); chatHist=chatHist.slice(-8) }
+    else addMsg('bot',esc(r.message||'Something went wrong.'));
+  }catch(e){ wait.remove(); addMsg('bot','Connection problem. Please try again.') }
+  busy=false;
+}
+async function makePlan(){
+  var b=$('#plan-btn'),o=$('#plan-out'); b.disabled=true; b.textContent='Writing your plan...'; o.innerHTML='';
+  try{
+    var r=await (await fetch('/api/burnout/ai/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answers:window.__answers})})).json();
+    o.innerHTML=r.success?'<div class="card plan" style="margin-top:14px">'+md(r.plan)+'<p class="m" style="margin-top:10px;font-size:12px">AI-written guidance, not medical advice. You can print this page to keep your plan.</p></div>':'<div class="err">'+esc(r.message)+'</div>';
+  }catch(e){ o.innerHTML='<div class="err">Connection problem. Please try again.</div>' }
+  b.disabled=false; b.textContent='Make my 7-day plan';
 }
 init();
 </script>

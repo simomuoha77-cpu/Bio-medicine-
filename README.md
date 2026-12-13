@@ -81,6 +81,19 @@ Source: *Burnout among Emergency Medical Personnel at Kajiado County Hospital*. 
 3. WHO-5 is free to use (WHO / Psychiatric Research Unit). Helpline numbers (Kenya Red Cross 1199, Befrienders Kenya 0722 178 177) were checked online but can change — confirm before printing.
 4. With an ED of ~30–60 staff, even banded demographics can identify people. Treat CSV exports as sensitive, and get ethics/NACOSTI/facility approval before collecting live data.
 
+## AI features (burnout module) and dark mode
+
+Needs the secret `GEMINI_API_KEY` (Google AI Studio). Without it the AI buttons show a clear "not switched on yet" message; everything else works.
+
+| Feature | Where | What it does |
+|---|---|---|
+| **AI wellbeing coach** | `/burnout.html` → *AI coach* | Chat grounded in the research note (`src/burnout/knowledge.js`): drains vs refuels, stress vs burnout, individual and hospital-level strategies. Uses the person's self-check scores if available. **Crisis messages never go to the model**: the user gets a fixed supportive reply with 1199 / Befrienders / 999 (`CRISIS_RE`, covered by tests). |
+| **AI 7-day plan** | after the self-check | Personal plan from the server-scored results (the client cannot inject numbers). Nothing is stored. |
+| **AI research assistant** | `/burnout-admin.html` → *AI write-up* | Drafts Results, Discussion, Recommendations/roadmap, county policy brief and abstract from the **aggregated, small-group-suppressed** analytics only. Raw rows and free-text suggestions are never sent. Output is labelled as an AI draft to verify. |
+| **Dark mode** | toggle on every page (menu switch on dashboard/admin) | Saved per device in `localStorage` (`bm_theme`), applied before first paint. All colours come from the variables in `public/theme.css`. |
+
+Privacy notes for your ethics form: AI features send only scores (no names, codes or IPs) to Google's Gemini API; the coach is rate-limited per hashed IP; chat messages are not stored.
+
 ## Security fixes made during the port
 - Admin/user tokens were `base64("id:time")` — anyone could forge an admin token. Now HS256 JWTs.
 - Default admin credentials removed; admin comparison is constant-time and rate-limited.

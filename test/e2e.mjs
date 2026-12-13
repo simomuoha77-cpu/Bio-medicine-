@@ -85,4 +85,17 @@ assert.equal((await post("/api/mbx9k/burnout/settings", { open: false }, ah)).bo
 assert.equal((await sub("ZZZZ-ZZZZ", 0)).status, 403); await post("/api/mbx9k/burnout/settings", { open: true }, ah); ok("study can be closed");
 assert.equal((await j("/api/mbx9k/burnout/responses?dataset=live", { method: "DELETE", headers: ah })).status, 400);
 assert.equal((await j("/api/mbx9k/burnout/responses?dataset=pilot", { method: "DELETE", headers: ah })).body.deleted, 6); ok("live delete needs confirmation; pilot wipe works");
+
+// ───── AI features (no Gemini key in this test environment, so the model path itself is covered by unit tests with a mock) ─────
+const coach = (body) => post("/api/burnout/ai/coach", body);
+const cr = await coach({ message: "I just want to die" }); assert.equal(cr.status, 200); assert.equal(cr.body.crisis, true); assert.match(cr.body.answer, /1199/); assert.match(cr.body.answer, /0722 178 177/); ok("coach: crisis message gets support numbers (no AI call needed)");
+assert.equal((await coach({ message: "" })).status, 400);
+const cn = await coach({ message: "I am tired after night shifts" }); assert.equal(cn.status, 503); assert.match(cn.body.message, /isn't switched on/); ok("coach: clear message when AI key is missing");
+assert.equal((await post("/api/burnout/ai/plan", { answers: { ex1: 1 } })).status, 400);
+assert.equal((await post("/api/burnout/ai/plan", { answers: answers(2, false) })).status, 503); ok("plan: validates answers, then needs AI key");
+assert.equal((await post("/api/mbx9k/burnout/ai/report", { section: "results" })).status, 401); ok("AI report needs admin sign-in");
+assert.equal((await post("/api/mbx9k/burnout/ai/report", { section: "nope" }, ah)).status, 400);
+const wr = await post("/api/mbx9k/burnout/ai/report", { section: "results", dataset: "pilot" }, ah); assert.equal(wr.status, 400); assert.match(wr.body.message, /withheld/);
+const lr = await post("/api/mbx9k/burnout/ai/report", { section: "discussion", dataset: "live" }, ah); assert.equal(lr.status, 503); ok("AI report: small-n is withheld; live data reaches the AI step");
+const pg = await j("/burnout.html"); assert.match(String(pg.body), /AI coach/); const th = await j("/theme.js"); assert.match(String(th.body), /bm_theme/); ok("burnout page has AI coach tab; theme.js served");
 console.log(`\nALL ${n} CHECKS PASSED`);

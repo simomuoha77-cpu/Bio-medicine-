@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="/theme.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
@@ -13,23 +14,23 @@
 .top{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:var(--s1);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
 .top h1{font-size:16px}.top h1 span{color:var(--accent)}.top a{color:var(--muted);font-size:12px;text-decoration:none}
 .wrap{max-width:1100px;margin:0 auto;padding:20px 16px 80px}
-.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}.tab{background:var(--s1);border:1px solid var(--border);color:var(--muted);padding:9px 15px;border-radius:5px;font:600 12.5px Sora;cursor:pointer}.tab.on{color:var(--accent);border-color:#dde2de;background:rgba(26,107,90,.08)}
+.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}.tab{background:var(--s1);border:1px solid var(--border);color:var(--muted);padding:9px 15px;border-radius:5px;font:600 12.5px 'Source Sans 3',system-ui,sans-serif;cursor:pointer}.tab.on{color:var(--accent);border-color:var(--line);background:rgba(26,107,90,.08)}
 .card{background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:18px;margin-bottom:14px;overflow-x:auto}
 h3{font-size:14px;margin-bottom:10px}.m{color:var(--muted);font-size:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .kpi{background:var(--s2);border-radius:6px;padding:14px}.kpi b{font-size:24px;display:block;color:var(--accent)}.kpi span{font-size:11.5px;color:var(--muted)}
-.btn{padding:9px 16px;border-radius:5px;border:none;font:600 12.5px Sora;cursor:pointer;background:linear-gradient(#1a6b5a,#1a6b5a);color:#ffffff}.btn.g{background:rgba(26,107,90,.08);border:1px solid #dde2de;color:var(--accent)}.btn.r{background:rgba(180,35,24,.1);border:1px solid rgba(180,35,24,.3);color:#b42318}
-input,select{background:var(--s2);border:1px solid var(--border);color:var(--text);padding:9px 11px;border-radius:5px;font:13px Sora}
+.btn{padding:9px 16px;border-radius:5px;border:none;font:600 12.5px 'Source Sans 3',system-ui,sans-serif;cursor:pointer;background:linear-gradient(var(--accent),var(--accent));color:#ffffff}.btn.g{background:rgba(26,107,90,.08);border:1px solid var(--line);color:var(--accent)}.btn.r{background:rgba(180,35,24,.1);border:1px solid rgba(180,35,24,.3);color:var(--danger)}
+input,select{background:var(--s2);border:1px solid var(--border);color:var(--text);padding:9px 11px;border-radius:5px;font:13px 'Source Sans 3',system-ui,sans-serif}
 .f{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.f label{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
 table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);white-space:nowrap}th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.4px}td.w{white-space:normal;min-width:240px}
 .bar{height:10px;background:var(--s2);border-radius:6px;overflow:hidden;display:flex;min-width:120px}.bar i{display:block;height:100%}
 .lo{background:var(--green)}.mo{background:var(--orange)}.hi{background:var(--red)}
-.sig{color:var(--green);font-weight:700}.neg{color:#b42318}.pos{color:#1a6b5a}
-ul{padding-left:18px}li{margin-bottom:7px;font-size:13px;color:#3f4d48}
+.sig{color:var(--green);font-weight:700}.neg{color:var(--danger)}.pos{color:var(--accent)}
+ul{padding-left:18px}li{margin-bottom:7px;font-size:13px;color:var(--ink-2)}
 .codes{font:600 14px ui-monospace,monospace;columns:3 160px;letter-spacing:2px;background:var(--s2);padding:14px;border-radius:6px;user-select:all}
-.warn{background:rgba(180,83,9,.08);border:1px solid rgba(180,83,9,.3);color:#8a4b07;padding:10px 14px;border-radius:6px;font-size:12.5px;margin-bottom:12px}
+.warn{background:rgba(180,83,9,.08);border:1px solid rgba(180,83,9,.3);color:var(--warn-ink);padding:10px 14px;border-radius:6px;font-size:12.5px;margin-bottom:12px}
 .hide{display:none}
-@media print{.top,.tabs,.btn,.f,.noprint{display:none!important}body{background:#fff;color:#000}.card{border:1px solid #aaa;background:#fff}.kpi{background:#f3f3f3}}
+@media print{.top,.tabs,.btn,.f,.noprint{display:none!important}body{background:var(--surface);color:#000}.card{border:1px solid #aaa;background:var(--surface)}.kpi{background:#f3f3f3}}
 </style>
 <link rel="stylesheet" href="/theme.css">
 </head>
@@ -37,7 +38,7 @@ ul{padding-left:18px}li{margin-bottom:7px;font-size:13px;color:#3f4d48}
 <div class="top"><h1>Burnout Study · <span>Researcher Console</span></h1><a href="/mbd-ctrl-9x7k2mz.html"><i class="fa-solid fa-arrow-left"></i> Admin panel</a></div>
 <div class="wrap">
  <div class="tabs">
-  <button class="tab on" data-t="ov">Overview &amp; codes</button><button class="tab" data-t="an">Results</button><button class="tab" data-t="as">Associations</button><button class="tab" data-t="ex">Export &amp; data</button>
+  <button class="tab on" data-t="ov">Overview &amp; codes</button><button class="tab" data-t="an">Results</button><button class="tab" data-t="as">Associations</button><button class="tab" data-t="ai"><i class="fa-solid fa-wand-magic-sparkles"></i> AI write-up</button><button class="tab" data-t="ex">Export &amp; data</button>
  </div>
  <div id="gate" class="card hide"><h3>Sign-in required</h3><p class="m">Open the <a style="color:var(--accent)" href="/mbd-ctrl-9x7k2mz.html">admin panel</a>, sign in, then return here.</p></div>
 
@@ -58,6 +59,15 @@ ul{padding-left:18px}li{margin-bottom:7px;font-size:13px;color:#3f4d48}
  <section id="t-an" class="hide"><div class="f noprint" style="margin-bottom:12px"><div><label>Dataset</label><select id="ds" onchange="loadAn()"><option value="live">Live study</option><option value="pilot">Pilot test</option></select></div><button class="btn g" onclick="window.print()"><i class="fa-solid fa-print"></i> Print report</button></div><div id="an"></div></section>
  <section id="t-as" class="hide"><div id="as"></div></section>
 
+
+ <section id="t-ai" class="hide">
+  <div class="card"><h3>AI research assistant</h3>
+   <p class="m" style="margin-bottom:10px">Drafts sections of your project from the <b>aggregated results</b> (the same confidentiality-protected numbers shown on the Results tab). Individual answers and free-text suggestions are never sent to the AI. Always check every figure against the Results page, and rewrite in your own words before you submit.</p>
+   <div class="f"><div><label>Dataset</label><select id="ai-ds"><option value="live">Live study</option><option value="pilot">Pilot test</option></select></div>
+   <div><label>Section to draft</label><select id="ai-sec"><option value="results">Results chapter</option><option value="discussion">Discussion chapter</option><option value="recommendations">Recommendations / roadmap for hospital management</option><option value="policy_brief">One-page policy brief (county health authorities)</option><option value="abstract">Structured abstract</option></select></div>
+   <button class="btn" id="ai-go" onclick="aiDraft()"><i class="fa-solid fa-wand-magic-sparkles"></i> Write draft</button></div>
+   <div id="ai-out" style="margin-top:14px"></div></div>
+ </section>
  <section id="t-ex" class="hide">
   <div class="card"><h3>Export for SPSS / R / Excel</h3><div class="warn"><i class="fa-solid fa-shield-halved"></i> Exports contain demographic bands. With a small ED roster, combinations may identify a person — store securely and share only de-identified, aggregated tables.</div>
    <div class="f"><div><label>Dataset</label><select id="ex-ds"><option value="live">Live study</option><option value="pilot">Pilot test</option></select></div>
@@ -72,7 +82,7 @@ ul{padding-left:18px}li{margin-bottom:7px;font-size:13px;color:#3f4d48}
 const TOKEN=localStorage.getItem('mbx9k_token'); const B='/api/mbx9k/burnout';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function api(path,opt={}){const r=await fetch(B+path,{...opt,headers:{'x-admin-token':TOKEN,'Content-Type':'application/json',...(opt.headers||{})}});if(r.status===401){$('#gate').classList.remove('hide');throw new Error('auth')}return r}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));['ov','an','as','ex'].forEach(t=>$('#t-'+t).classList.toggle('hide',t!==b.dataset.t));if(b.dataset.t==='an'||b.dataset.t==='as')loadAn()});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));['ov','an','as','ai','ex'].forEach(t=>$('#t-'+t).classList.toggle('hide',t!==b.dataset.t));if(b.dataset.t==='an'||b.dataset.t==='as')loadAn()});
 
 async function overview(){
   if(!TOKEN){$('#gate').classList.remove('hide');return}
@@ -122,6 +132,20 @@ async function loadAn(){
 }
 async function dl(kind){const ds=$('#ex-ds').value;const r=await api(`/${kind}?dataset=${ds}`);const b=await r.blob();const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=`burnout-${kind==='export'?ds+'-responses':'codebook'}.csv`;a.click();URL.revokeObjectURL(u)}
 async function del(ds){let q='?dataset='+ds;if(ds==='live'){const t=prompt('This permanently deletes ALL live responses. Type DELETE LIVE DATA to confirm.');if(t!=='DELETE LIVE DATA')return;q+='&confirm='+encodeURIComponent(t)}else if(!confirm('Delete all pilot responses?'))return;const r=await (await api('/responses'+q,{method:'DELETE'})).json();alert(r.success?r.deleted+' responses deleted':r.message);overview()}
+
+function mdA(t){var h=esc(t),o=[],ul=false;h.split(/\n/).forEach(function(l){l=l.trim();if(/^(-|\*)\s+/.test(l)){if(!ul){o.push('<ul>');ul=true}o.push('<li>'+l.replace(/^(-|\*)\s+/,'')+'</li>');return}if(ul){o.push('</ul>');ul=false}if(/^#{1,4}\s+/.test(l))o.push('<h3 style="margin-top:12px">'+l.replace(/^#{1,4}\s+/,'')+'</h3>');else if(l)o.push('<p style="margin-bottom:8px">'+l+'</p>')});if(ul)o.push('</ul>');return o.join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+let AI_TEXT='';
+async function aiDraft(){
+  const b=$('#ai-go'),o=$('#ai-out'); b.disabled=true; o.innerHTML='<p class="m">Writing... this can take 20-40 seconds.</p>';
+  try{
+    const r=await (await api('/ai/report',{method:'POST',body:JSON.stringify({dataset:$('#ai-ds').value,section:$('#ai-sec').value})})).json();
+    if(!r.success){o.innerHTML='<div class="warn">'+esc(r.message)+'</div>';}
+    else{AI_TEXT=r.text;o.innerHTML='<div class="warn"><i class="fa-solid fa-triangle-exclamation"></i> AI draft from n = '+r.n+' responses. Verify every number before use.</div><div class="card" style="background:var(--s2)">'+mdA(r.text)+'</div><div class="f noprint"><button class="btn g" onclick="aiCopy()">Copy text</button><button class="btn g" onclick="aiSave()">Download .txt</button></div>';}
+  }catch(e){o.innerHTML='<div class="warn">Could not reach the server.</div>'}
+  b.disabled=false;
+}
+function aiCopy(){navigator.clipboard.writeText(AI_TEXT)}
+function aiSave(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([AI_TEXT],{type:'text/plain'}));a.download='burnout-'+$('#ai-sec').value+'-draft.txt';a.click()}
 function yam(){const N=+$('#y-n').value;$('#y-o').value=N>0?Math.ceil(N/(1+N*0.0025)):''}yam();
 overview().catch(()=>{});
 </script>
