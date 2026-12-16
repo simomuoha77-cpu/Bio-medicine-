@@ -51,13 +51,12 @@ ai.post("/api/ai/ask", userAuth, async (c) => {
   if (!reserve.meta.changes) return c.json({ success: false, noPoints: true, resetAt: user.aiPointsResetAt, timeLeft: timeLeft(user.aiPointsResetAt) });
 
   try {
-    const answer = await askGemini(c.env, { system: MEDBOT_SYSTEM, contents: [{ role: "user", parts: [{ text: question }] }] });
-    await db.batch([
+    const answer = await askGemini(c.env, { system: MEDBOT_SYSTEM, contents: [{ role: "user", parts: [{ text: question }] }], maxOutputTokens: 1200 });
+    c.executionCtx.waitUntil(db.batch([
       db.prepare("INSERT INTO ai_chats (_id, userId, question, answer, createdAt) VALUES (?,?,?,?,?)").bind(newId(), user._id, question, answer, nowIso()),
-    ]);
+    ]));
     c.executionCtx.waitUntil(logActivity(db, "ai_ask", `AI: ${user.email}`, user._id));
-    const fresh = await db.prepare("SELECT aiPoints, aiPointsResetAt FROM users WHERE _id = ?").bind(user._id).first();
-    return c.json({ success: true, answer, pointsLeft: fresh.aiPoints, resetAt: fresh.aiPointsResetAt });
+    return c.json({ success: true, answer, pointsLeft: Math.max(0, (user.aiPoints || 1) - 1), resetAt: user.aiPointsResetAt });
   } catch (e) {
     await db.prepare("UPDATE users SET aiPoints = aiPoints + 1, aiUsageCount = aiUsageCount - 1 WHERE _id = ?").bind(user._id).run();
     console.error("MedBot AI error:", e.message);
