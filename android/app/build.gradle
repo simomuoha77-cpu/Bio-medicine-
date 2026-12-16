@@ -8,11 +8,22 @@ android {
         applicationId "com.kmtc.library"
         minSdk 29
         targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        versionCode Integer.parseInt(System.getenv("GITHUB_RUN_NUMBER") ?: "1")
+        versionName "1.0.${System.getenv("GITHUB_RUN_NUMBER") ?: "0"}"
+    }
+    signingConfigs {
+        release {
+            storeFile file("kmtc-release.jks")
+            storePassword "tmvKpA15DSsR2zjqYrwS"
+            keyAlias "kmtc"
+            keyPassword "tmvKpA15DSsR2zjqYrwS"
+        }
     }
     buildTypes {
-        release { minifyEnabled false }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

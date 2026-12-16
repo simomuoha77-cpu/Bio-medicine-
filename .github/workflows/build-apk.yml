@@ -19,11 +19,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.7"
-      - name: Build debug APK
+      - name: Build signed release APK
         working-directory: android
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleRelease --no-daemon
       - name: Rename APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk KMTC-Library.apk
+        run: cp android/app/build/outputs/apk/release/app-release.apk KMTC-Library.apk
       - uses: actions/upload-artifact@v4
         with:
           name: KMTC-Library

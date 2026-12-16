@@ -4,7 +4,12 @@ import android.app.Activity;
 import android.app.DownloadManager;
 import android.content.Intent;
 import android.net.Uri;
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.Environment;
 import android.webkit.CookieManager;
 import android.webkit.URLUtil;
@@ -21,10 +26,20 @@ public class MainActivity extends Activity {
     private static final String HOST = "kmtclibrary.com";
     private WebView web;
     private ValueCallback<Uri[]> picker;
+    private final Handler loop = new Handler(Looper.getMainLooper());
+    private final Runnable poll = new Runnable() {
+        @Override public void run() {
+            new Thread(() -> Notifier.check(getApplicationContext())).start();
+            loop.postDelayed(this, 60000);
+        }
+    };
 
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 2);
+        Notifier.schedule(this);
         web = new WebView(this);
         setContentView(web);
         WebSettings s = web.getSettings();
@@ -79,6 +94,9 @@ public class MainActivity extends Activity {
             picker = null;
         }
     }
+
+    @Override protected void onResume() { super.onResume(); loop.post(poll); }
+    @Override protected void onPause() { super.onPause(); loop.removeCallbacks(poll); }
 
     @Override
     protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); web.saveState(o); }
