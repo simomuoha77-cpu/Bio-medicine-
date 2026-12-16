@@ -18,7 +18,7 @@ export async function getGeminiKey(env) {
  * @param {{system:string, contents:Array, temperature?:number, maxOutputTokens?:number}} opts
  * @returns {Promise<string>} answer text; throws Error when every model fails
  */
-export async function askGemini(env, { system, contents, temperature = 0.7, maxOutputTokens = 2000 }) {
+export async function askGemini(env, { system, contents, temperature = 0.7, maxOutputTokens = 2000, json = false }) {
   const key = await getGeminiKey(env);
   if (!key) throw new Error("AI is not configured");
   const models = (env.GEMINI_MODELS ? env.GEMINI_MODELS.split(",").map((m) => m.trim()).filter(Boolean) : DEFAULT_MODELS);
@@ -31,7 +31,7 @@ export async function askGemini(env, { system, contents, temperature = 0.7, maxO
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: system }] },
           contents,
-          generationConfig: { temperature, maxOutputTokens },
+          generationConfig: { temperature, maxOutputTokens, ...(json ? { responseMimeType: "application/json" } : {}) },
         }),
       });
       const d = await r.json();

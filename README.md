@@ -94,6 +94,18 @@ Needs the secret `GEMINI_API_KEY` (Google AI Studio). Without it the AI buttons 
 
 Privacy notes for your ethics form: AI features send only scores (no names, codes or IPs) to Google's Gemini API; the coach is rate-limited per hashed IP; chat messages are not stored.
 
+## Master Research Hub (`/research.html`)
+
+A guided research-writing workspace, built to match the reference app (masterresearchhub.base44.app): Home with three starting paths, a 31-section / 7-milestone workspace with a progress ring, the 11 AI assistance buttons, a Settings screen (AI personalization, preferences, deadline reminders, appearance), Word export and a final review.
+
+- **Database:** run `migrations/0003_research.sql` once (D1 console → paste → run).
+- **Outline & milestones:** `src/research/outline.js` (edit titles/guidance here). 5 of 31 sections done = Student Profile, Research Topic, Title Page, Declaration, Dedication, so the next section is Acknowledgement, exactly as in the reference.
+- **AI:** needs `GEMINI_API_KEY`. Prompts live in `src/research/ai.js`. Rule enforced in every prompt: build only on the student's own notes and draft, never invent facts or citations; student's custom instructions can change tone/length only.
+- **Upload review:** `.docx` and `.txt` are split into sections by their headings (no AI needed) so the student can import them; `.pdf` can be reviewed by the AI but not imported.
+- **Deadline reminders:** the daily cron emails students 14, 7, 3 and 1 day before their deadline and on the day (needs Brevo secrets; each reminder is sent once; students can switch it off).
+- **Privacy:** every project is private to its owner (other users get 404, covered by tests).
+- **Word export:** built in the browser (`public/research-docx.js`): title page, headings, numbered sections, page numbers, a table-of-contents field, highlighted `[ADD: ...]` gaps.
+
 ## Security fixes made during the port
 - Admin/user tokens were `base64("id:time")` — anyone could forge an admin token. Now HS256 JWTs.
 - Default admin credentials removed; admin comparison is constant-time and rate-limited.

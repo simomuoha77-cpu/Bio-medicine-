@@ -22,6 +22,7 @@
   window.BMTheme = { set: set, toggle: toggle, current: current };
 
   function build() {
+    if (document.body.hasAttribute('data-no-theme-toggle')) return;   // pages with their own appearance settings
     var bar = document.querySelector('.main > .topbar, .topbar, .top');
     var foot = document.querySelector('.sb-foot');
     if (foot) {                                     // dashboard + admin: switch in the menu, icon in the top bar

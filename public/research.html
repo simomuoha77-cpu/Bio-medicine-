@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/theme.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Master Research Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px}html.fs-s{font-size:15px}html.fs-l{font-size:18px}
+body{min-height:100vh;padding-bottom:5.2rem}
+html.rm *{animation:none!important;transition:none!important}
+button{cursor:pointer}a{color:var(--accent-strong)}
+.rh-head{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.8rem 1.1rem;background:var(--surface);border-bottom:1px solid var(--line)}
+.rh-brand{display:flex;align-items:center;gap:.75rem;min-width:0}
+.rh-logo{width:2.6rem;height:2.6rem;border-radius:.75rem;background:var(--btn);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex:none}
+.rh-brand b{display:block;font-size:1rem;letter-spacing:.01em;line-height:1.15}.rh-brand small{display:block;color:var(--muted);font-size:.78rem;line-height:1.25}
+.rh-head-r{display:flex;gap:.4rem;flex:none}
+.rh-icon{width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid transparent;background:transparent;color:var(--ink-2);display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;text-decoration:none}
+.rh-icon:hover{background:var(--tint);color:var(--accent-strong)}
+.rh-ctx{display:flex;align-items:center;gap:.5rem;min-width:0}.rh-ctx h1{font-family:'Source Sans 3',sans-serif;font-size:1rem;font-weight:600;line-height:1.2}.rh-ctx small{display:block;color:var(--muted);font-size:.8rem}
+.wrap{max-width:46rem;margin:0 auto;padding:1.3rem 1.1rem}
+.badge{display:inline-block;padding:.35rem .9rem;border-radius:999px;background:var(--tint);border:1px solid var(--line);color:var(--accent-strong);font-size:.82rem;font-weight:600}
+.hero-t{text-align:center;padding:1.6rem 0 1.2rem}
+.hero-t h1{font-size:2.05rem;line-height:1.15;margin:1rem 0 .8rem;letter-spacing:-.02em}.hero-t h1 span{color:var(--accent)}
+.hero-t p{color:var(--muted);font-size:1rem;max-width:34rem;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:1.3rem;margin-bottom:1rem;box-shadow:var(--sh-1)}
+.welcome{display:flex;gap:.9rem;flex-wrap:wrap}.welcome .ic{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--tint);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
+.welcome b{display:block;font-size:1rem}.welcome small{color:var(--muted);font-size:.88rem;display:block;margin-top:.15rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.2rem;border:1px solid transparent;border-radius:.6rem;font:600 .95rem 'Source Sans 3',sans-serif}
+.btn.pri{background:var(--btn);color:#fff}.btn.pri:hover{background:var(--btn-hover)}
+.btn.out{background:var(--surface);color:var(--accent-strong);border-color:var(--line-2)}.btn.out:hover{background:var(--tint);border-color:var(--accent)}
+.btn.pill{border-radius:999px}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.sm{padding:.45rem .85rem;font-size:.85rem}
+.path{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:1.4rem;margin-bottom:1rem;box-shadow:var(--sh-1);transition:box-shadow .15s,transform .15s;color:inherit;font:inherit}
+.path:hover{box-shadow:var(--sh-2);transform:translateY(-2px)}
+.path .pi{width:3.4rem;height:3.4rem;border-radius:.9rem;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.35rem;margin-bottom:1rem}
+.path h3{font-family:'Source Sans 3',sans-serif;font-size:1.12rem;font-weight:600;margin-bottom:.4rem}.path p{color:var(--muted);font-size:.95rem;margin-bottom:.9rem}.path .go{color:var(--accent-strong);font-weight:600}
+.pi.a{background:#4f9d84}.pi.b{background:#2c8a73}.pi.c{background:#c27a24}
+h2.sec{font-size:1.15rem;margin:1.3rem 0 .7rem}
+.deadline{display:flex;align-items:center;gap:.8rem}.deadline .ic{width:2.6rem;height:2.6rem;border-radius:.7rem;background:var(--tint);color:var(--accent);display:flex;align-items:center;justify-content:center}.deadline.soon .ic{background:rgba(180,83,9,.12);color:var(--warn)}
+.proj{display:flex;align-items:center;gap:.8rem;padding:.8rem 0;border-top:1px solid var(--line)}.proj:first-child{border-top:none}.proj .t{flex:1;min-width:0}.proj .t b{display:block;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.proj .t small{color:var(--muted)}
+/* status card */
+.status{display:flex;gap:1.1rem;align-items:center}
+.ring{--p:0;width:5.2rem;height:5.2rem;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--line) 0);display:flex;align-items:center;justify-content:center;flex:none}
+.ring i{font-style:normal;width:4.1rem;height:4.1rem;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem}
+.status h3{font-family:'Source Sans 3',sans-serif;font-size:1.05rem;font-weight:600}.status p{color:var(--muted);font-size:.9rem}.status p b{color:var(--accent-strong);font-weight:600}
+.ms{display:flex;flex-wrap:wrap;gap:.45rem .9rem;margin:1rem 0 .9rem}.ms span{display:inline-flex;align-items:center;gap:.4rem;font-size:.88rem;color:var(--muted)}
+.ms span i{width:1.15rem;height:1.15rem;border-radius:50%;border:1.5px solid var(--line-2);display:inline-flex;align-items:center;justify-content:center;font-size:.6rem;color:#fff}
+.ms span.done{color:var(--ink)}.ms span.done i{background:var(--ok);border-color:var(--ok)}
+/* section editor */
+.sect{border:1.5px solid var(--accent);border-radius:1rem;padding:1.3rem;background:var(--surface);box-shadow:var(--sh-1)}
+.eyebrow{color:var(--accent-strong);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.sect h2{font-size:1.45rem;margin:.2rem 0 .3rem}
+.guide{color:var(--muted);font-size:.9rem;margin-bottom:1rem}
+.notes{background:var(--canvas);border:1px solid var(--line);border-radius:.8rem;padding:1rem;margin-bottom:1.1rem}.notes b{display:block;font-size:.98rem}.notes small{display:block;color:var(--muted);font-size:.84rem;margin:.2rem 0 .7rem}
+textarea,input[type=text],input[type=date],select{width:100%;font:inherit;font-size:.97rem;padding:.75rem .85rem;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:.6rem;resize:vertical}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--focus)}
+.lblrow{display:flex;justify-content:space-between;align-items:baseline;margin:.2rem 0 .45rem}.lblrow b{font-size:.98rem}.lblrow small{color:var(--muted);font-size:.85rem}
+.ai-h{display:flex;align-items:center;gap:.5rem;color:var(--accent-strong);font-weight:600;margin:1.2rem 0 .7rem;padding-top:1rem;border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .9rem;border-radius:999px;border:1px solid var(--line-2);background:var(--tint);color:var(--accent-strong);font:500 .9rem 'Source Sans 3',sans-serif}
+.chip:hover{background:var(--tint-2)}.chip:disabled{opacity:.55;cursor:wait}.chip.on{background:var(--btn);color:#fff;border-color:var(--btn)}
+.aires{margin-top:1rem;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:.7rem;padding:1rem;background:var(--canvas)}
+.aires .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;font-weight:600;color:var(--accent-strong);font-size:.92rem}
+.md p{margin:0 0 .6rem;font-size:.95rem}.md ul,.md ol{margin:.2rem 0 .7rem 1.2rem}.md li{margin-bottom:.25rem;font-size:.95rem}.md h4{font-size:1rem;margin:.8rem 0 .3rem}.md hr{border:none;border-top:1px solid var(--line);margin:.7rem 0}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.row.sb{justify-content:space-between}
+.savebar{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line)}
+.saved{font-size:.85rem;color:var(--muted)}.saved.ok{color:var(--ok)}
+.err{background:rgba(180,35,24,.08);border:1px solid rgba(180,35,24,.3);color:var(--danger);padding:.7rem .9rem;border-radius:.6rem;font-size:.9rem;margin:.7rem 0}
+.note{background:var(--tint);border:1px solid var(--line);color:var(--ink-2);padding:.7rem .9rem;border-radius:.6rem;font-size:.9rem;margin:.7rem 0}
+/* forms */
+.fld{margin-bottom:1rem}.fld label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.35rem}.fld small{display:block;color:var(--muted);font-size:.82rem;margin-top:.25rem}.req{color:var(--danger)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.topic{border:1px solid var(--line);border-radius:.8rem;padding:1rem;margin-bottom:.8rem;background:var(--surface)}.topic h4{font-family:'Source Sans 3',sans-serif;font-size:1rem;font-weight:600;margin-bottom:.3rem}.topic p{color:var(--muted);font-size:.9rem;margin-bottom:.5rem}
+.tag{display:inline-block;padding:.15rem .6rem;border-radius:999px;font-size:.75rem;font-weight:700;background:var(--tint);color:var(--accent-strong);margin-right:.35rem}.tag.Low{background:rgba(180,35,24,.1);color:var(--danger)}.tag.Medium{background:rgba(180,83,9,.12);color:var(--warn)}
+/* drawer */
+.ov{position:fixed;inset:0;background:rgba(10,20,16,.5);z-index:50;display:none}.ov.on{display:block}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(21rem,88vw);background:var(--surface);z-index:51;transform:translateX(-102%);transition:transform .2s;overflow-y:auto;padding:1rem;border-right:1px solid var(--line)}.drawer.on{transform:none}
+.drawer h3{font-size:1rem;margin:.9rem 0 .35rem;color:var(--muted);font-family:'Source Sans 3',sans-serif;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.drow{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;border:none;background:transparent;color:var(--ink);padding:.55rem .6rem;border-radius:.5rem;font:inherit;font-size:.93rem}.drow:hover{background:var(--tint)}.drow.cur{background:var(--tint);font-weight:600;color:var(--accent-strong)}
+.dot{width:1rem;height:1rem;border-radius:50%;border:1.5px solid var(--line-2);flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:.55rem;color:#fff}.dot.complete{background:var(--ok);border-color:var(--ok)}.dot.draft{border-color:var(--warn);background:linear-gradient(90deg,var(--warn) 50%,transparent 50%)}
+/* settings */
+.sgrp{margin-bottom:1.1rem}.sgrp>b{display:block;font-size:.95rem;margin-bottom:.5rem}
+.shead{display:flex;gap:.8rem;align-items:center;margin-bottom:1rem}.shead .ic{width:2.6rem;height:2.6rem;border-radius:.7rem;background:var(--tint);color:var(--accent);display:flex;align-items:center;justify-content:center}.shead b{display:block}.shead small{color:var(--muted);font-size:.88rem}
+.tog{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 0;border-top:1px solid var(--line)}.tog:first-of-type{border-top:none}.tog b{display:block;font-size:.97rem;font-weight:500}.tog small{color:var(--muted);font-size:.85rem}
+.sw{width:3rem;height:1.7rem;border-radius:999px;border:none;background:var(--line-2);position:relative;flex:none;transition:background .2s}.sw::after{content:"";position:absolute;top:.2rem;left:.2rem;width:1.3rem;height:1.3rem;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.3)}.sw.on{background:var(--btn)}.sw.on::after{transform:translateX(1.3rem)}
+/* bottom nav + toast + modal */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.55rem 0;color:var(--muted);text-decoration:none;font-size:.78rem;font-weight:500}.bnav a i{font-size:1.2rem}.bnav a.on{color:var(--accent-strong);font-weight:600}
+.toast{position:fixed;left:50%;bottom:5.6rem;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:.65rem 1.1rem;border-radius:.6rem;font-size:.9rem;z-index:70;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}.toast.on{opacity:1}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(10,20,16,.55);display:none;padding:1rem;overflow:auto}.modal.on{display:block}.modal .box{max-width:48rem;margin:1rem auto;background:var(--surface);border-radius:1rem;padding:1.4rem;border:1px solid var(--line)}
+.docprev{font-family:'Times New Roman',Times,serif;font-size:1rem;line-height:1.7}.docprev h1,.docprev h2{font-family:'Times New Roman',serif;color:var(--ink)}.docprev h1{text-align:center;font-size:1.2rem;margin:2rem 0 1rem;text-transform:uppercase}.docprev h2{font-size:1.05rem;margin:1.2rem 0 .4rem}.docprev p{margin-bottom:.7rem}.docprev .ph{background:#fff176;color:#000}
+.spin{display:inline-block;width:1em;height:1em;border:2px solid var(--line-2);border-top-color:var(--accent);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-.15em}@keyframes sp{to{transform:rotate(360deg)}}
+@media(min-width:900px){body{padding-bottom:2rem}.bnav{position:static;max-width:46rem;margin:0 auto;border:1px solid var(--line);border-radius:.8rem;margin-top:1rem}.toast{bottom:2rem}}
+@media print{body>*:not(#printarea){display:none!important}#printarea{display:block!important}}
+#printarea{display:none}
+</style>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body data-no-theme-toggle>
+<div id="head"></div>
+<main class="wrap" id="app"><p style="text-align:center;color:var(--muted);padding:3rem 0"><span class="spin"></span> Loading...</p></main>
+<nav class="bnav" id="bnav"></nav>
+<div class="ov" id="ov"></div><aside class="drawer" id="drawer" aria-label="Sections"></aside>
+<div class="modal" id="modal"><div class="box" id="modalbox"></div></div>
+<div id="printarea"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="/research-docx.js"></script>
+<script>
+"use strict";
+var TOKEN=localStorage.getItem('biomeds_token');
+if(!TOKEN){location.replace('/login');}
+var $=function(s,r){return (r||document).querySelector(s)}, esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var S={outline:null,home:null,project:null,settings:null,ai:null,saveTimer:null,dirty:false,saving:false,secId:null,busy:false};
+
+// ───────── helpers ─────────
+function md(t){var h=esc(t),o=[],ul=false;h.split(/\n/).forEach(function(line){var l=line.trim();
+  if(/^(-|\*|•)\s+/.test(l)){if(!ul){o.push('<ul>');ul=true}o.push('<li>'+l.replace(/^(-|\*|•)\s+/,'')+'</li>');return}
+  if(ul){o.push('</ul>');ul=false}
+  if(/^#{1,4}\s+/.test(l))o.push('<h4>'+l.replace(/^#{1,4}\s+/,'')+'</h4>');else if(/^---+$/.test(l))o.push('<hr>');else if(l)o.push('<p>'+l+'</p>')});
+  if(ul)o.push('</ul>');return o.join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[ADD:[^\]]*\]/g,'<mark>$&</mark>')}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},2600)}
+async function api(path,o){o=o||{};var h={'x-user-token':TOKEN};if(o.body)h['Content-Type']='application/json';
+  var r=await fetch('/api/research'+path,{method:o.method||'GET',headers:h,body:o.form||(o.body?JSON.stringify(o.body):undefined),keepalive:!!o.keepalive});
+  if(r.status===401){localStorage.removeItem('biomeds_token');location.replace('/login');throw new Error('auth')}
+  var j;try{j=await r.json()}catch(e){j={success:false,message:'Unexpected server reply.'}}return j}
+var secById=function(id){return S.outline.sections.find(function(s){return s.id===id})};
+var nextSec=function(id){var a=S.outline.sections,i=a.findIndex(function(s){return s.id===id});return a[i+1]||null};
+var prevSec=function(id){var a=S.outline.sections,i=a.findIndex(function(s){return s.id===id});return a[i-1]||null};
+var words=function(t){return (String(t||'').trim().match(/\S+/g)||[]).length};
+function applySettings(st){S.settings=st;var h=document.documentElement;h.classList.toggle('fs-s',st.textSize==='Small');h.classList.toggle('fs-l',st.textSize==='Large');h.classList.toggle('rm',!!st.reduceMotion);
+  if(!localStorage.getItem('bm_theme')&&window.BMTheme&&st.theme==='Dark'&&BMTheme.current()!=='dark')BMTheme.set('dark')}
+function daysLeft(d){var a=Date.parse(d+'T00:00:00Z'),b=Date.parse(new Date().toISOString().slice(0,10)+'T00:00:00Z');return Math.round((a-b)/864e5)}
+
+// ───────── chrome ─────────
+function head(mode,title,sub){
+  var el=$('#head');
+  if(mode==='ctx'){el.innerHTML='<div class="rh-head"><div class="rh-ctx"><button class="rh-icon" id="menu" aria-label="Sections"><i class="fa-solid fa-bars"></i></button><a class="rh-icon" href="#/" aria-label="Home"><i class="fa-solid fa-arrow-left"></i></a><div><h1>'+esc(title)+'</h1><small>'+esc(sub||'')+'</small></div></div></div>';$('#menu').onclick=openDrawer}
+  else if(mode==='plain'){el.innerHTML='<div class="rh-head"><div class="rh-ctx"><a class="rh-icon" href="'+(sub||'#/')+'" aria-label="Back"><i class="fa-solid fa-arrow-left"></i></a><div><h1>'+esc(title)+'</h1></div></div><div class="rh-head-r" id="hr"></div></div>'}
+  else el.innerHTML='<div class="rh-head"><div class="rh-brand"><div class="rh-logo"><i class="fa-solid fa-graduation-cap"></i></div><div><b>MASTER RESEARCH HUB</b><small>From Research Idea to Structured Document</small></div></div><div class="rh-head-r"><a class="rh-icon" href="/dashboard.html" title="Back to dashboard" aria-label="Dashboard"><i class="fa-solid fa-house"></i></a><a class="rh-icon" href="#/settings" aria-label="Settings"><i class="fa-solid fa-gear"></i></a></div></div>'}
+function nav(active){var lp=S.home&&S.home.latest;
+  $('#bnav').innerHTML=[['home','#/','house','Home'],['research',lp?'#/p/'+lp.id:'#/','book-open','Research'],['settings','#/settings','gear','Settings']].map(function(x){return '<a href="'+x[1]+'" class="'+(active===x[0]?'on':'')+'"><i class="fa-solid fa-'+x[2]+'"></i>'+x[3]+'</a>'}).join('')}
+function openDrawer(){var p=S.project;if(!p)return;var st=p.progress.statuses,cur=S.secId,out='<div class="row sb" style="margin-bottom:.3rem"><b>Your sections</b><button class="rh-icon" id="dclose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>',stage='';
+  S.outline.sections.forEach(function(s){if(s.stage!==stage){stage=s.stage;out+='<h3>'+esc(stage)+'</h3>'}
+    out+='<button class="drow'+(s.id===cur?' cur':'')+'" data-go="'+s.id+'"><span class="dot '+st[s.id]+'">'+(st[s.id]==='complete'?'<i class="fa-solid fa-check"></i>':'')+'</span>'+(s.num?'<small style="color:var(--muted)">'+s.num+'</small> ':'')+esc(s.title)+'</button>'});
+  $('#drawer').innerHTML=out;$('#drawer').classList.add('on');$('#ov').classList.add('on');
+  $('#dclose').onclick=closeDrawer;$('#ov').onclick=closeDrawer;
+  $('#drawer').onclick=function(e){var b=e.target.closest('[data-go]');if(b){closeDrawer();go(S.project.id,b.dataset.go)}}}
+function closeDrawer(){$('#drawer').classList.remove('on');$('#ov').classList.remove('on')}
+function go(pid,sid){location.hash=sid==='profile'?'#/p/'+pid+'/profile':sid==='topic'?'#/p/'+pid+'/topic':'#/p/'+pid+'/s/'+sid}
+
+// ───────── HOME ─────────
+async function viewHome(){
+  S.home=await api('/home');applySettings(S.home.settings);head('brand');nav('home');
+  var h=S.home,lp=h.latest,out='<div class="hero-t"><span class="badge">Guided Research Companion</span><h1>Let\'s build your research, <span>one step at a time</span></h1><p>Discover topics, refine your idea, and assemble a professionally structured research document — guided at every stage.</p></div>';
+  if(lp)out+='<div class="card welcome"><div class="ic"><i class="fa-solid fa-hand"></i></div><div style="flex:1;min-width:12rem"><b>Welcome back, '+esc(h.name)+'</b><small>'+(lp.title?'Working on: '+esc(lp.title):'You have a research project in progress.')+'</small></div><div style="width:100%"><button class="btn pri pill" data-act="continue">Continue Research <i class="fa-solid fa-arrow-right"></i></button></div></div>';
+  if(h.nextDeadline){var d=h.nextDeadline,soon=d.daysLeft<=7;out+='<div class="card deadline'+(soon?' soon':'')+'"><div class="ic"><i class="fa-solid fa-calendar-day"></i></div><div><b>'+(d.daysLeft===0?'Your deadline is today':d.daysLeft===1?'1 day to your deadline':d.daysLeft+' days to your deadline')+'</b><br><small style="color:var(--muted)">'+esc(d.title||'Your research')+' · '+esc(d.date)+'</small></div></div>'}
+  out+=[['discover','a','wand-magic-sparkles',"I don't have a research topic","We'll help you discover and refine topics based on your programme and research area."],
+        ['topic','b','pen',"I already have a research topic","Enter your topic, get AI review and refinement, then build your document."],
+        ['document','c','file-circle-question',"I already have a research document","Upload your proposal or research project and let MASTER RESEARCH HUB review it with you."]]
+    .map(function(p){return '<button class="path" data-act="start" data-path="'+p[0]+'"><div class="pi '+p[1]+'"><i class="fa-solid fa-'+p[2]+'"></i></div><h3>'+p[3]+'</h3><p>'+p[4]+'</p><span class="go">Get started <i class="fa-solid fa-arrow-right"></i></span></button>'}).join('');
+  if(h.projects.length>1){out+='<h2 class="sec">All my research</h2><div class="card">'+h.projects.map(function(p){return '<div class="proj"><div class="t"><b>'+esc(p.title||'Untitled research')+'</b><small>'+p.progress.percent+'% · '+p.progress.sectionsDone+' of '+p.progress.sectionsTotal+' sections</small></div><button class="btn out sm" data-act="open" data-id="'+p.id+'">Open</button><button class="rh-icon" data-act="del" data-id="'+p.id+'" aria-label="Delete"><i class="fa-regular fa-trash-can"></i></button></div>'}).join('')+'</div>'}
+  $('#app').innerHTML=out;
+  $('#app').onclick=async function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act;
+    if(a==='continue')location.hash='#/p/'+lp.id;
+    else if(a==='open')location.hash='#/p/'+b.dataset.id;
+    else if(a==='del'){if(confirm('Delete this research project and everything in it? This cannot be undone.')){await api('/projects/'+b.dataset.id,{method:'DELETE'});toast('Project deleted');viewHome()}}
+    else if(a==='start'){b.disabled=true;var path=b.dataset.path,reuse=lp&&!lp.title&&lp.progress.sectionsDone===0?lp:null,id;
+      if(reuse){id=reuse.id;await api('/projects/'+id,{method:'PUT',body:{path:path}})}else{var r=await api('/projects',{method:'POST',body:{path:path}});if(!r.success){toast(r.message);b.disabled=false;return}id=r.project.id}
+      location.hash='#/p/'+id+'/profile'}}}
+
+// ───────── PROFILE ─────────
+async function loadProject(id){if(S.project&&S.project.id===id)return S.project;var r=await api('/projects/'+id);if(!r.success){toast(r.message||'Not found');location.hash='#/';throw new Error('nf')}S.project=r.project;return S.project}
+async function viewProfile(id){
+  var p=await loadProject(id);head('plain','About you','#/p/'+id);nav('research');var pf=p.profile||{};
+  var f=S.outline.profileFields.map(function(x){var v=pf[x.id]||'';var input=x.options?'<select id="pf-'+x.id+'"><option value="">Select...</option>'+x.options.map(function(o){return '<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>':'<input type="text" id="pf-'+x.id+'" maxlength="200" value="'+esc(v)+'">';
+    return '<div class="fld"><label for="pf-'+x.id+'">'+esc(x.label)+(x.required?' <span class="req">*</span>':'')+'</label>'+input+'</div>'}).join('');
+  $('#app').innerHTML='<div class="card"><span class="eyebrow">Step 1</span><h2 style="margin:.2rem 0 .3rem">Tell us about you</h2><p class="guide">Your programme, level and institution help the AI match your writing to what your supervisor expects.</p><div class="grid2">'+f+'</div><div class="fld"><label for="pf-deadline">Submission deadline <small style="display:inline;color:var(--muted)">(optional)</small></label><input type="date" id="pf-deadline" value="'+esc(p.deadline||'')+'"><small>We will email you reminders 14, 7, 3 and 1 day before, and on the day (you can switch this off in Settings).</small></div><div id="perr"></div><button class="btn pri" id="psave">Save &amp; continue <i class="fa-solid fa-arrow-right"></i></button></div>';
+  $('#psave').onclick=async function(){var prof={};S.outline.profileFields.forEach(function(x){prof[x.id]=$('#pf-'+x.id).value.trim()});
+    var miss=S.outline.profileFields.filter(function(x){return x.required&&prof[x.id].length<2});
+    if(miss.length){$('#perr').innerHTML='<div class="err">Please fill in: '+miss.map(function(x){return esc(x.label)}).join(', ')+'.</div>';return}
+    this.disabled=true;var r=await api('/projects/'+id,{method:'PUT',body:{profile:prof,deadline:$('#pf-deadline').value||null}});
+    if(r.success){S.project=r.project;location.hash='#/p/'+id+'/topic'}else{$('#perr').innerHTML='<div class="err">'+esc(r.message)+'</div>';this.disabled=false}}}
+
+// ───────── TOPIC (three paths) ─────────
+async function viewTopic(id){
+  var p=await loadProject(id);head('plain','Research topic','#/p/'+id);nav('research');var t=p.topic||{},path=p.path;
+  var intro={discover:'We will suggest topics that fit your programme and research area. Pick one and make it yours.',topic:'Type your topic. The AI will review it and suggest a sharper version.',document:'Upload your proposal or research project. We will review it and import what we find.'}[path];
+  var body='<div class="card"><span class="eyebrow">Step 2</span><h2 style="margin:.2rem 0 .3rem">Your research topic</h2><p class="guide">'+intro+'</p><div id="pathui"></div>'
+   +'<div class="fld" style="margin-top:1rem"><label for="tt">Your topic (title)</label><textarea id="tt" rows="2" maxlength="250" placeholder="e.g. Assessment of ... among ... at ...">'+esc(t.title||'')+'</textarea><small id="tcount"></small></div><div id="tobj"></div><div id="terr"></div>'
+   +'<div class="row"><button class="btn pri" id="tconf">Confirm topic &amp; start writing <i class="fa-solid fa-arrow-right"></i></button></div></div>';
+  $('#app').innerHTML=body;
+  var tt=$('#tt');function cnt(){$('#tcount').textContent=tt.value.trim().length<9?'Write at least a few words.':''}tt.oninput=cnt;cnt();
+  var objs=(t.objectives||[]).slice();function drawObjs(){$('#tobj').innerHTML=objs.length?'<div class="note"><b>Suggested objectives you picked</b><ul style="margin:.4rem 0 0 1.1rem">'+objs.map(function(o){return '<li>'+esc(o)+'</li>'}).join('')+'</ul><small>They will be available to the AI when it checks your sections against your objectives.</small></div>':''}drawObjs();
+  var ui=$('#pathui');
+  if(path==='discover'){ui.innerHTML='<div class="fld"><label for="ints">Anything you are interested in? <small style="display:inline;color:var(--muted)">(optional)</small></label><textarea id="ints" rows="2" maxlength="800" placeholder="e.g. emergency care, infection control, mental health of staff..."></textarea></div><button class="btn out" id="sug"><i class="fa-solid fa-wand-magic-sparkles"></i> Suggest topics</button><div id="sres"></div>';
+    $('#sug').onclick=async function(){var b=this;b.disabled=true;$('#sres').innerHTML='<p style="margin-top:.8rem;color:var(--muted)"><span class="spin"></span> Finding topics for you...</p>';
+      var r=await api('/topics/suggest',{method:'POST',body:{profile:p.profile,interests:$('#ints').value}});b.disabled=false;
+      if(!r.success){$('#sres').innerHTML='<div class="err">'+esc(r.message)+'</div>';return}
+      $('#sres').innerHTML=r.topics.length?r.topics.map(function(x,i){return '<div class="topic"><h4>'+esc(x.title)+'</h4><p>'+esc(x.why)+'</p><div><span class="tag '+esc(x.feasibility)+'">'+esc(x.feasibility)+' feasibility</span>'+(x.design?'<span class="tag">'+esc(x.design)+'</span>':'')+'</div>'+(x.questions.length?'<ul style="margin:.5rem 0 .6rem 1.1rem;color:var(--muted);font-size:.88rem">'+x.questions.map(function(q){return '<li>'+esc(q)+'</li>'}).join('')+'</ul>':'')+'<button class="btn out sm" data-use="'+i+'">Use this topic</button></div>'}).join(''):'<div class="note">No suggestions came back. Try adding an interest and ask again.</div>';
+      $('#sres').onclick=function(e){var u=e.target.closest('[data-use]');if(u){tt.value=r.topics[+u.dataset.use].title;cnt();tt.scrollIntoView({behavior:'smooth',block:'center'});toast('Topic added. You can still edit it.')}}}}
+  else if(path==='topic'){ui.innerHTML='<button class="btn out" id="rev"><i class="fa-solid fa-wand-magic-sparkles"></i> Review my topic with AI</button><div id="rres"></div>';
+    $('#rev').onclick=async function(){var b=this;if(tt.value.trim().length<9){$('#terr').innerHTML='<div class="err">Write your topic first.</div>';return}b.disabled=true;$('#terr').innerHTML='';$('#rres').innerHTML='<p style="margin-top:.8rem;color:var(--muted)"><span class="spin"></span> Reviewing your topic...</p>';
+      var r=await api('/topics/review',{method:'POST',body:{profile:p.profile,topic:tt.value}});b.disabled=false;
+      if(!r.success){$('#rres').innerHTML='<div class="err">'+esc(r.message)+'</div>';return}var v=r.review;
+      $('#rres').innerHTML='<div class="aires"><div class="h"><span>Verdict: '+esc(v.verdict)+'</span></div>'+(v.strengths.length?'<h4>Strengths</h4><ul class="md">'+v.strengths.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+(v.concerns.length?'<h4>Things to improve</h4><ul class="md">'+v.concerns.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')
+        +(v.refinedTitle?'<h4>Suggested title</h4><p>'+esc(v.refinedTitle)+'</p><button class="btn out sm" id="useref">Use this title</button> ':'')+(v.suggestedObjectives.length?'<h4>Suggested objectives</h4><ul class="md">'+v.suggestedObjectives.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><button class="btn out sm" id="useobj">Save these as my objectives</button>':'')+(v.nextSteps.length?'<h4>Next steps</h4><ul class="md">'+v.nextSteps.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+'</div>';
+      if($('#useref'))$('#useref').onclick=function(){tt.value=v.refinedTitle;cnt();toast('Title updated')};if($('#useobj'))$('#useobj').onclick=function(){objs=v.suggestedObjectives.slice();drawObjs();toast('Objectives saved')}}}
+  else{ui.innerHTML='<div class="fld"><label for="upf">Upload your document <small style="display:inline;color:var(--muted)">(.docx, .pdf or .txt, up to 8 MB)</small></label><input type="file" id="upf" accept=".docx,.pdf,.txt,.md" style="width:100%"></div><button class="btn out" id="upgo"><i class="fa-solid fa-file-circle-check"></i> Review my document</button><div id="ures"></div>';
+    $('#upgo').onclick=async function(){var f=$('#upf').files[0];if(!f){$('#terr').innerHTML='<div class="err">Choose a file first.</div>';return}var b=this;b.disabled=true;$('#terr').innerHTML='';$('#ures').innerHTML='<p style="margin-top:.8rem;color:var(--muted)"><span class="spin"></span> Reading and reviewing your document. This can take up to a minute...</p>';
+      var fd=new FormData();fd.append('file',f);var r=await api('/projects/'+id+'/review-upload',{method:'POST',form:fd});b.disabled=false;
+      if(!r.success){$('#ures').innerHTML='<div class="err">'+esc(r.message)+'</div>';return}
+      var names=r.detected.map(function(d){var s=secById(d);return s?s.title:d}),n=Object.keys(r.importable).length;
+      $('#ures').innerHTML=(r.review?'<div class="aires"><div class="h"><span>AI review</span></div><div class="md">'+md(r.review)+'</div></div>':'<div class="note">'+esc(r.reviewError||'')+'</div>')
+        +(r.canImport?'<div class="card" style="margin:.9rem 0 0"><b>Sections found in your document ('+n+')</b><div class="chips" style="margin:.6rem 0">'+(names.length?names.map(function(x){return '<span class="chip" style="cursor:default">'+esc(x)+'</span>'}).join(''):'<small style="color:var(--muted)">No headings were recognised. You can still write each section here.</small>')+'</div>'+(n?'<button class="btn pri sm" id="impgo">Import these sections into my workspace</button><small style="display:block;color:var(--muted);margin-top:.4rem">Sections you have already written are never overwritten.</small>':'')+'</div>':'<div class="note">PDF files can be reviewed but not imported. Upload a .docx to import your sections.</div>');
+      if(r.titleGuess&&!tt.value.trim()){tt.value=r.titleGuess.slice(0,250);cnt()}
+      if($('#impgo'))$('#impgo').onclick=async function(){this.disabled=true;var m=await api('/projects/'+id+'/import',{method:'POST',body:{sections:r.importable,title:r.titleGuess}});if(m.success){S.project=m.project;toast('Imported '+m.imported+' section'+(m.imported===1?'':'s')+(m.skipped?' ('+m.skipped+' kept as they were)':''));this.textContent='Imported'}else{toast(m.message);this.disabled=false}}}}
+  $('#tconf').onclick=async function(){var title=tt.value.trim();if(title.length<9){$('#terr').innerHTML='<div class="err">Write a topic of at least a few words first.</div>';return}
+    this.disabled=true;var r=await api('/projects/'+id,{method:'PUT',body:{topic:{title:title,confirmed:true,objectives:objs}}});
+    if(r.success){S.project=r.project;S.home=null;toast('Topic confirmed');location.hash='#/p/'+id}else{$('#terr').innerHTML='<div class="err">'+esc(r.message)+'</div>';this.disabled=false}}}
+
+// ───────── WORKSPACE ─────────
+function statusCard(p){var pr=p.progress,ns=pr.nextSectionId?secById(pr.nextSectionId):null;
+  return '<div class="card"><div class="status"><div class="ring" style="--p:'+pr.percent+'"><i>'+pr.percent+'%</i></div><div><h3>Research status</h3><p>'+pr.sectionsDone+' of '+pr.sectionsTotal+' sections completed</p><p>'+pr.milestonesDone+' of '+pr.milestonesTotal+' milestones done</p><p>Current stage: <b>'+esc(pr.stage)+'</b></p></div></div>'
+   +'<div class="ms">'+pr.milestones.map(function(m){return '<span class="'+(m.done?'done':'')+'"><i>'+(m.done?'<i class="fa-solid fa-check" style="border:none;background:none;width:auto;height:auto"></i>':'')+'</i>'+esc(m.label)+'</span>'}).join('')+'</div>'
+   +(ns?'<button class="btn out pill" data-act="next"><i class="fa-regular fa-flag"></i> Next: '+esc(ns.title)+' <i class="fa-solid fa-arrow-right"></i></button>':'<div class="note">Every section is complete. Run the final review, then download your document.</div>')+'</div>'}
+
+async function viewWorkspace(id,sid){
+  await flush();var p=await loadProject(id);nav('research');
+  if(!sid)sid=p.progress.nextSectionId||'final_review';
+  var sec=secById(sid);if(!sec){location.hash='#/p/'+id;return}
+  if(sec.kind==='profile'||sec.kind==='topic'){location.hash='#/p/'+id+'/'+sec.kind;return}
+  S.secId=sid;S.ai=null;head('ctx',sec.title,sec.stage);
+  if(sec.kind==='final')return viewFinal(p,sec);
+  var row=p.sections[sid]||{notes:'',draft:'',status:'empty'},low=sec.title.toLowerCase();
+  var out=statusCard(p)+'<div class="sect"><span class="eyebrow">'+esc(sec.stage)+'</span><h2>'+(sec.num?esc(sec.num)+' ':'')+esc(sec.title)+'</h2><p class="guide">'+esc(sec.guide)+'</p>'
+   +'<div class="notes"><b>Tell us what you already know about your study</b><small>Add your notes, ideas, observations, lecturer instructions, sources, or important facts. The AI builds on YOUR information — it never invents it.</small><textarea id="notes" rows="4" placeholder="Add your notes, ideas, observations, sources or instructions here..."></textarea></div>'
+   +'<div class="lblrow"><b>Your draft</b><small id="wc">0 words</small></div><textarea id="draft" rows="12" placeholder="Start writing '+esc(low)+'..."></textarea>'
+   +'<div class="ai-h"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Assistance</div><div class="chips">'+S.outline.actions.map(function(a){return '<button class="chip" data-ai="'+a.id+'"><i class="fa-solid fa-'+a.icon+'"></i>'+esc(a.label)+'</button>'}).join('')+'</div><div id="aires"></div>'
+   +'<div class="savebar"><span class="saved" id="savest">'+(row.status==='complete'?'Marked complete':'')+'</span><div class="row"><button class="btn out sm" id="prev"'+(prevSec(sid)?'':' disabled')+'><i class="fa-solid fa-arrow-left"></i> Previous</button><button class="btn out sm" id="sv">Save</button><button class="btn '+(row.status==='complete'?'out':'pri')+' sm" id="done">'+(row.status==='complete'?'<i class="fa-solid fa-check"></i> Completed':'Mark section complete')+'</button></div></div></div>';
+  $('#app').innerHTML=out;$('#notes').value=row.notes||'';$('#draft').value=row.draft||'';updWc();
+  $('#app').onclick=appClick;$('#notes').oninput=$('#draft').oninput=function(){updWc();markDirty()};
+  window.scrollTo(0,0)}
+function updWc(){var d=$('#draft');if(d)$('#wc').textContent=words(d.value)+' words'}
+function markDirty(){S.dirty=true;var s=$('#savest');if(s){s.className='saved';s.textContent=S.settings&&S.settings.autoSave?'Unsaved changes...':'Unsaved changes'}clearTimeout(S.saveTimer);if(S.settings&&S.settings.autoSave)S.saveTimer=setTimeout(save,1200)}
+async function save(status,keepalive){var p=S.project,sid=S.secId,n=$('#notes'),d=$('#draft');if(!p||!sid||!n||!d)return null;clearTimeout(S.saveTimer);S.saving=true;
+  var body={notes:n.value,draft:d.value};if(status)body.status=status;
+  var r=await api('/projects/'+p.id+'/sections/'+sid,{method:'PUT',body:body,keepalive:keepalive});S.saving=false;
+  if(r.success){S.dirty=false;p.sections[sid]={notes:body.notes,draft:body.draft,status:r.section.status,words:r.section.words};p.progress=r.progress;S.home=null;var s=$('#savest');if(s){s.className='saved ok';s.textContent=r.section.status==='complete'?'Marked complete':'Saved'}}
+  else{var s2=$('#savest');if(s2){s2.className='saved';s2.textContent='Could not save: '+(r.message||'try again')}}return r}
+async function flush(){if(S.dirty&&S.secId&&$('#draft'))await save()}
+async function appClick(e){var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.act==='next'){await flush();go(S.project.id,S.project.progress.nextSectionId)}
+  else if(b.id==='sv'){await save();toast('Saved')}
+  else if(b.id==='prev'){await flush();var pv=prevSec(S.secId);if(pv)go(S.project.id,pv.id)}
+  else if(b.id==='done'){var was=S.project.sections[S.secId]&&S.project.sections[S.secId].status==='complete';var r=await save(was?'draft':'complete');if(r&&r.success){toast(was?'Marked as in progress':'Section completed');
+      if(!was){var nx=r.progress.nextSectionId;if(nx&&nx!==S.secId){setTimeout(function(){location.hash='#/p/'+S.project.id+'/s/'+nx},500)}else viewWorkspace(S.project.id,S.secId)}else viewWorkspace(S.project.id,S.secId)}}
+  else if(b.dataset.ai)runAi(b.dataset.ai,b)
+  else if(b.dataset.apply)applyAi(b.dataset.apply)
+  else if(b.id==='aiclose'){$('#aires').innerHTML=''}}
+async function runAi(action,btn){if(S.busy)return;var d=$('#draft').value,n=$('#notes').value,meta=S.outline.actions.find(function(a){return a.id===action});
+  if(!d.trim()&&!n.trim()&&['questions','explain','structure'].indexOf(action)<0){toast('Add some notes or a draft first, so the AI has your information to build on.');return}
+  S.busy=true;document.querySelectorAll('[data-ai]').forEach(function(c){c.disabled=true});btn.classList.add('on');$('#aires').innerHTML='<div class="aires"><span class="spin"></span> '+esc(meta.label)+'...</div>';
+  var r=await api('/projects/'+S.project.id+'/ai',{method:'POST',body:{action:action,sectionId:S.secId,notes:n,draft:d}});
+  S.busy=false;document.querySelectorAll('[data-ai]').forEach(function(c){c.disabled=false;c.classList.remove('on')});
+  if(!r.success){$('#aires').innerHTML='<div class="err">'+esc(r.message)+'</div>';return}
+  S.ai=r;$('#aires').innerHTML='<div class="aires"><div class="h"><span><i class="fa-solid fa-'+meta.icon+'"></i> '+esc(meta.label)+'</span><button class="rh-icon" id="aiclose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div><div class="md">'+md(r.text)+'</div><div class="row" style="margin-top:.7rem">'
+    +(r.produces==='text'?'<button class="btn pri sm" data-apply="replace">Replace my draft</button><button class="btn out sm" data-apply="append">Add to end of draft</button>':'')+'<button class="btn out sm" data-apply="copy">Copy</button></div>'+(r.produces==='text'?'<small style="display:block;color:var(--muted);margin-top:.5rem">Check the AI\'s text against your own information. Fill in any highlighted [ADD: ...] gaps yourself.</small>':'')+'</div>'}
+function applyAi(mode){if(!S.ai)return;var t=S.ai.text,d=$('#draft');
+  if(mode==='copy'){navigator.clipboard&&navigator.clipboard.writeText(t);toast('Copied');return}
+  var clean=t.replace(/\n+(What I changed|Main corrections|What was cut)[\s\S]*$/i,'').trim();
+  if(mode==='replace'){if(d.value.trim()&&!confirm('Replace your current draft with the AI version? You can undo with your browser\'s undo.'))return;d.value=clean}else d.value=(d.value.trim()?d.value.trim()+'\n\n':'')+clean;
+  updWc();markDirty();toast(mode==='replace'?'Draft replaced':'Added to your draft')}
+
+// ───────── FINAL REVIEW + EXPORT ─────────
+function assembleSections(p){return S.outline.sections.map(function(s){return Object.assign({},s,{draft:(p.sections[s.id]||{}).draft||''})})}
+function previewHtml(p){var by={},secs=assembleSections(p);var h='<h1>'+esc(p.title||'Untitled research')+'</h1>';
+  secs.forEach(function(s){if(s.kind!=='text')return;var t=s.draft.trim();if(!t&&['dedication','list_tables','list_figures','toc'].indexOf(s.id)>=0)return;
+    h+=(s.stage==='Preliminary'||s.id==='references'?'<h1>':'<h2>')+(s.num?esc(s.num)+' ':'')+esc(s.title)+(s.stage==='Preliminary'||s.id==='references'?'</h1>':'</h2>')+(t?t.split(/\n\s*\n/).map(function(x){return '<p>'+esc(x).replace(/\n/g,'<br>').replace(/\[ADD:[^\]]*\]/g,'<span class="ph">$&</span>')+'</p>'}).join(''):'<p><span class="ph">[ADD: '+esc(s.title.toLowerCase())+']</span></p>')});return h}
+function showPreview(){var p=S.project;$('#modalbox').innerHTML='<div class="row sb" style="margin-bottom:1rem"><b>Document preview</b><div class="row"><button class="btn out sm" id="pdfp"><i class="fa-solid fa-print"></i> Print / Save PDF</button><button class="rh-icon" id="mclose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div></div><div class="docprev">'+previewHtml(p)+'</div>';
+  $('#modal').classList.add('on');$('#mclose').onclick=function(){$('#modal').classList.remove('on')};$('#pdfp').onclick=function(){$('#printarea').innerHTML='<div class="docprev">'+previewHtml(p)+'</div>';window.print()}}
+function downloadWord(){var p=S.project;try{var bytes=BMDocx.build({project:p,sections:assembleSections(p)});var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));a.download=(p.title||'research-document').replace(/[^\w\- ]+/g,'').trim().slice(0,60).replace(/\s+/g,'-')+'.docx';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);toast('Word document downloaded')}catch(e){toast('Could not build the document')}}
+function viewFinal(p,sec){var pr=p.progress,todo=S.outline.sections.filter(function(s){return s.id!=='final_review'&&pr.statuses[s.id]!=='complete'});
+  var row=p.sections.final_review||{status:'empty'};
+  $('#app').innerHTML=statusCard(p)+'<div class="sect"><span class="eyebrow">Finishing</span><h2>Final Review</h2><p class="guide">'+esc(sec.guide)+'</p>'
+   +(todo.length?'<div class="note"><b>'+todo.length+' section'+(todo.length===1?'':'s')+' not yet complete</b><div class="chips" style="margin-top:.5rem">'+todo.slice(0,40).map(function(s){return '<button class="chip" data-g="'+s.id+'">'+esc(s.title)+'</button>'}).join('')+'</div></div>':'<div class="note">All sections are marked complete. Well done!</div>')
+   +'<div class="row" style="margin:1rem 0"><button class="btn pri" id="fr"><i class="fa-solid fa-wand-magic-sparkles"></i> Run AI final review</button><button class="btn out" id="pv"><i class="fa-regular fa-eye"></i> Preview</button><button class="btn out" id="dw"><i class="fa-solid fa-file-word"></i> Download Word</button></div><div id="frres"></div>'
+   +'<div class="savebar"><span class="saved" id="savest"></span><button class="btn '+(row.status==='complete'?'out':'pri')+' sm" id="fdone">'+(row.status==='complete'?'<i class="fa-solid fa-check"></i> Completed':'Mark final review complete')+'</button></div></div>';
+  $('#app').onclick=async function(e){var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.act==='next')go(p.id,pr.nextSectionId);else if(b.dataset.g)go(p.id,b.dataset.g);else if(b.id==='pv')showPreview();else if(b.id==='dw')downloadWord();
+    else if(b.id==='fr'){b.disabled=true;$('#frres').innerHTML='<div class="aires"><span class="spin"></span> Reviewing your whole document. This can take up to a minute...</div>';var r=await api('/projects/'+p.id+'/final-review',{method:'POST',body:{}});b.disabled=false;$('#frres').innerHTML=r.success?'<div class="aires"><div class="h"><span>AI final review</span></div><div class="md">'+md(r.review)+'</div></div>':'<div class="err">'+esc(r.message)+'</div>'}
+    else if(b.id==='fdone'){var was=row.status==='complete';var r2=await api('/projects/'+p.id+'/sections/final_review',{method:'PUT',body:{draft:'Final review completed.',status:was?'draft':'complete'}});if(r2.success){p.sections.final_review={draft:'Final review completed.',status:r2.section.status};p.progress=r2.progress;S.home=null;toast(was?'Marked as in progress':'Final review complete. Congratulations!');viewFinal(p,sec)}}}}
+
+// ───────── SETTINGS ─────────
+async function viewSettings(){
+  var r=await api('/settings');applySettings(r.settings);var st=Object.assign({},S.settings),O=S.outline.options;if(!S.home)S.home=await api('/home');
+  head('plain','Settings','#/');nav('settings');
+  $('#hr').innerHTML='<button class="btn pri sm pill" id="ssave" style="padding:.5rem 1.1rem">Save</button>';
+  function chips(key,label){return '<div class="sgrp"><b>'+label+'</b><div class="chips">'+O[key].map(function(v){return '<button class="chip'+(st[key]===v?' on':'')+'" data-k="'+key+'" data-v="'+esc(v)+'">'+esc(v)+'</button>'}).join('')+'</div></div>'}
+  function tog(key,t,d){return '<div class="tog"><div><b>'+t+'</b><small>'+d+'</small></div><button class="sw'+(st[key]?' on':'')+'" data-t="'+key+'" role="switch" aria-checked="'+!!st[key]+'" aria-label="'+t+'"></button></div>'}
+  function draw(){$('#app').innerHTML='<div class="card"><div class="shead"><div class="ic"><i class="fa-solid fa-wand-magic-sparkles"></i></div><div><b>AI Personalization</b><small>Control how your AI research companion communicates with you.</small></div></div>'
+    +chips('responseStyle','Response Style')+chips('responseLength','Response Length')+chips('explanationLevel','Explanation Level')+chips('interaction','Interaction')+chips('languageStyle','Language Style')
+    +'<div class="sgrp"><b>Custom AI Instructions</b><textarea id="ci" rows="3" maxlength="600" placeholder="e.g. Explain difficult concepts simply, ask me when information is missing, and guide me instead of doing everything for me.">'+esc(st.customInstructions)+'</textarea></div></div>'
+    +'<div class="card"><div class="shead"><div class="ic"><i class="fa-solid fa-sliders"></i></div><div><b>Preferences</b></div></div>'+tog('notifications','Notifications','Gentle reminders and progress tips.')+tog('autoSave','Auto-save','Save your drafts automatically as you write.')+'</div>'
+    +'<div class="card"><div class="shead"><div class="ic"><i class="fa-regular fa-clock"></i></div><div><b>Research Deadline Reminders</b><small>Automatic reminders as your submission date approaches.</small></div></div>'+tog('emailReminders','Email reminders','Email me 14, 7, 3 and 1 day(s) before my deadline, and a final one on the day.')+tog('showDeadline','Upcoming deadline reminders','Show my next deadline on the home page.')+'</div>'
+    +'<div class="card"><div class="shead"><div class="ic"><i class="fa-solid fa-palette"></i></div><div><b>Appearance &amp; Accessibility</b></div></div>'+chips('theme','Theme')+chips('textSize','Text size')+tog('reduceMotion','Reduce motion','Turn off animations and transitions.')+'</div>';
+    $('#ci').oninput=function(){st.customInstructions=this.value}}
+  draw();
+  $('#app').onclick=function(e){var c=e.target.closest('[data-k]'),t=e.target.closest('[data-t]');
+    if(c){st[c.dataset.k]=c.dataset.v;if(c.dataset.k==='theme'&&window.BMTheme)BMTheme.set(c.dataset.v==='Dark'?'dark':'light');if(c.dataset.k==='textSize'||c.dataset.k==='theme')applySettings(Object.assign({},S.settings,st));draw()}
+    else if(t){st[t.dataset.t]=!st[t.dataset.t];if(t.dataset.t==='reduceMotion')applySettings(Object.assign({},S.settings,st));draw()}};
+  $('#ssave').onclick=async function(){this.disabled=true;var r2=await api('/settings',{method:'PUT',body:st});this.disabled=false;if(r2.success){applySettings(r2.settings);toast('Settings saved')}else toast(r2.message||'Could not save')}}
+
+// ───────── router ─────────
+async function route(){
+  closeDrawer();$('#modal').classList.remove('on');
+  try{
+    if(!S.outline){S.outline=await (await fetch('/api/research/outline')).json()}
+    if(!S.settings){var sr=await api('/settings');if(sr.success)applySettings(sr.settings)}
+    var h=location.hash.replace(/^#/,'')||'/',m;
+    if(h==='/'||h===''){S.project=null;S.secId=null;await viewHome()}
+    else if(h==='/settings'){await viewSettings()}
+    else if(m=h.match(/^\/p\/([a-f0-9]+)\/profile$/)){await viewProfile(m[1])}
+    else if(m=h.match(/^\/p\/([a-f0-9]+)\/topic$/)){await viewTopic(m[1])}
+    else if(m=h.match(/^\/p\/([a-f0-9]+)\/s\/([a-z0-9_]+)$/)){await viewWorkspace(m[1],m[2])}
+    else if(m=h.match(/^\/p\/([a-f0-9]+)$/)){var p=await loadProject(m[1]);
+      if(!p.profile||!p.profile.programme){location.hash='#/p/'+m[1]+'/profile';return}
+      if(!(p.topic&&p.topic.confirmed)){location.hash='#/p/'+m[1]+'/topic';return}await viewWorkspace(m[1],null)}
+    else location.hash='#/'
+  }catch(e){if(e.message!=='auth'&&e.message!=='nf'){console.error(e);$('#app').innerHTML='<div class="err">Something went wrong loading this page. <a href="#/">Go home</a></div>'}}}
+window.addEventListener('hashchange',function(){S.project=S.project&&location.hash.indexOf(S.project.id)>=0?S.project:null;route()});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&S.dirty)save(null,true)});
+window.addEventListener('beforeunload',function(e){if(S.dirty){e.preventDefault();e.returnValue=''}});
+if(TOKEN)route();
+</script>
+</body>
+</html>

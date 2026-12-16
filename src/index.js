@@ -9,6 +9,8 @@ import mpesa from "./routes/mpesa.js";
 import schedule from "./routes/schedule.js";
 import admin from "./routes/admin.js";
 import burnout from "./routes/burnout.js";
+import research from "./routes/research.js";
+import { sendDeadlineReminders } from "./research/reminders.js";
 
 const app = new Hono();
 
@@ -22,7 +24,7 @@ app.get("/ping", (c) => c.json({ status: "ok", time: new Date().toISOString() })
 // Legacy URL that the old server deliberately 404'd
 app.get("/xadmin.html", (c) => c.text("Not found", 404));
 
-for (const r of [auth, library, ai, mpesa, schedule, admin, burnout]) app.route("/", r);
+for (const r of [auth, library, ai, mpesa, schedule, admin, burnout, research]) app.route("/", r);
 
 // Anything that reached the Worker but matched no API route:
 //   GET/HEAD on /login, /register, /verify → serve the static page; otherwise JSON 404.
@@ -51,5 +53,6 @@ export default {
       env.DB.prepare("DELETE FROM rate_limits WHERE resetAt < ?").bind(Math.floor(Date.now() / 1000)),
       env.DB.prepare("DELETE FROM survey_codes WHERE usedWeek IS NULL AND expiresOn < date('now', '-30 days')"),
     ]);
+    try { console.log("research reminders:", JSON.stringify(await sendDeadlineReminders(env))); } catch (e) { console.error("reminders failed:", e.message); }
   },
 };
