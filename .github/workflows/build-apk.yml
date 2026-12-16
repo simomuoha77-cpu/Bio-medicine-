@@ -23,14 +23,14 @@ jobs:
         working-directory: android
         run: gradle assembleDebug --no-daemon
       - name: Rename APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk KMTC-Library.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Medical-Learning-Hub.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: KMTC-Library
-          path: KMTC-Library.apk
+          name: Medical-Learning-Hub
+          path: Medical-Learning-Hub.apk
       - name: Publish to Releases (direct download link)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete apk-latest -y --cleanup-tag || true
-          gh release create apk-latest KMTC-Library.apk --title "KMTC Library APK" --notes "Latest build ${{ github.sha }}"
+          gh release create apk-latest Medical-Learning-Hub.apk --title "Medical Learning Hub APK" --notes "Latest build ${{ github.sha }}"
