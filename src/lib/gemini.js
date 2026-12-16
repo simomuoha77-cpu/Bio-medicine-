@@ -1,7 +1,8 @@
 // Gemini is called server-side so the API key never reaches the browser
 // (the old /api/ai/getkey endpoint handed the key to every logged-in user).
 
-const DEFAULT_MODELS = ["gemini-2.0-flash", "gemini-2.5-flash", "gemini-2.0-flash-lite"];
+// gemini-2.0-* was shut down (Jun 2026); 2.5-flash is deprecated. Newest first, older as fallback.
+const DEFAULT_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash"];
 
 export async function getGeminiKey(env) {
   try {
@@ -25,18 +26,24 @@ export async function askGemini(env, { system, contents, temperature = 0.7, maxO
   let lastError = "AI unavailable";
   for (const model of models) {
     try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: system }] },
-          contents,
-          generationConfig: { temperature, maxOutputTokens, ...(json ? { responseMimeType: "application/json" } : {}) },
-        }),
-      });
-      const d = await r.json();
+      let d;
+      for (const withSampling of [true, false]) {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: system }] },
+            contents,
+            generationConfig: { ...(withSampling ? { temperature } : {}), maxOutputTokens, ...(json ? { responseMimeType: "application/json" } : {}) },
+          }),
+        });
+        d = await r.json().catch(() => ({ error: { message: `HTTP ${r.status}` } }));
+        // newer models may reject sampling params: retry once without them
+        if (d.error && withSampling && r.status === 400) continue;
+        break;
+      }
       if (d.error) {
-        lastError = d.error.message || lastError;
+        lastError = `${model}: ${d.error.message || "error"}`;
         continue;
       }
       const text = d.candidates?.[0]?.content?.parts?.map((p) => p.text).filter(Boolean).join("");

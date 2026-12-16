@@ -60,7 +60,8 @@ ai.post("/api/ai/ask", userAuth, async (c) => {
     return c.json({ success: true, answer, pointsLeft: fresh.aiPoints, resetAt: fresh.aiPointsResetAt });
   } catch (e) {
     await db.prepare("UPDATE users SET aiPoints = aiPoints + 1, aiUsageCount = aiUsageCount - 1 WHERE _id = ?").bind(user._id).run();
-    return c.json({ success: false, message: "AI failed to respond. Please try again." });
+    console.error("MedBot AI error:", e.message);
+    return c.json({ success: false, message: "AI failed to respond: " + String(e.message || "Please try again.").slice(0, 200), detail: String(e.message || "").slice(0, 300) });
   }
 });
 
