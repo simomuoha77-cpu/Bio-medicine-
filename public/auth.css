@@ -10,6 +10,11 @@ body.auth .bg { display: none; }
   background: #0f4d41 var(--ecg) center bottom / 420px 260px repeat; color: #fff;
   padding: 44px 48px; display: flex; flex-direction: column; justify-content: space-between;
 }
+/* real ward video behind the brand panel (file: /media/ward-attachment.mp4; falls back to the plain panel if missing) */
+.brand-panel { position: relative; overflow: hidden; }
+.bp-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.brand-panel.has-video::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(6,38,32,.78) 0%, rgba(6,38,32,.50) 45%, rgba(6,38,32,.88) 100%); }
+.brand-panel > :not(.bp-video) { position: relative; z-index: 2; }
 .bp-logo { display: flex; align-items: center; gap: 12px; font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 20px; letter-spacing: .01em; }
 .bp-logo i { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,.14); display: inline-flex; align-items: center; justify-content: center; font-size: 18px; }
 .bp-inner h2 { color: #fff; font-size: 34px; line-height: 1.18; font-weight: 600; margin: 56px 0 14px; letter-spacing: -.015em; max-width: 440px; }

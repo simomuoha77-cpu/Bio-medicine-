@@ -6,6 +6,35 @@ const lib = new Hono();
 
 const likeEscape = (s) => String(s).replace(/[\\%_]/g, (m) => "\\" + m);
 
+// ── Login/register background videos (public) ──
+const bgList = async (db) => {
+  try { return JSON.parse((await db.prepare("SELECT value FROM settings WHERE key = 'bg_videos'").first())?.value || "[]"); } catch { return []; }
+};
+lib.get("/api/bg-video/info", async (c) => {
+  const list = await bgList(c.env.DB);
+  c.header("cache-control", "public, max-age=60");
+  return c.json({ success: true, videos: list.map((v) => ({ url: `/api/bg-video/${v.id}` })) });
+});
+lib.get("/api/bg-video/:id", async (c) => {
+  const id = c.req.param("id");
+  if (!(await bgList(c.env.DB)).some((v) => v.id === id)) return c.text("Not found", 404);
+  const cache = "public, max-age=31536000, immutable";
+  if (c.env.FILES) return (await serveR2(c, id, { cache, contentType: "video/mp4" })) || c.text("Not found", 404);
+  // KV has no Range support: read once and slice, so mobile browsers can seek/stream.
+  const { value, metadata } = await c.env.FILES_KV.getWithMetadata(id, { type: "arrayBuffer" });
+  if (!value) return c.text("Not found", 404);
+  const size = value.byteLength;
+  const h = { "content-type": metadata?.contentType || "video/mp4", "accept-ranges": "bytes", "cache-control": cache };
+  const m = /bytes=(\d*)-(\d*)/.exec(c.req.header("range") || "");
+  if (m && (m[1] || m[2])) {
+    const start = m[1] === "" ? Math.max(0, size - parseInt(m[2], 10)) : parseInt(m[1], 10);
+    const end = m[1] === "" || m[2] === "" ? size - 1 : Math.min(parseInt(m[2], 10), size - 1);
+    if (start > end || start >= size) return new Response(null, { status: 416, headers: { "content-range": `bytes */${size}` } });
+    return new Response(value.slice(start, end + 1), { status: 206, headers: { ...h, "content-range": `bytes ${start}-${end}/${size}`, "content-length": String(end - start + 1) } });
+  }
+  return new Response(value, { status: 200, headers: { ...h, "content-length": String(size) } });
+});
+
 // ── Files / thumbnails (R2) ──
 lib.get("/api/files/:fileId", async (c) => {
   const res = await serveR2(c, c.req.param("fileId"));

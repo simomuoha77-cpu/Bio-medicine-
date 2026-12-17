@@ -80,6 +80,7 @@ body{
 <body class="auth">
 <div class="bg"></div>
 <aside class="brand-panel">
+  <video class="bp-video" autoplay muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
   <div class="bp-inner-wrap">
     <div class="bp-logo"><i class="fa-solid fa-heart-pulse"></i><span>MASTER BIOMEDS</span></div>
     <div class="bp-inner">
@@ -94,6 +95,23 @@ body{
   </div>
   <div class="bp-foot">&copy; 2026 Master Biomeds</div>
 </aside>
+<script>
+(function(){
+  var v=document.querySelector('.bp-video'); if(!v) return;
+  var p=v.closest('.brand-panel');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData)){v.remove();return;}
+  fetch('/api/bg-video/info').then(function(r){return r.json();}).then(function(d){
+    var list=(d&&d.videos)||[]; if(!list.length){v.remove();return;}
+    var i=Math.floor(Math.random()*list.length);
+    v.loop=list.length===1;
+    v.addEventListener('playing',function(){p.classList.add('has-video');});
+    v.addEventListener('ended',function(){i=(i+1)%list.length;v.src=list[i].url;v.play().catch(function(){});});
+    v.addEventListener('error',function(){v.remove();});
+    v.src=list[i].url;
+    var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){});
+  }).catch(function(){v.remove();});
+})();
+</script>
 
 <div class="box">
   <div class="logo" data-sub="It only takes a minute to get started.">
