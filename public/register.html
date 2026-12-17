@@ -79,8 +79,11 @@ body{
 </head>
 <body class="auth">
 <div class="bg"></div>
+<div class="auth-bg" aria-hidden="true">
+  <video class="m" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+  <img class="m" alt="" decoding="async">
+</div>
 <aside class="brand-panel">
-  <video class="bp-video" autoplay muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
   <div class="bp-inner-wrap">
     <div class="bp-logo"><i class="fa-solid fa-heart-pulse"></i><span>MASTER BIOMEDS</span></div>
     <div class="bp-inner">
@@ -97,19 +100,32 @@ body{
 </aside>
 <script>
 (function(){
-  var v=document.querySelector('.bp-video'); if(!v) return;
-  var p=v.closest('.brand-panel');
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData)){v.remove();return;}
+  var bg=document.querySelector('.auth-bg'); if(!bg) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData)) return;
+  var v=bg.querySelector('video'), im=bg.querySelector('img'), list=[], i=0, t=null;
+  function off(el){el.classList.remove('on');}
+  function next(){ i=(i+1)%list.length; show(); }
+  function show(){
+    clearTimeout(t); var it=list[i];
+    if(it.type==='image'){
+      off(v); v.pause();
+      im.onload=function(){document.body.classList.add('has-bg');im.classList.add('on');};
+      im.onerror=function(){list.splice(i,1); if(!list.length) document.body.classList.remove('has-bg'); else {i%=list.length; show();}};
+      im.src=it.url;
+      if(list.length>1) t=setTimeout(next,10000);
+    } else {
+      off(im);
+      v.loop=list.length===1;
+      v.onplaying=function(){document.body.classList.add('has-bg');v.classList.add('on');};
+      v.onended=next;
+      v.onerror=function(){list.splice(i,1); if(!list.length) document.body.classList.remove('has-bg'); else {i%=list.length; show();}};
+      v.src=it.url; var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){});
+    }
+  }
   fetch('/api/bg-video/info').then(function(r){return r.json();}).then(function(d){
-    var list=(d&&d.videos)||[]; if(!list.length){v.remove();return;}
-    var i=Math.floor(Math.random()*list.length);
-    v.loop=list.length===1;
-    v.addEventListener('playing',function(){p.classList.add('has-video');});
-    v.addEventListener('ended',function(){i=(i+1)%list.length;v.src=list[i].url;v.play().catch(function(){});});
-    v.addEventListener('error',function(){v.remove();});
-    v.src=list[i].url;
-    var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){});
-  }).catch(function(){v.remove();});
+    list=((d&&d.videos)||[]).filter(function(x){return x&&x.url;}); if(!list.length) return;
+    i=Math.floor(Math.random()*list.length); show();
+  }).catch(function(){});
 })();
 </script>
 

@@ -10,11 +10,6 @@ body.auth .bg { display: none; }
   background: #0f4d41 var(--ecg) center bottom / 420px 260px repeat; color: #fff;
   padding: 44px 48px; display: flex; flex-direction: column; justify-content: space-between;
 }
-/* real ward video behind the brand panel (file: /media/ward-attachment.mp4; falls back to the plain panel if missing) */
-.brand-panel { position: relative; overflow: hidden; }
-.bp-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
-.brand-panel.has-video::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(6,38,32,.78) 0%, rgba(6,38,32,.50) 45%, rgba(6,38,32,.88) 100%); }
-.brand-panel > :not(.bp-video) { position: relative; z-index: 2; }
 .bp-logo { display: flex; align-items: center; gap: 12px; font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 20px; letter-spacing: .01em; }
 .bp-logo i { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,.14); display: inline-flex; align-items: center; justify-content: center; font-size: 18px; }
 .bp-inner h2 { color: #fff; font-size: 34px; line-height: 1.18; font-weight: 600; margin: 56px 0 14px; letter-spacing: -.015em; max-width: 440px; }
@@ -23,6 +18,21 @@ body.auth .bg { display: none; }
 .bp-points li { display: flex; gap: 12px; align-items: flex-start; color: rgba(255,255,255,.92); font-size: 15px; }
 .bp-points i { flex: none; width: 22px; height: 22px; border-radius: 50%; background: rgba(155,227,200,.2); color: #9be3c8; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; margin-top: 1px; }
 .bp-foot { color: rgba(255,255,255,.55); font-size: 13px; }
+
+/* full-page background media (video / GIF / image uploaded in the admin panel). Only active once media has loaded. */
+.auth-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; background: #0f4d41; overflow: hidden; transition: opacity .5s ease; }
+body.auth.has-bg .auth-bg { opacity: 1; }
+.auth-bg .m { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s ease; }
+.auth-bg .m.on { opacity: 1; }
+.auth-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,38,32,.62) 0%, rgba(6,38,32,.38) 50%, rgba(6,38,32,.70) 100%); }
+body.auth.has-bg { background: transparent; }
+body.auth.has-bg .brand-panel { background: transparent; position: relative; z-index: 1; }
+body.auth.has-bg .box {
+  position: relative; z-index: 1; width: calc(100% - 28px); margin: 14px; padding: 34px 28px;
+  background: var(--surface); background: color-mix(in srgb, var(--surface) 93%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.18); border-radius: 16px; box-shadow: 0 18px 50px rgba(0,0,0,.38);
+}
 
 /* form column */
 body.auth .box {
@@ -71,6 +81,7 @@ body.auth .done h2 { font-size: 24px; }
   .bp-inner h2 { font-size: 19px; margin: 14px 0 0; max-width: none; }
   .bp-inner > p, .bp-points, .bp-foot { display: none; }
   body.auth .box { align-self: start; padding: 28px 22px 40px; max-width: 480px; }
+  body.auth.has-bg .box { padding: 26px 20px 32px; margin-bottom: 28px; }
   body.auth .logo p { font-size: 25px; }
 }
 

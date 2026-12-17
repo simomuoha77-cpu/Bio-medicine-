@@ -302,19 +302,20 @@ admin.post(`${A}/bg-videos`, async (c) => {
   try {
     const form = await c.req.formData();
     const file = form.get("video");
-    if (!(file instanceof File) || !file.size) return c.json({ success: false, message: "No video selected" });
-    const name = file.name || "video";
-    const type = /\.webm$/i.test(name) ? "video/webm" : /\.mp4$|\.m4v$/i.test(name) ? "video/mp4" : file.type;
-    if (type !== "video/mp4" && type !== "video/webm") return c.json({ success: false, message: "Only MP4 or WebM videos are allowed" });
-    if (file.size > maxUploadBytes(c.env)) return c.json({ success: false, message: `Video too large (max ${maxUploadBytes(c.env) / 1048576} MB). Compress it first.` });
+    if (!(file instanceof File) || !file.size) return c.json({ success: false, message: "No file selected" });
+    const name = file.name || "media";
+    const byExt = { mp4: "video/mp4", m4v: "video/mp4", webm: "video/webm", gif: "image/gif", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp" };
+    const type = byExt[(name.split(".").pop() || "").toLowerCase()] || file.type;
+    if (!Object.values(byExt).includes(type)) return c.json({ success: false, message: "Allowed: MP4, WebM, GIF, JPG, PNG, WebP" });
+    if (file.size > maxUploadBytes(c.env)) return c.json({ success: false, message: `File too large (max ${maxUploadBytes(c.env) / 1048576} MB). Compress it first.` });
     const db = c.env.DB;
     const list = await readBgVideos(db);
     if (list.length >= BG_MAX) return c.json({ success: false, message: `Maximum ${BG_MAX} videos. Delete one first.` });
     const id = await putUpload(c.env, new File([file], name, { type }), "bgv_");
-    list.push({ id, name, size: (file.size / 1048576).toFixed(1) + " MB", addedAt: nowIso() });
+    list.push({ id, name, kind: type.startsWith("image/") ? "image" : "video", size: (file.size / 1048576).toFixed(1) + " MB", addedAt: nowIso() });
     await putSetting(db, "bg_videos", JSON.stringify(list)).run();
-    await logActivity(db, "bg_video", `Background video added: ${name}`, "admin001");
-    return c.json({ success: true, message: "Video uploaded", videos: list });
+    await logActivity(db, "bg_video", `Background media added: ${name}`, "admin001");
+    return c.json({ success: true, message: "Uploaded", videos: list });
   } catch (e) {
     return c.json({ success: false, message: e.message });
   }
@@ -323,11 +324,11 @@ admin.delete(`${A}/bg-videos/:id`, async (c) => {
   const db = c.env.DB;
   const id = c.req.param("id");
   const list = await readBgVideos(db);
-  if (!list.some((v) => v.id === id)) return c.json({ success: false, message: "Video not found" }, 404);
+  if (!list.some((v) => v.id === id)) return c.json({ success: false, message: "Not found" }, 404);
   const rest = list.filter((v) => v.id !== id);
   await putSetting(db, "bg_videos", JSON.stringify(rest)).run();
   await deleteKey(c.env, id);
-  return c.json({ success: true, message: "Video deleted", videos: rest });
+  return c.json({ success: true, message: "Deleted", videos: rest });
 });
 
 // ───────── APK ─────────

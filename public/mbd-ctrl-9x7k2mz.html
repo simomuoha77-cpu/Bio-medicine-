@@ -595,12 +595,12 @@ tr:hover td{background:rgba(29,41,38,0.012);}
           </div>
         </div>
         <div class="panel">
-          <div class="ph"><span class="ph-ttl"><i class="fa-solid fa-film" style="color:var(--accent);margin-right:7px;"></i>Login Background Videos</span></div>
+          <div class="ph"><span class="ph-ttl"><i class="fa-solid fa-film" style="color:var(--accent);margin-right:7px;"></i>Login Background (Video / GIF / Image)</span></div>
           <div class="pb">
-            <div style="background:var(--s2);border-radius:6px;padding:14px;margin-bottom:14px;font-size:12px;color:var(--muted);">Videos play behind the login and register pages (up to 5, shown in turn). MP4 or WebM, compressed to 720p. Live immediately.</div>
+            <div style="background:var(--s2);border-radius:6px;padding:14px;margin-bottom:14px;font-size:12px;color:var(--muted);">Fills the whole login and register page (up to 5 items, shown in turn). MP4/WebM video, GIF, JPG, PNG or WebP. Keep each file small. Live immediately.</div>
             <div id="bgv-list" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;"></div>
-            <input type="file" id="bgv-file" accept="video/mp4,video/webm,.mp4,.webm" style="width:100%;margin-bottom:12px;font-size:12px;">
-            <button class="btn btn-primary" id="bgv-btn" onclick="uploadBgVideo()" style="width:100%;"><i class="fa-solid fa-cloud-arrow-up"></i> Upload Video</button>
+            <input type="file" id="bgv-file" accept="video/mp4,video/webm,image/gif,image/jpeg,image/png,image/webp,.mp4,.webm,.gif,.jpg,.jpeg,.png,.webp" style="width:100%;margin-bottom:12px;font-size:12px;">
+            <button class="btn btn-primary" id="bgv-btn" onclick="uploadBgVideo()" style="width:100%;"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button>
           </div>
         </div>
         <div class="panel">
@@ -1063,22 +1063,22 @@ async function loadBgVideos(){
   const box=document.getElementById("bgv-list"); if(!box)return;
   try{
     const r=await aFetch("/api/mbx9k/bg-videos");const d=await r.json();if(!d.success)return;
-    box.innerHTML=d.videos.length?d.videos.map(v=>`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--s2);border-radius:5px;padding:10px 12px;"><span style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><i class="fa-solid fa-circle-play" style="color:var(--accent);margin-right:7px;"></i>${String(v.name).replace(/[<>&"]/g,"")} <span style="color:var(--muted);">· ${v.size}</span></span><button class="btn btn-ghost" onclick="delBgVideo('${v.id}')" style="padding:4px 9px;"><i class="fa-solid fa-trash" style="color:var(--red);"></i></button></div>`).join(""):'<div style="font-size:12px;color:var(--muted);">No videos yet</div>';
+    box.innerHTML=d.videos.length?d.videos.map(v=>`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--s2);border-radius:5px;padding:10px 12px;"><span style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><i class="fa-solid ${v.kind==='image'?'fa-image':'fa-circle-play'}" style="color:var(--accent);margin-right:7px;"></i>${String(v.name).replace(/[<>&"]/g,"")} <span style="color:var(--muted);">· ${v.size}</span></span><button class="btn btn-ghost" onclick="delBgVideo('${v.id}')" style="padding:4px 9px;"><i class="fa-solid fa-trash" style="color:var(--red);"></i></button></div>`).join(""):'<div style="font-size:12px;color:var(--muted);">Nothing uploaded yet</div>';
   }catch(e){console.error(e);}
 }
 async function uploadBgVideo(){
   const f=document.getElementById("bgv-file").files[0];
-  if(!f){toast("Select a video","er");return;}
+  if(!f){toast("Select a file","er");return;}
   const btn=document.getElementById("bgv-btn");btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Uploading...';
   try{
     const fd=new FormData();fd.append("video",f);
     const r=await aFetch("/api/mbx9k/bg-videos",{method:"POST",body:fd});const d=await r.json();
-    if(d.success){toast("Video uploaded","ok");document.getElementById("bgv-file").value="";loadBgVideos();}else toast(d.message,"er");
+    if(d.success){toast("Uploaded","ok");document.getElementById("bgv-file").value="";loadBgVideos();}else toast(d.message,"er");
   }catch{toast("Upload failed","er");}
-  btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-cloud-arrow-up"></i> Upload Video';
+  btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-cloud-arrow-up"></i> Upload';
 }
 async function delBgVideo(id){
-  if(!confirm("Delete this video?"))return;
+  if(!confirm("Delete this item?"))return;
   const r=await aFetch("/api/mbx9k/bg-videos/"+id,{method:"DELETE"});const d=await r.json();
   if(d.success){toast("Deleted","ok");loadBgVideos();}else toast(d.message,"er");
 }

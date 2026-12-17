@@ -13,7 +13,7 @@ const bgList = async (db) => {
 lib.get("/api/bg-video/info", async (c) => {
   const list = await bgList(c.env.DB);
   c.header("cache-control", "public, max-age=60");
-  return c.json({ success: true, videos: list.map((v) => ({ url: `/api/bg-video/${v.id}` })) });
+  return c.json({ success: true, videos: list.map((v) => ({ url: `/api/bg-video/${v.id}`, type: v.kind === "image" ? "image" : "video" })) });
 });
 lib.get("/api/bg-video/:id", async (c) => {
   const id = c.req.param("id");
