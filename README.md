@@ -118,3 +118,13 @@ A guided research-writing workspace, built to match the reference app (masterres
 ## Limits to know
 - Files are stored in Workers KV: **max 24 MB per file** (the old server allowed 100/200 MB), whole-file streaming, and a new upload can take up to a minute to appear in other regions. For bigger files (APKs) create an R2 bucket, add it to `wrangler.jsonc` as binding `FILES`, and the limit becomes 60 MB with Range support.
 - Left out of `public/` on purpose (dead/duplicate in the old repo): `xadmin*.html`, `dashboard/`, `login/`, `register/`, `verify/`, `public/js`, `public/server.js`, root `medbot.html`/`inddx.html`. **Your old zip also contained a real `.env`** (database, Gemini and mail credentials) — rotate all of them.
+
+## Research Hub admin update
+Admin panel → **Research Hub**: dashboard, cohort oversight, students, supervisors, projects, research areas, programmes, campuses, community suggestions, departments, healthcare facilities, feedback.
+
+**Run before deploying** (once), or the Research Hub will not load:
+```bash
+npx wrangler d1 migrations apply medical --remote     # or paste migrations/0005_research_hub_admin.sql in the D1 console
+npx wrangler d1 execute medical --remote --file scripts/seed-research-hub.sql   # optional starter lists
+npx wrangler deploy
+```

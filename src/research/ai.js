@@ -89,13 +89,13 @@ export function parseJsonLoose(text) {
 const clip = (v, n) => String(v ?? "").slice(0, n);
 
 // ───────────── path 1: no topic yet ─────────────
-export async function suggestTopics(env, { profile, interests, settings }) {
+export async function suggestTopics(env, { profile, interests, settings, facilities }) {
   const st = sanitizeSettings(settings);
   const system = `${BASE_RULES}
 You suggest realistic research topics for a student. Topics must be specific, feasible for one student within about 3-6 months, researchable in a Kenyan health/education/technical setting where relevant, and fit the programme and level. Do not claim any study already exists.
 ${STYLE[st.responseStyle]} ${LANG[st.languageStyle]}
 Reply with JSON only: {"topics":[{"title":"...","why":"one sentence","design":"suggested design e.g. descriptive cross-sectional","feasibility":"High|Medium|Low","questions":["...","..."]}]} with exactly 5 topics.`;
-  const user = `Programme: ${clip(profile?.programme, 120)}\nLevel: ${clip(profile?.level, 60)}\nInstitution: ${clip(profile?.institution, 120)}\nResearch area: ${clip(profile?.researchArea, 200)}\nStudent's interests/notes: ${clip(interests, 800) || "(none)"}`;
+  const user = `Programme: ${clip(profile?.programme, 120)}\nLevel: ${clip(profile?.level, 60)}\nInstitution: ${clip(profile?.institution, 120)}\nResearch area: ${clip(profile?.researchArea, 200)}\nStudent's interests/notes: ${clip(interests, 800) || "(none)"}`+`${facilities ? `\nHealthcare facilities on record (use to judge feasibility; do not assume equipment that is not listed):\n${facilities}` : ""}`;
   const out = await askGemini(env, { system, contents: [{ role: "user", parts: [{ text: user }] }], temperature: 0.8, maxOutputTokens: 1800, json: true });
   const j = parseJsonLoose(out);
   const topics = Array.isArray(j?.topics) ? j.topics : Array.isArray(j) ? j : [];
@@ -107,13 +107,13 @@ Reply with JSON only: {"topics":[{"title":"...","why":"one sentence","design":"s
 }
 
 // ───────────── path 2: student's own topic ─────────────
-export async function reviewTopic(env, { topic, profile, settings }) {
+export async function reviewTopic(env, { topic, profile, settings, facilities }) {
   const st = sanitizeSettings(settings);
   const system = `${BASE_RULES}
 You review a student's proposed research topic: clarity, scope (too broad/narrow), feasibility, researchability and ethical sensitivity. Be constructive.
 ${STYLE[st.responseStyle]} ${LANG[st.languageStyle]}
 Reply with JSON only: {"verdict":"Strong|Needs refinement|Needs rethinking","strengths":["..."],"concerns":["..."],"refinedTitle":"an improved, specific title that keeps the student's intent","suggestedObjectives":["3 to 5 measurable specific objectives"],"nextSteps":["..."]}`;
-  const user = `Programme: ${clip(profile?.programme, 120)} (${clip(profile?.level, 60)})\nInstitution: ${clip(profile?.institution, 120)}\nResearch area: ${clip(profile?.researchArea, 200)}\nStudent's topic: ${clip(topic, 400)}`;
+  const user = `Programme: ${clip(profile?.programme, 120)} (${clip(profile?.level, 60)})\nInstitution: ${clip(profile?.institution, 120)}\nResearch area: ${clip(profile?.researchArea, 200)}\nStudent's topic: ${clip(topic, 400)}${facilities ? `\nHealthcare facilities on record (use to judge feasibility; do not assume equipment that is not listed):\n${facilities}` : ""}`;
   const out = await askGemini(env, { system, contents: [{ role: "user", parts: [{ text: user }] }], temperature: 0.4, maxOutputTokens: 1400, json: true });
   const j = parseJsonLoose(out);
   if (!j) throw new Error("Could not read the review");

@@ -1,6 +1,7 @@
 import { sendMail } from "../lib/mail.js";
 import { escapeHtml, parseJsonSafe } from "../lib/util.js";
 import { sanitizeSettings } from "./settings.js";
+import { getHubConfig } from "./hub.js";
 
 export const REMINDER_OFFSETS = [14, 7, 3, 1, 0];
 
@@ -11,12 +12,12 @@ export const daysUntil = (deadline, today) => dayNumber(deadline) - dayNumber(to
  * Pure selection logic (unit-tested): which rows need an email today?
  * @param rows [{projectId, deadline, settingsJson, sent:Set<number>}]
  */
-export function dueReminders(rows, today) {
+export function dueReminders(rows, today, offsets = REMINDER_OFFSETS) {
   const out = [];
   for (const r of rows) {
     if (!r.deadline) continue;
     const left = daysUntil(r.deadline, today);
-    if (!REMINDER_OFFSETS.includes(left)) continue;
+    if (!offsets.includes(left)) continue;
     if (sanitizeSettings(parseJsonSafe(r.settingsJson, {})).emailReminders !== true) continue;
     if (r.sent?.has(left)) continue;
     out.push({ ...r, daysLeft: left });
@@ -44,7 +45,7 @@ export async function sendDeadlineReminders(env, now = new Date()) {
   const sentRows = results.length ? (await env.DB.prepare(`SELECT projectId, offsetDays FROM research_reminders WHERE projectId IN (${results.map(() => "?").join(",")})`).bind(...results.map((r) => r.projectId)).all()).results : [];
   const sent = {};
   for (const s of sentRows) (sent[s.projectId] ||= new Set()).add(s.offsetDays);
-  const due = dueReminders(results.map((r) => ({ ...r, sent: sent[r.projectId] })), today);
+  const due = dueReminders(results.map((r) => ({ ...r, sent: sent[r.projectId] })), today, (await getHubConfig(env.DB)).reminderDays.split(",").map(Number));
   let count = 0;
   for (const r of due) {
     const claim = await env.DB.prepare("INSERT OR IGNORE INTO research_reminders (projectId, offsetDays, sentAt) VALUES (?,?,?)").bind(r.projectId, r.daysLeft, now.toISOString()).run();

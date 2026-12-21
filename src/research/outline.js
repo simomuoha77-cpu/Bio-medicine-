@@ -61,6 +61,7 @@ export const STAGES = [...new Set(SECTIONS.map((s) => s.stage))];
 export const PROFILE_FIELDS = [
   { id: "fullName", label: "Full name", required: true },
   { id: "programme", label: "Programme / course", required: true },
+  { id: "department", label: "Department", required: false },
   { id: "level", label: "Level of study", required: true, options: ["Certificate", "Diploma", "Higher Diploma", "Bachelor's degree", "Master's degree", "PhD"] },
   { id: "institution", label: "Institution", required: true },
   { id: "researchArea", label: "Research area or interest", required: true },

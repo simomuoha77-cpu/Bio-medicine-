@@ -6,6 +6,7 @@ import { sanitizeSettings, OPTIONS, DEFAULTS } from "../research/settings.js";
 import { ACTIONS, runAction, suggestTopics, reviewTopic, reviewDocument, finalReview } from "../research/ai.js";
 import { docxToText, splitIntoSections } from "../research/docs.js";
 import { daysUntil } from "../research/reminders.js";
+import { recordSuggestion } from "../research/hub.js";
 
 const rs = new Hono();
 rs.use("/api/research/*", async (c, next) => (c.req.path === "/api/research/outline" ? next() : userAuth(c, next)));
@@ -35,12 +36,20 @@ const objectivesOf = (p, rows) => (rows.ch1_objectives?.draft || "").trim() || (
 // ───────────── public reference lists (for the profile form) ─────────────
 rs.get("/api/research/options", async (c) => {
   const db = c.env.DB;
-  const [p, cam] = await Promise.all([
-    db.prepare("SELECT name FROM research_programmes ORDER BY name ASC").all(),
-    db.prepare("SELECT name FROM research_campuses ORDER BY name ASC").all(),
+  const list = async (sql) => (await db.prepare(sql).all()).results;
+  const [p, cam, dep, sup, areas] = await Promise.all([
+    list("SELECT name, campuses FROM research_programmes WHERE status = 'active' ORDER BY name"),
+    list("SELECT name FROM research_campuses WHERE status = 'active' ORDER BY name"),
+    list("SELECT name FROM research_departments WHERE status = 'active' ORDER BY name"),
+    list("SELECT name FROM research_supervisors WHERE status = 'active' ORDER BY name"),
+    list("SELECT name FROM research_areas WHERE status = 'active' ORDER BY name"),
   ]);
-  c.header("Cache-Control", "public, max-age=300");
-  return c.json({ success: true, programmes: p.results.map((r) => r.name), campuses: cam.results.map((r) => r.name) });
+  const names = (r) => r.map((x) => x.name);
+  c.header("Cache-Control", "no-store");
+  return c.json({
+    success: true, programmes: names(p), campuses: names(cam), departments: names(dep), supervisors: names(sup), areas: names(areas),
+    programmeCampuses: Object.fromEntries(p.filter((x) => x.campuses).map((x) => [x.name, x.campuses.split(",").map((s) => s.trim().toLowerCase())])),
+  });
 });
 
 // ───────────── student suggestions / feedback ─────────────
@@ -108,6 +117,8 @@ rs.put("/api/research/projects/:id", async (c) => {
       next[f.id] = v;
     }
     p.profile = next;
+    for (const [field, kind] of [["programme", "programme"], ["institution", "campus"], ["department", "department"]])
+      if (field in b.profile) await recordSuggestion(c.env.DB, c.get("user")._id, kind, next[field]);
   }
   if (b.topic && typeof b.topic === "object") {
     const t = { ...p.topic };
@@ -181,7 +192,7 @@ rs.post("/api/research/projects/:id/ai", async (c) => {
 rs.post("/api/research/topics/suggest", async (c) => {
   const b = await c.req.json().catch(() => ({}));
   const limited = await aiGate(c); if (limited) return limited;
-  try { return c.json({ success: true, topics: await suggestTopics(c.env, { profile: b.profile, interests: b.interests, settings: await getSettings(c.env.DB, c.get("user")._id) }) }); }
+  try { return c.json({ success: true, topics: await suggestTopics(c.env, { facilities: await facilityList(c.env.DB), profile: b.profile, interests: b.interests, settings: await getSettings(c.env.DB, c.get("user")._id) }) }); }
   catch (e) { return aiFail(c, e); }
 });
 
@@ -190,9 +201,14 @@ rs.post("/api/research/topics/review", async (c) => {
   const topic = clip(b.topic, 400).trim();
   if (topic.length < 8) return c.json({ success: false, message: "Write your topic first (at least a few words)." }, 400);
   const limited = await aiGate(c); if (limited) return limited;
-  try { return c.json({ success: true, review: await reviewTopic(c.env, { topic, profile: b.profile, settings: await getSettings(c.env.DB, c.get("user")._id) }) }); }
+  try { return c.json({ success: true, review: await reviewTopic(c.env, { facilities: await facilityList(c.env.DB), topic, profile: b.profile, settings: await getSettings(c.env.DB, c.get("user")._id) }) }); }
   catch (e) { return aiFail(c, e); }
 });
+
+async function facilityList(db) {
+  const { results } = await db.prepare("SELECT name, level, county, equipment FROM research_facilities WHERE status = 'active' LIMIT 60").all();
+  return results.map((f) => `- ${f.name} (${[f.level, f.county].filter(Boolean).join(", ")})${f.equipment ? ": " + f.equipment : ""}`).join("\n").slice(0, 4000);
+}
 
 // ───────────── uploaded document ─────────────
 const MAX_UPLOAD = 8 * 1024 * 1024;
