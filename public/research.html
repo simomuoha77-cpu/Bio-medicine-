@@ -176,7 +176,13 @@ async function viewHome(){
 async function loadProject(id){if(S.project&&S.project.id===id)return S.project;var r=await api('/projects/'+id);if(!r.success){toast(r.message||'Not found');location.hash='#/';throw new Error('nf')}S.project=r.project;return S.project}
 async function viewProfile(id){
   var p=await loadProject(id);head('plain','About you','#/p/'+id);nav('research');var pf=p.profile||{};
-  var f=S.outline.profileFields.map(function(x){var v=pf[x.id]||'';var input=x.options?'<select id="pf-'+x.id+'"><option value="">Select...</option>'+x.options.map(function(o){return '<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>':'<input type="text" id="pf-'+x.id+'" maxlength="200" value="'+esc(v)+'">';
+  if(!S.options){try{S.options=await api('/options')}catch(e){S.options={programmes:[],campuses:[]}}}
+  var O=S.options||{programmes:[],campuses:[]};
+  var dl={programme:O.programmes,institution:O.campuses};
+  var f=S.outline.profileFields.map(function(x){var v=pf[x.id]||'';var input;
+    if(x.options)input='<select id="pf-'+x.id+'"><option value="">Select...</option>'+x.options.map(function(o){return '<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>';
+    else if(dl[x.id]&&dl[x.id].length)input='<input type="text" id="pf-'+x.id+'" maxlength="200" value="'+esc(v)+'" list="dl-'+x.id+'"><datalist id="dl-'+x.id+'">'+dl[x.id].map(function(o){return '<option value="'+esc(o)+'">'}).join('')+'</datalist>';
+    else input='<input type="text" id="pf-'+x.id+'" maxlength="200" value="'+esc(v)+'">';
     return '<div class="fld"><label for="pf-'+x.id+'">'+esc(x.label)+(x.required?' <span class="req">*</span>':'')+'</label>'+input+'</div>'}).join('');
   $('#app').innerHTML='<div class="card"><span class="eyebrow">Step 1</span><h2 style="margin:.2rem 0 .3rem">Tell us about you</h2><p class="guide">Your programme, level and institution help the AI match your writing to what your supervisor expects.</p><div class="grid2">'+f+'</div><div class="fld"><label for="pf-deadline">Submission deadline <small style="display:inline;color:var(--muted)">(optional)</small></label><input type="date" id="pf-deadline" value="'+esc(p.deadline||'')+'"><small>We will email you reminders 14, 7, 3 and 1 day before, and on the day (you can switch this off in Settings).</small></div><div id="perr"></div><button class="btn pri" id="psave">Save &amp; continue <i class="fa-solid fa-arrow-right"></i></button></div>';
   $('#psave').onclick=async function(){var prof={};S.outline.profileFields.forEach(function(x){prof[x.id]=$('#pf-'+x.id).value.trim()});
@@ -306,8 +312,10 @@ async function viewSettings(){
     +'<div class="sgrp"><b>Custom AI Instructions</b><textarea id="ci" rows="3" maxlength="600" placeholder="e.g. Explain difficult concepts simply, ask me when information is missing, and guide me instead of doing everything for me.">'+esc(st.customInstructions)+'</textarea></div></div>'
     +'<div class="card"><div class="shead"><div class="ic"><i class="fa-solid fa-sliders"></i></div><div><b>Preferences</b></div></div>'+tog('notifications','Notifications','Gentle reminders and progress tips.')+tog('autoSave','Auto-save','Save your drafts automatically as you write.')+'</div>'
     +'<div class="card"><div class="shead"><div class="ic"><i class="fa-regular fa-clock"></i></div><div><b>Research Deadline Reminders</b><small>Automatic reminders as your submission date approaches.</small></div></div>'+tog('emailReminders','Email reminders','Email me 14, 7, 3 and 1 day(s) before my deadline, and a final one on the day.')+tog('showDeadline','Upcoming deadline reminders','Show my next deadline on the home page.')+'</div>'
-    +'<div class="card"><div class="shead"><div class="ic"><i class="fa-solid fa-palette"></i></div><div><b>Appearance &amp; Accessibility</b></div></div>'+chips('theme','Theme')+chips('textSize','Text size')+tog('reduceMotion','Reduce motion','Turn off animations and transitions.')+'</div>';
-    $('#ci').oninput=function(){st.customInstructions=this.value}}
+    +'<div class="card"><div class="shead"><div class="ic"><i class="fa-solid fa-palette"></i></div><div><b>Appearance &amp; Accessibility</b></div></div>'+chips('theme','Theme')+chips('textSize','Text size')+tog('reduceMotion','Reduce motion','Turn off animations and transitions.')+'</div>'
+    +'<div class="card"><div class="shead"><div class="ic"><i class="fa-solid fa-comment-dots"></i></div><div><b>Suggestions &amp; Feedback</b><small>Tell the admin what would make this easier to use.</small></div></div><textarea id="sugmsg" rows="3" maxlength="1000" placeholder="e.g. It would help if..."></textarea><button class="btn pri sm" id="sugsend" style="margin-top:.5rem">Send</button></div>';
+    $('#ci').oninput=function(){st.customInstructions=this.value}
+    var sb=$('#sugsend');if(sb)sb.onclick=async function(){var msg=$('#sugmsg').value.trim();if(msg.length<3){toast('Write a bit more detail');return}sb.disabled=true;var r=await api('/suggestions',{method:'POST',body:{message:msg}});sb.disabled=false;if(r.success){$('#sugmsg').value='';toast(r.message)}else toast(r.message||'Could not send')}}
   draw();
   $('#app').onclick=function(e){var c=e.target.closest('[data-k]'),t=e.target.closest('[data-t]');
     if(c){st[c.dataset.k]=c.dataset.v;if(c.dataset.k==='theme'&&window.BMTheme)BMTheme.set(c.dataset.v==='Dark'?'dark':'light');if(c.dataset.k==='textSize'||c.dataset.k==='theme')applySettings(Object.assign({},S.settings,st));draw()}

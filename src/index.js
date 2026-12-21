@@ -10,6 +10,7 @@ import schedule from "./routes/schedule.js";
 import admin from "./routes/admin.js";
 import burnout from "./routes/burnout.js";
 import research from "./routes/research.js";
+import researchAdmin from "./routes/research-admin.js";
 import { sendDeadlineReminders } from "./research/reminders.js";
 
 const app = new Hono();
@@ -24,7 +25,7 @@ app.get("/ping", (c) => c.json({ status: "ok", time: new Date().toISOString() })
 // Legacy URL that the old server deliberately 404'd
 app.get("/xadmin.html", (c) => c.text("Not found", 404));
 
-for (const r of [auth, library, ai, mpesa, schedule, admin, burnout, research]) app.route("/", r);
+for (const r of [auth, library, ai, mpesa, schedule, admin, burnout, research, researchAdmin]) app.route("/", r);
 
 // Anything that reached the Worker but matched no API route:
 //   GET/HEAD on /login, /register, /verify → serve the static page; otherwise JSON 404.

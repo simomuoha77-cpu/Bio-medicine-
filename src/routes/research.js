@@ -32,6 +32,27 @@ const view = (p, rows) => ({ id: p.id, path: p.path, title: p.title, profile: p.
 const touch = (db, id) => db.prepare("UPDATE research_projects SET updatedAt = ? WHERE _id = ?").bind(nowIso(), id).run();
 const objectivesOf = (p, rows) => (rows.ch1_objectives?.draft || "").trim() || (p.topic?.objectives || []).map((o, i) => `${i + 1}. ${o}`).join("\n");
 
+// ───────────── public reference lists (for the profile form) ─────────────
+rs.get("/api/research/options", async (c) => {
+  const db = c.env.DB;
+  const [p, cam] = await Promise.all([
+    db.prepare("SELECT name FROM research_programmes ORDER BY name ASC").all(),
+    db.prepare("SELECT name FROM research_campuses ORDER BY name ASC").all(),
+  ]);
+  c.header("Cache-Control", "public, max-age=300");
+  return c.json({ success: true, programmes: p.results.map((r) => r.name), campuses: cam.results.map((r) => r.name) });
+});
+
+// ───────────── student suggestions / feedback ─────────────
+rs.post("/api/research/suggestions", async (c) => {
+  const body = await c.req.json().catch(() => ({}));
+  const message = clip(body.message, 1000).trim();
+  if (message.length < 3) return c.json({ success: false, message: "Please write a bit more detail" });
+  await c.env.DB.prepare("INSERT INTO research_suggestions (_id, userId, message, status, createdAt) VALUES (?, ?, ?, 'new', ?)")
+    .bind(newId(), c.get("user")._id, message, nowIso()).run();
+  return c.json({ success: true, message: "Thanks! Your suggestion was sent to the admin." });
+});
+
 // ───────────── public outline ─────────────
 rs.get("/api/research/outline", (c) => {
   c.header("Cache-Control", "public, max-age=3600");

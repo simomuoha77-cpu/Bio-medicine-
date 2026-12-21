@@ -229,6 +229,7 @@ tr:hover td{background:rgba(29,41,38,0.012);}
       <a class="nl" href="/burnout-admin.html" style="text-decoration:none;"><i class="fa-solid fa-heart-pulse" style="color:var(--danger);"></i> Burnout Study</a>
       <div class="nav-grp">Revenue</div>
       <button class="nl" onclick="showSec('payments',this)"><i class="fa-solid fa-money-bill-wave" style="color:var(--ok);"></i> M-Pesa Payments</button>
+      <button class="nl" onclick="showSec('research',this)"><i class="fa-solid fa-graduation-cap" style="color:var(--accent);"></i> Research Hub</button>
       <div class="nav-grp">Admin</div>
       <button class="nl" onclick="showSec('settings',this)"><i class="fa-solid fa-gear"></i> Settings</button>
     </nav>
@@ -539,6 +540,66 @@ tr:hover td{background:rgba(29,41,38,0.012);}
       </div>
     </div>
 
+    <div class="sec" id="sec-research">
+      <div class="rh-tabs" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+        <button class="btn btn-ghost rh-tab active" data-rt="students" onclick="rhTab('students',this)">Students</button>
+        <button class="btn btn-ghost rh-tab" data-rt="projects" onclick="rhTab('projects',this)">Projects</button>
+        <button class="btn btn-ghost rh-tab" data-rt="programmes" onclick="rhTab('programmes',this)">Programmes</button>
+        <button class="btn btn-ghost rh-tab" data-rt="campuses" onclick="rhTab('campuses',this)">Campuses</button>
+        <button class="btn btn-ghost rh-tab" data-rt="suggestions" onclick="rhTab('suggestions',this)">Suggestions <span id="rh-sugg-badge"></span></button>
+      </div>
+      <div class="panel" id="rh-stats" style="margin-bottom:16px;">
+        <div class="pb" style="display:flex;gap:28px;flex-wrap:wrap;font-size:13px;color:var(--muted);">
+          <span><b id="rh-st-projects" style="color:var(--ink);font-size:18px;">0</b><br>Projects</span>
+          <span><b id="rh-st-students" style="color:var(--ink);font-size:18px;">0</b><br>Students</span>
+          <span><b id="rh-st-programmes" style="color:var(--ink);font-size:18px;">0</b><br>Programmes</span>
+          <span><b id="rh-st-campuses" style="color:var(--ink);font-size:18px;">0</b><br>Campuses</span>
+          <span><b id="rh-st-suggestions" style="color:var(--ink);font-size:18px;">0</b><br>New suggestions</span>
+        </div>
+      </div>
+
+      <div class="rh-view" id="rh-students">
+        <div class="panel">
+          <div class="ph"><span class="ph-ttl">Students</span><input type="text" id="rh-students-q" placeholder="Search name or email..." style="max-width:240px;" onkeyup="if(event.key==='Enter')loadRhStudents()"></div>
+          <div class="pb"><table><thead><tr><th>Username</th><th>Email</th><th>Projects</th><th>Last Active</th><th>Joined</th></tr></thead><tbody id="rh-students-rows"></tbody></table></div>
+        </div>
+      </div>
+
+      <div class="rh-view" id="rh-projects" style="display:none;">
+        <div class="panel">
+          <div class="ph"><span class="ph-ttl">Research Projects</span><input type="text" id="rh-projects-q" placeholder="Search title, student, programme..." style="max-width:260px;" onkeyup="if(event.key==='Enter')loadRhProjects()"></div>
+          <div class="pb"><table><thead><tr><th>Title</th><th>Student</th><th>Programme</th><th>Institution</th><th>Stage</th><th>Deadline</th><th>Updated</th><th>Action</th></tr></thead><tbody id="rh-projects-rows"></tbody></table></div>
+        </div>
+      </div>
+
+      <div class="rh-view" id="rh-programmes" style="display:none;">
+        <div class="panel">
+          <div class="ph"><span class="ph-ttl">Programmes</span></div>
+          <div class="pb">
+            <div style="display:flex;gap:8px;margin-bottom:14px;"><input type="text" id="rh-prog-name" placeholder="e.g. Diploma in Clinical Medicine" style="flex:1;"><button class="btn btn-primary" onclick="addRhEntity('programmes')">Add</button></div>
+            <table><thead><tr><th>Name</th><th>Added</th><th>Action</th></tr></thead><tbody id="rh-programmes-rows"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="rh-view" id="rh-campuses" style="display:none;">
+        <div class="panel">
+          <div class="ph"><span class="ph-ttl">Campuses</span></div>
+          <div class="pb">
+            <div style="display:flex;gap:8px;margin-bottom:14px;"><input type="text" id="rh-camp-name" placeholder="Campus name" style="flex:1;"><input type="text" id="rh-camp-loc" placeholder="Location (optional)" style="flex:1;"><button class="btn btn-primary" onclick="addRhEntity('campuses')">Add</button></div>
+            <table><thead><tr><th>Name</th><th>Location</th><th>Added</th><th>Action</th></tr></thead><tbody id="rh-campuses-rows"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="rh-view" id="rh-suggestions" style="display:none;">
+        <div class="panel">
+          <div class="ph"><span class="ph-ttl">Student Suggestions</span></div>
+          <div class="pb"><table><thead><tr><th>Student</th><th>Message</th><th>Status</th><th>Sent</th><th>Action</th></tr></thead><tbody id="rh-suggestions-rows"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+
     <div class="sec" id="sec-settings">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
         <div class="panel">
@@ -714,7 +775,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&document.getElementB
 
 function initPanel(){loadStats();loadCats();loadPdfs();loadUsers();loadLogs();loadNotifHist();loadAnalytics();loadApkAdmin();}
 
-const secTitles={dashboard:"Dashboard",apk:"APK Manager",pdfs:"PDF Library",upload:"Upload PDFs",categories:"Categories",users:"Users",notifications:"Notifications",analytics:"Analytics",logs:"Activity Logs",settings:"Settings"};
+const secTitles={dashboard:"Dashboard",apk:"APK Manager",pdfs:"PDF Library",upload:"Upload PDFs",categories:"Categories",users:"Users",notifications:"Notifications",analytics:"Analytics",logs:"Activity Logs",settings:"Settings",research:"Research Hub"};
 function showSec(name,btn){
   document.querySelectorAll(".sec").forEach(s=>s.classList.remove("active"));
   document.querySelectorAll(".nl").forEach(l=>l.classList.remove("active"));
@@ -725,6 +786,7 @@ function showSec(name,btn){
   if(name==="apk")loadApkAdmin();
   if(name==="settings")loadSettings();
   if(name==="payments")loadPayments();
+  if(name==="research")initResearchHub();
 }
 
 async function loadStats(){
@@ -1219,6 +1281,86 @@ async function uploadApk() {
   btn.disabled = false;
   btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Upload APK';
   setTimeout(() => { document.getElementById('apk-prog').style.display = 'none'; }, 2000);
+}
+
+// ───────── Research Hub (admin) ─────────
+var rhInited=false;
+function initResearchHub(){
+  loadRhOverview();
+  if(!rhInited){rhInited=true;loadRhStudents();loadRhProjects();loadRhEntities('programmes');loadRhEntities('campuses');loadRhSuggestions();}
+}
+function rhTab(name,btn){
+  document.querySelectorAll(".rh-tab").forEach(function(b){b.classList.remove("active")});
+  btn.classList.add("active");
+  document.querySelectorAll(".rh-view").forEach(function(v){v.style.display="none"});
+  document.getElementById("rh-"+name).style.display="";
+}
+function escHtml(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+async function loadRhOverview(){
+  try{const r=await aFetch("/api/mbx9k/research/overview");const d=await r.json();if(!d.success)return;
+    document.getElementById("rh-st-projects").textContent=d.stats.projects;
+    document.getElementById("rh-st-students").textContent=d.stats.students;
+    document.getElementById("rh-st-programmes").textContent=d.stats.programmes;
+    document.getElementById("rh-st-campuses").textContent=d.stats.campuses;
+    document.getElementById("rh-st-suggestions").textContent=d.stats.newSuggestions;
+    document.getElementById("rh-sugg-badge").textContent=d.stats.newSuggestions?" ("+d.stats.newSuggestions+")":"";
+  }catch(e){console.error(e);}
+}
+async function loadRhStudents(){
+  const q=document.getElementById("rh-students-q").value.trim();
+  const r=await aFetch("/api/mbx9k/research/students"+(q?"?q="+encodeURIComponent(q):""));const d=await r.json();
+  document.getElementById("rh-students-rows").innerHTML=(d.students||[]).map(function(s){
+    return "<tr><td>"+escHtml(s.username)+"</td><td>"+escHtml(s.email)+"</td><td>"+s.projectCount+"</td><td>"+new Date(s.lastActive).toLocaleDateString()+"</td><td>"+new Date(s.createdAt).toLocaleDateString()+"</td></tr>";
+  }).join("")||'<tr><td colspan="5" style="color:var(--muted);">No students yet</td></tr>';
+}
+async function loadRhProjects(){
+  const q=document.getElementById("rh-projects-q").value.trim();
+  const r=await aFetch("/api/mbx9k/research/projects"+(q?"?q="+encodeURIComponent(q):""));const d=await r.json();
+  document.getElementById("rh-projects-rows").innerHTML=(d.projects||[]).map(function(p){
+    return "<tr><td>"+escHtml(p.title)+"</td><td>"+escHtml(p.username)+"<br><small style='color:var(--muted)'>"+escHtml(p.email)+"</small></td><td>"+escHtml(p.programme)+"</td><td>"+escHtml(p.institution)+"</td><td>"+escHtml(p.path)+"</td><td>"+(p.deadline||"-")+"</td><td>"+new Date(p.updatedAt).toLocaleDateString()+"</td><td><button class=\"btn btn-ghost\" onclick=\"delRhProject('"+p.id+"')\"><i class=\"fa-solid fa-trash\" style=\"color:var(--red);\"></i></button></td></tr>";
+  }).join("")||'<tr><td colspan="8" style="color:var(--muted);">No projects yet</td></tr>';
+}
+async function delRhProject(id){
+  if(!confirm("Delete this research project and everything in it?"))return;
+  const r=await aFetch("/api/mbx9k/research/projects/"+id,{method:"DELETE"});const d=await r.json();
+  if(d.success){toast("Deleted","ok");loadRhProjects();loadRhOverview();}else toast(d.message,"er");
+}
+async function loadRhEntities(key){
+  const r=await aFetch("/api/mbx9k/research/"+key);const d=await r.json();
+  const rows=document.getElementById("rh-"+key+"-rows");
+  if(key==="programmes"){
+    rows.innerHTML=(d.items||[]).map(function(x){return "<tr><td>"+escHtml(x.name)+"</td><td>"+new Date(x.createdAt).toLocaleDateString()+"</td><td><button class=\"btn btn-ghost\" onclick=\"delRhEntity('programmes','"+x._id+"')\"><i class=\"fa-solid fa-trash\" style=\"color:var(--red);\"></i></button></td></tr>";}).join("")||'<tr><td colspan="3" style="color:var(--muted);">None yet</td></tr>';
+  }else{
+    rows.innerHTML=(d.items||[]).map(function(x){return "<tr><td>"+escHtml(x.name)+"</td><td>"+escHtml(x.location)+"</td><td>"+new Date(x.createdAt).toLocaleDateString()+"</td><td><button class=\"btn btn-ghost\" onclick=\"delRhEntity('campuses','"+x._id+"')\"><i class=\"fa-solid fa-trash\" style=\"color:var(--red);\"></i></button></td></tr>";}).join("")||'<tr><td colspan="4" style="color:var(--muted);">None yet</td></tr>';
+  }
+}
+async function addRhEntity(key){
+  const name=document.getElementById(key==="programmes"?"rh-prog-name":"rh-camp-name").value.trim();
+  if(!name){toast("Enter a name","er");return;}
+  const body={name:name};
+  if(key==="campuses")body.location=document.getElementById("rh-camp-loc").value.trim();
+  const r=await aFetch("/api/mbx9k/research/"+key,{method:"POST",body:JSON.stringify(body)});const d=await r.json();
+  if(d.success){toast("Added","ok");document.getElementById(key==="programmes"?"rh-prog-name":"rh-camp-name").value="";if(key==="campuses")document.getElementById("rh-camp-loc").value="";loadRhEntities(key);loadRhOverview();}else toast(d.message,"er");
+}
+async function delRhEntity(key,id){
+  if(!confirm("Delete this entry?"))return;
+  const r=await aFetch("/api/mbx9k/research/"+key+"/"+id,{method:"DELETE"});const d=await r.json();
+  if(d.success){toast("Deleted","ok");loadRhEntities(key);loadRhOverview();}else toast(d.message,"er");
+}
+async function loadRhSuggestions(){
+  const r=await aFetch("/api/mbx9k/research/suggestions");const d=await r.json();
+  document.getElementById("rh-suggestions-rows").innerHTML=(d.suggestions||[]).map(function(s){
+    return "<tr><td>"+escHtml(s.username)+"<br><small style='color:var(--muted)'>"+escHtml(s.email)+"</small></td><td style='max-width:320px;'>"+escHtml(s.message)+"</td><td>"+(s.status==="reviewed"?"<span style='color:var(--ok)'>Reviewed</span>":"<span style='color:var(--accent)'>New</span>")+"</td><td>"+new Date(s.createdAt).toLocaleDateString()+"</td><td>"+(s.status==="new"?"<button class=\"btn btn-ghost\" onclick=\"markRhSuggestion('"+s.id+"')\">Mark reviewed</button>":"")+" <button class=\"btn btn-ghost\" onclick=\"delRhSuggestion('"+s.id+"')\"><i class=\"fa-solid fa-trash\" style=\"color:var(--red);\"></i></button></td></tr>";
+  }).join("")||'<tr><td colspan="5" style="color:var(--muted);">No suggestions yet</td></tr>';
+}
+async function markRhSuggestion(id){
+  const r=await aFetch("/api/mbx9k/research/suggestions/"+id,{method:"PUT",body:JSON.stringify({status:"reviewed"})});const d=await r.json();
+  if(d.success){loadRhSuggestions();loadRhOverview();}else toast(d.message,"er");
+}
+async function delRhSuggestion(id){
+  if(!confirm("Delete this suggestion?"))return;
+  const r=await aFetch("/api/mbx9k/research/suggestions/"+id,{method:"DELETE"});const d=await r.json();
+  if(d.success){toast("Deleted","ok");loadRhSuggestions();loadRhOverview();}else toast(d.message,"er");
 }
 </script>
 </body>
