@@ -240,6 +240,7 @@ body{background:var(--bg);color:var(--text);font-family:'Source Sans 3',sans-ser
       <div class="spin"></div>
       <h4>Waiting for Payment...</h4>
       <p style="font-size:12px;color:var(--muted);margin-top:6px;">Enter your M-Pesa PIN on your phone.<br>Do not close this window.</p>
+      <button class="mcancel" onclick="closeModal()">Close</button>
     </div>
     <div class="mpesa-success" id="mpesa-success" style="display:none;">
       <div class="check"><i class="fa-solid fa-circle-check"></i></div>
@@ -937,7 +938,7 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 function now(){return new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
 
 // ══ M-PESA ══
-let curPdfId=null,curTitle=null,curCheckout=null,pollInt=null;
+let curPdfId=null,curTitle=null,curCheckout=null,pollInt=null,payRun=0;
 function openMpesaModal(id,title,price){
   curPdfId=id;curTitle=title;
   document.getElementById('mp-title').textContent=title;
@@ -949,25 +950,44 @@ function openMpesaModal(id,title,price){
   document.getElementById('mpesa-modal').classList.add('open');
   setTimeout(()=>document.getElementById('mp-phone').focus(),200);
 }
-function closeModal(){document.getElementById('mpesa-modal').classList.remove('open');if(pollInt){clearInterval(pollInt);pollInt=null;}}
+function payButton(busy){
+  const b=document.getElementById('mp-pay-btn');b.disabled=busy;
+  b.innerHTML=busy?'<i class="fa-solid fa-spinner fa-spin"></i> Processing...':'<i class="fa-solid fa-lock"></i> Pay Now';
+}
+function stopPayPoll(){clearTimeout(pollInt);pollInt=null;payRun++;}
+function closeModal(){document.getElementById('mpesa-modal').classList.remove('open');stopPayPoll();payButton(false);}
+// One message only, shown on the page (no pop-up to dismiss); it goes away by itself.
+function payEnded(msg){
+  closeModal();
+  const n=document.createElement('div');n.setAttribute('role','status');n.textContent=msg;
+  n.style.cssText='position:fixed;left:16px;right:16px;bottom:84px;z-index:9999;padding:13px;border-radius:6px;text-align:center;font-size:14px;background:var(--text);color:var(--bg)';
+  document.body.appendChild(n);setTimeout(()=>n.remove(),5000);
+}
 async function submitPayment(){
   const phone=document.getElementById('mp-phone').value.trim();
   if(!phone){alert('Enter M-Pesa phone number');return;}
-  const btn=document.getElementById('mp-pay-btn');btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
+  stopPayPoll();const run=payRun;payButton(true);
   try{
     const r=await fetch('/api/mpesa/pay',{method:'POST',headers:{'Content-Type':'application/json','x-user-token':TOKEN},body:JSON.stringify({pdfId:curPdfId,phone})});
     const d=await r.json();
-    if(!d.success){alert(d.message||'Payment failed');btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-lock"></i> Pay Now';return;}
+    if(run!==payRun)return;
+    if(!d.success){alert(d.message||'Payment failed');payButton(false);return;}
     curCheckout=d.checkoutRequestId;
     document.getElementById('mpesa-form').style.display='none';
     document.getElementById('mpesa-waiting').style.display='block';
     let attempts=0;
-    pollInt=setInterval(async()=>{
-      attempts++;
-      if(attempts>24){clearInterval(pollInt);alert('Payment timeout. Check My Purchases if you paid.');closeModal();return;}
-      try{const sr=await fetch(`/api/mpesa/status/${curCheckout}`,{headers:{'x-user-token':TOKEN}});const sd=await sr.json();if(sd.success&&sd.status==='completed'){clearInterval(pollInt);document.getElementById('mpesa-waiting').style.display='none';document.getElementById('mpesa-success').style.display='block';document.getElementById('mp-receipt').textContent=sd.receipt;myPurchasedIds.add(curPdfId);renderHomePdfs();renderLibrary(allPdfs);}else if(sd.success&&sd.status==='failed'){clearInterval(pollInt);alert('Payment failed or cancelled. Try again.');closeModal();}}catch(e){}
-    },5000);
-  }catch(e){alert('Error: '+e.message);btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-lock"></i> Pay Now';}
+    // The next check starts only after the last one has answered, so replies can't pile up.
+    const check=async()=>{
+      let sd={};
+      try{const sr=await fetch(`/api/mpesa/status/${curCheckout}`,{headers:{'x-user-token':TOKEN}});sd=await sr.json();}catch(e){}
+      if(run!==payRun)return;
+      if(sd.success&&sd.status==='completed'){document.getElementById('mpesa-waiting').style.display='none';document.getElementById('mpesa-success').style.display='block';document.getElementById('mp-receipt').textContent=sd.receipt;myPurchasedIds.add(curPdfId);renderHomePdfs();renderLibrary(allPdfs);return;}
+      if(sd.success&&sd.status==='failed')return payEnded('Payment cancelled or failed');
+      if(++attempts>=24)return payEnded('Still waiting. If you paid, check My Purchases.');
+      pollInt=setTimeout(check,5000);
+    };
+    pollInt=setTimeout(check,5000);
+  }catch(e){if(run===payRun){alert('Error: '+e.message);payButton(false);}}
 }
 function afterPay(){closeModal();dlPdf(curPdfId,curTitle);}
 
