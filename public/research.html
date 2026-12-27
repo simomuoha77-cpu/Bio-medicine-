@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>Master Research Hub</title>
+<link rel="icon" type="image/png" href="/research-icon.png">
+<link rel="apple-touch-icon" href="/research-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
 <style>
@@ -16,7 +18,7 @@ html.rm *{animation:none!important;transition:none!important}
 button{cursor:pointer}a{color:var(--accent-strong)}
 .rh-head{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.8rem 1.1rem;background:var(--surface);border-bottom:1px solid var(--line)}
 .rh-brand{display:flex;align-items:center;gap:.75rem;min-width:0}
-.rh-logo{width:2.6rem;height:2.6rem;border-radius:.75rem;background:var(--btn);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex:none}
+.rh-logo{width:3rem;height:3rem;border-radius:50%;object-fit:cover;flex:none}
 .rh-brand b{display:block;font-size:1rem;letter-spacing:.01em;line-height:1.15}.rh-brand small{display:block;color:var(--muted);font-size:.78rem;line-height:1.25}
 .rh-head-r{display:flex;gap:.4rem;flex:none}
 .rh-icon{width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid transparent;background:transparent;color:var(--ink-2);display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;text-decoration:none}
@@ -140,7 +142,7 @@ function head(mode,title,sub){
   var el=$('#head');
   if(mode==='ctx'){el.innerHTML='<div class="rh-head"><div class="rh-ctx"><button class="rh-icon" id="menu" aria-label="Sections"><i class="fa-solid fa-bars"></i></button><a class="rh-icon" href="#/" aria-label="Home"><i class="fa-solid fa-arrow-left"></i></a><div><h1>'+esc(title)+'</h1><small>'+esc(sub||'')+'</small></div></div></div>';$('#menu').onclick=openDrawer}
   else if(mode==='plain'){el.innerHTML='<div class="rh-head"><div class="rh-ctx"><a class="rh-icon" href="'+(sub||'#/')+'" aria-label="Back"><i class="fa-solid fa-arrow-left"></i></a><div><h1>'+esc(title)+'</h1></div></div><div class="rh-head-r" id="hr"></div></div>'}
-  else el.innerHTML='<div class="rh-head"><div class="rh-brand"><div class="rh-logo"><i class="fa-solid fa-graduation-cap"></i></div><div><b>MASTER RESEARCH HUB</b><small>From Research Idea to Structured Document</small></div></div><div class="rh-head-r"><a class="rh-icon" href="/dashboard.html" title="Back to dashboard" aria-label="Dashboard"><i class="fa-solid fa-house"></i></a><a class="rh-icon" href="#/settings" aria-label="Settings"><i class="fa-solid fa-gear"></i></a></div></div>'}
+  else el.innerHTML='<div class="rh-head"><div class="rh-brand"><img class="rh-logo" src="/research-icon.png" alt=""><div><b>MASTER RESEARCH HUB</b><small>From Research Idea to Structured Document</small></div></div><div class="rh-head-r"><a class="rh-icon" href="/dashboard.html" title="Back to dashboard" aria-label="Dashboard"><i class="fa-solid fa-house"></i></a><a class="rh-icon" href="#/settings" aria-label="Settings"><i class="fa-solid fa-gear"></i></a></div></div>'}
 function nav(active){var lp=S.home&&S.home.latest;
   $('#bnav').innerHTML=[['home','#/','house','Home'],['research',lp?'#/p/'+lp.id:'#/','book-open','Research'],['settings','#/settings','gear','Settings']].map(function(x){return '<a href="'+x[1]+'" class="'+(active===x[0]?'on':'')+'"><i class="fa-solid fa-'+x[2]+'"></i>'+x[3]+'</a>'}).join('')}
 function openDrawer(){var p=S.project;if(!p)return;var st=p.progress.statuses,cur=S.secId,out='<div class="row sb" style="margin-bottom:.3rem"><b>Your sections</b><button class="rh-icon" id="dclose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>',stage='';
