@@ -38,7 +38,7 @@ button{cursor:pointer}a{color:var(--accent-strong)}
 .btn.pill{border-radius:999px}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.sm{padding:.45rem .85rem;font-size:.85rem}
 .path{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:1.4rem;margin-bottom:1rem;box-shadow:var(--sh-1);transition:box-shadow .15s,transform .15s;color:inherit;font:inherit}
 .path:hover{box-shadow:var(--sh-2);transform:translateY(-2px)}
-.path .pi{width:3.4rem;height:3.4rem;border-radius:.9rem;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.35rem;margin-bottom:1rem}
+.path .pi{width:3.4rem;height:3.4rem;border-radius:50%;object-fit:cover;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.35rem;margin-bottom:1rem}
 .path h3{font-family:'Source Sans 3',sans-serif;font-size:1.12rem;font-weight:600;margin-bottom:.4rem}.path p{color:var(--muted);font-size:.95rem;margin-bottom:.9rem}.path .go{color:var(--accent-strong);font-weight:600}
 .pi.a{background:#4f9d84}.pi.b{background:#2c8a73}.pi.c{background:#c27a24}
 h2.sec{font-size:1.15rem;margin:1.3rem 0 .7rem}
@@ -163,7 +163,7 @@ async function viewHome(){
   out+=[['discover','a','wand-magic-sparkles',"I don't have a research topic","We'll help you discover and refine topics based on your programme and research area."],
         ['topic','b','pen',"I already have a research topic","Enter your topic, get AI review and refinement, then build your document."],
         ['document','c','file-circle-question',"I already have a research document","Upload your proposal or research project and let MASTER RESEARCH HUB review it with you."]]
-    .map(function(p){return '<button class="path" data-act="start" data-path="'+p[0]+'"><div class="pi '+p[1]+'"><i class="fa-solid fa-'+p[2]+'"></i></div><h3>'+p[3]+'</h3><p>'+p[4]+'</p><span class="go">Get started <i class="fa-solid fa-arrow-right"></i></span></button>'}).join('');
+    .map(function(p){return '<button class="path" data-act="start" data-path="'+p[0]+'"><img class="pi" src="/research-icon.png" alt=""><h3>'+p[3]+'</h3><p>'+p[4]+'</p><span class="go">Get started <i class="fa-solid fa-arrow-right"></i></span></button>'}).join('');
   if(h.projects.length>1){out+='<h2 class="sec">All my research</h2><div class="card">'+h.projects.map(function(p){return '<div class="proj"><div class="t"><b>'+esc(p.title||'Untitled research')+'</b><small>'+p.progress.percent+'% · '+p.progress.sectionsDone+' of '+p.progress.sectionsTotal+' sections</small></div><button class="btn out sm" data-act="open" data-id="'+p.id+'">Open</button><button class="rh-icon" data-act="del" data-id="'+p.id+'" aria-label="Delete"><i class="fa-regular fa-trash-can"></i></button></div>'}).join('')+'</div>'}
   $('#app').innerHTML=out;
   $('#app').onclick=async function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act;
