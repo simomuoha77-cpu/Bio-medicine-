@@ -40,7 +40,7 @@
     var tab = state.tab;
     var d = await api(PATHS[tab] || "/" + tab);
     if (tab !== state.tab) return;
-    if (!d.success) { $("rh-body").innerHTML = '<p style="color:var(--muted)">Could not load. If this is new, run database migration 0005.</p>'; return; }
+    if (!d.success) { $("rh-body").innerHTML = '<p style="color:var(--muted)">Could not load. Tap Refresh and try again.</p>'; return; }
     state.data = d; draw();
   }
   function open(tab) {

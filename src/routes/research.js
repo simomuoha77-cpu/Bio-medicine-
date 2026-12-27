@@ -6,10 +6,11 @@ import { sanitizeSettings, OPTIONS, DEFAULTS } from "../research/settings.js";
 import { ACTIONS, runAction, suggestTopics, reviewTopic, reviewDocument, finalReview } from "../research/ai.js";
 import { docxToText, splitIntoSections } from "../research/docs.js";
 import { daysUntil } from "../research/reminders.js";
-import { recordSuggestion } from "../research/hub.js";
+import { recordSuggestion, ensureSchema } from "../research/hub.js";
 
 const rs = new Hono();
 rs.use("/api/research/*", async (c, next) => (c.req.path === "/api/research/outline" ? next() : userAuth(c, next)));
+rs.use("/api/research/*", async (c, next) => { await ensureSchema(c.env.DB); await next(); });
 
 const clip = (v, n) => String(v ?? "").slice(0, n);
 const validDate = (s) => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s)) && s >= "2020-01-01" && s <= "2100-01-01";

@@ -2,7 +2,7 @@ import { Hono } from "hono";
 import { adminAuth } from "../lib/auth.js";
 import { newId, nowIso } from "../lib/util.js";
 import { computeProgress } from "../research/outline.js";
-import { getHubConfig, addOfficial, TABLES } from "../research/hub.js";
+import { getHubConfig, addOfficial, ensureSchema, TABLES } from "../research/hub.js";
 
 // ───────── Admin pages for the Master Research Hub ─────────
 // Mirrors the Base44 app's "Admin/students", "Admin/projects", "Admin/programmes",
@@ -10,6 +10,7 @@ import { getHubConfig, addOfficial, TABLES } from "../research/hub.js";
 const ra = new Hono();
 const RA = "/api/mbx9k/research";
 ra.use(`${RA}/*`, adminAuth);
+ra.use(`${RA}/*`, async (c, next) => { await ensureSchema(c.env.DB); await next(); });
 
 const clip = (v, n) => String(v ?? "").slice(0, n);
 const parseJson = (s, d) => { try { return JSON.parse(s); } catch { return d; } };
