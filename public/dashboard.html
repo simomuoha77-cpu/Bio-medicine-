@@ -983,10 +983,10 @@ async function submitPayment(){
       if(run!==payRun)return;
       if(sd.success&&sd.status==='completed'){document.getElementById('mpesa-waiting').style.display='none';document.getElementById('mpesa-success').style.display='block';document.getElementById('mp-receipt').textContent=sd.receipt;myPurchasedIds.add(curPdfId);renderHomePdfs();renderLibrary(allPdfs);return;}
       if(sd.success&&sd.status==='failed')return payEnded('Payment cancelled or failed');
-      if(++attempts>=24)return payEnded('Still waiting. If you paid, check My Purchases.');
-      pollInt=setTimeout(check,5000);
+      if(++attempts>=40)return payEnded('Still waiting. If you paid, check My Purchases.');
+      pollInt=setTimeout(check,3000);
     };
-    pollInt=setTimeout(check,5000);
+    pollInt=setTimeout(check,3000);
   }catch(e){if(run===payRun){alert('Error: '+e.message);payButton(false);}}
 }
 function afterPay(){closeModal();dlPdf(curPdfId,curTitle);}

@@ -50,15 +50,17 @@ async function payWithLeetec(c, { user, pdf, amount, phone }) {
   // Saved before sending, so a payment is never lost if the reply doesn't arrive.
   await db.prepare("INSERT INTO payments (_id, userId, pdfId, pdfTitle, amount, phone, checkoutRequestId, merchantRequestId, createdAt) VALUES (?,?,?,?,?,?,?,'leetec',?)")
     .bind(id, user._id, pdf._id, pdf.title, amount, phone, id, nowIso()).run();
+  const started = Date.now();
   try {
     const r = await stkPush(c.env, { phone, amount: Math.ceil(amount), reference: referenceFor(pdf._id), requestId: id });
+    console.log(`LeeTec push answered in ${Date.now() - started} ms (status ${r.status})`);
     if (r.status >= 400 && r.status < 500) {
       console.error("LeeTec refused:", r.status, JSON.stringify(r.body).slice(0, 300));
       await db.prepare("UPDATE payments SET status = 'failed' WHERE _id = ?").bind(id).run();
       return c.json({ success: false, message: errorMessage(r) });
     }
   } catch (e) { console.error("LeeTec push:", e.message); }
-  await logActivity(db, "payment_initiated", `Payment: ${pdf.title} KES ${amount}`, user._id);
+  c.executionCtx.waitUntil(logActivity(db, "payment_initiated", `Payment: ${pdf.title} KES ${amount}`, user._id));
   return c.json({ success: true, message: "Check your phone and enter your M-Pesa PIN.", checkoutRequestId: id, paymentId: id });
 }
 
@@ -72,12 +74,14 @@ mpesa.post("/api/mpesa/pay", userAuth, async (c) => {
   const cleanPhone = String(phone).replace(/\s+/g, "").replace(/^0/, "254").replace(/^\+/, "");
   if (!/^254[0-9]{9}$/.test(cleanPhone)) return c.json({ success: false, message: "Invalid phone. Use: 07XXXXXXXX" });
 
-  const pdf = await db.prepare("SELECT * FROM pdfs WHERE _id = ?").bind(pdfId).first();
+  // Read both at once: every separate database trip delays the phone prompt.
+  const [pdf, done] = await Promise.all([
+    db.prepare("SELECT * FROM pdfs WHERE _id = ?").bind(pdfId).first(),
+    db.prepare("SELECT 1 AS ok FROM payments WHERE userId = ? AND pdfId = ? AND status = 'completed'").bind(user._id, pdfId).first(),
+  ]);
   if (!pdf) return c.json({ success: false, message: "PDF not found" });
   const amount = pdf.price || 0;
   if (amount <= 0) return c.json({ success: false, message: "This PDF is free — just download it!" });
-
-  const done = await db.prepare("SELECT 1 AS ok FROM payments WHERE userId = ? AND pdfId = ? AND status = 'completed'").bind(user._id, pdfId).first();
   if (done) return c.json({ success: false, message: "Already purchased", alreadyPurchased: true });
 
   if (c.env.LEETEC_API_KEY) return payWithLeetec(c, { user, pdf, amount, phone: cleanPhone });
