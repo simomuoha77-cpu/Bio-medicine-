@@ -203,7 +203,9 @@ body{background:var(--bg);color:var(--text);font-family:'Source Sans 3',sans-ser
 .bottom-tab i{font-size:17px;}
 .bottom-tab.active{color:var(--accent);}
 @media(max-width:900px){
-  .sidebar{transform:translateX(-100%);position:fixed;z-index:100;}
+  .sidebar{transform:translateX(-100%);position:fixed;z-index:160;height:100vh;height:100dvh;}
+  .sb-overlay{z-index:155;}
+  .sb-nav{flex:none;}
   .sidebar.open{transform:translateX(0);}
   .main{margin-left:0;padding-bottom:64px;}
   .hamburger{display:flex;}
@@ -275,6 +277,7 @@ body{background:var(--bg);color:var(--text);font-family:'Source Sans 3',sans-ser
     <div class="nav-sec">Account</div>
     <button class="nb" onclick="goTo('profile',this)"><i class="fa-solid fa-user"></i> Profile</button>
     <a href="/about.html" class="nb"><i class="fa-solid fa-circle-info"></i> About Us</a>
+    <button class="nb" style="color:var(--red)" onclick="if(confirm('Log out of your account?'))logout()"><i class="fa-solid fa-right-from-bracket"></i> Log Out</button>
   </nav>
   <div class="sb-foot">
     <div class="user-card">
