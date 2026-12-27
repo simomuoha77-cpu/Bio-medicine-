@@ -972,7 +972,13 @@ async function submitPayment(){
 function afterPay(){closeModal();dlPdf(curPdfId,curTitle);}
 
 // ══ INIT ══
-loadAll();
+loadAll().then(()=>{
+  const id=new URLSearchParams(location.search).get('buy');
+  if(!id)return;
+  history.replaceState(null,'',location.pathname);
+  const p=allPdfs.find(x=>x._id===id);
+  if(p&&p.price>0&&!myPurchasedIds.has(id))openMpesaModal(p._id,p.title,p.price);
+});
 loadAiPoints();
 </script>
 <script>

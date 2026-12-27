@@ -103,7 +103,11 @@ lib.get("/api/pdfs/:id/download", optionalUser, async (c) => {
       .prepare("SELECT 1 AS ok FROM payments WHERE userId = ? AND pdfId = ? AND status = 'completed' LIMIT 1")
       .bind(user._id, pdf._id)
       .first();
-    if (!paid) return c.json({ success: false, message: "Purchase required to download this item." }, 402);
+    if (!paid) {
+      // A person in a browser gets the payment window; apps still get the JSON error.
+      if ((c.req.header("accept") || "").includes("text/html")) return c.redirect(`/dashboard.html?buy=${encodeURIComponent(pdf._id)}`);
+      return c.json({ success: false, message: "Purchase required to download this item." }, 402);
+    }
   }
 
   const res = await serveR2(c, pdf.fileId, {
