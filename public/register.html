@@ -101,7 +101,6 @@ body{
 <script>
 (function(){
   var bg=document.querySelector('.auth-bg'); if(!bg) return;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData)) return;
   var v=bg.querySelector('video'), im=bg.querySelector('img'), list=[], i=0, t=null;
   function off(el){el.classList.remove('on');}
   function next(){ i=(i+1)%list.length; show(); }
